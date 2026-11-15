@@ -1,0 +1,1 @@
+import{r as o}from"./ext-react-C0MU9AHG.js";import{co as u,bs as a}from"./context-B2A62ZIn.js";function m(t){const r=u(),s=r?a(r):void 0;o.useEffect(()=>s?.activate(t.id),[s,t.id]);const e=o.useCallback(i=>s?s.subscribe(t.id,i):()=>{},[s,t.id]),c=o.useCallback(()=>s?.value(t.id),[s,t.id]);return o.useSyncExternalStore(e,c)}export{m as u};
