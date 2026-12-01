@@ -275,7 +275,7 @@ function DeployedStationCard({ listing }) {
       },
       children: /* @__PURE__ */ jsxs(Stack, { children: [
         /* @__PURE__ */ jsxs(Cluster, { justify: "start", wrap: true, children: [
-          /* @__PURE__ */ jsx(Text, { size: "sm", style: { fontWeight: 600 }, children: heading }),
+          /* @__PURE__ */ jsx(Text, { size: "sm", style: { fontWeight: "var(--font-weight-semibold)" }, children: heading }),
           station?.body && /* @__PURE__ */ jsx(Text, { level: "muted", size: "sm", children: station.body })
         ] }),
         /* @__PURE__ */ jsxs(Cluster, { justify: "start", wrap: true, children: [
@@ -904,7 +904,6 @@ registerComponent2({
   defaultConfig: {},
   actions: roboticsActions,
   pushable: true,
-  requires: ["flight"],
   owner: BREAKING_GROUND
 });
 
@@ -1440,7 +1439,6 @@ registerComponent3({
   defaultConfig: {},
   actions: rotorActions,
   pushable: true,
-  requires: ["flight"],
   owner: BREAKING_GROUND
 });
 export {

@@ -21,7 +21,7 @@ var MAKING_HISTORY = defineUplinkClient({
 import { Fragment, jsx, jsxs } from "react/jsx-runtime";
 var STATES = {
   [MissionObjectiveState.Pending]: "pending",
-  [MissionObjectiveState.Active]: "active",
+  [MissionObjectiveState.Active]: "reached",
   [MissionObjectiveState.Reached]: "reached",
   [MissionObjectiveState.Failed]: "failed"
 };
@@ -81,7 +81,82 @@ registerAugment({
   priority: 10,
   owner: MAKING_HISTORY
 });
+
+// ../../mod/GonogoMakingHistoryUplink/client/src/PlanObjectives/index.ts
+import {
+  getBody,
+  value
+} from "@ksp-gonogo/sitrep-sdk";
+var ABOVE_THE_AIR = value("m", 1e4);
+var PREDICTED_TEST_KINDS = [
+  "TestVesselAltitude",
+  "TestVesselSituationLanded",
+  "TestVesselSituationSplashed",
+  "TestOrbit"
+];
+function altitude(test) {
+  const { altitude: at, operator, radar } = test.fields;
+  if (!at || radar !== false) return void 0;
+  if (operator === "less") {
+    return {
+      condition: { kind: "value", quantity: "altitude", op: "<=", value: at }
+    };
+  }
+  return {
+    condition: { kind: "value", quantity: "altitude", op: ">=", value: at },
+    step: {
+      kind: "wait",
+      inputs: { until: "altitude", altitude: at.in("m"), direction: "rising" }
+    }
+  };
+}
+function touchdown(test, step) {
+  const body = test.fields.body ?? void 0;
+  const condition = body ? { kind: "landed", body } : { kind: "landed" };
+  return {
+    condition,
+    ...step && body ? { step: { kind: "land", inputs: { on: body } } } : {}
+  };
+}
+function orbit(test) {
+  const body = test.fields.body;
+  const def = body ? getBody(body) : void 0;
+  if (!body || !def) return void 0;
+  const above = value("m", def.hasAtmosphere ? def.maxAtmosphere : 0);
+  return {
+    condition: { kind: "orbit", body, above },
+    step: {
+      kind: "reach-orbit",
+      inputs: { body, periapsis: above.plus(ABOVE_THE_AIR).in("m") }
+    }
+  };
+}
+var MISSION_TESTS = {
+  types: [],
+  map: () => void 0,
+  testKinds: PREDICTED_TEST_KINDS,
+  mapTest(test) {
+    switch (test.kind) {
+      case "TestVesselAltitude":
+        return altitude(test);
+      case "TestVesselSituationLanded":
+        return touchdown(test, true);
+      case "TestVesselSituationSplashed":
+        return touchdown(test, false);
+      case "TestOrbit":
+        return orbit(test);
+      default:
+        return void 0;
+    }
+  }
+};
+MAKING_HISTORY.registerContribution({
+  id: "flight-plan-mission-objectives",
+  contributes: "flight-plan.objectives",
+  compute: () => [MISSION_TESTS]
+});
 export {
+  MISSION_TESTS,
   MissionObjectivesSource,
   missionObjectiveItems
 };
