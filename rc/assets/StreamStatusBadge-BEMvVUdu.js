@@ -1,1 +1,0 @@
-import{j as e}from"./ext-react-jsx-runtime-Cf8x2fCZ.js";import{ab as a,B as s}from"./Modal-DR-V-66L.js";import{s as o,f as m}from"./contributionsRead-CHUbxsFe.js";function f({status:t}){const r=m(t);return e.jsx(a,{children:r!==null&&e.jsx(s,{tone:o(t),size:"sm",children:r})})}export{f as S};
