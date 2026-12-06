@@ -7222,13 +7222,15 @@ named.</p>
 <td class="field">mass</td>
 <td class="type">number</td>
 <td class="unit">t</td>
-<td><p>The craft&#39;s total mass with every resource as stocked (tonnes).</p>
+<td><p>The craft&#39;s total mass with every resource as stocked and its assigned crew
+aboard (tonnes).</p>
 </td>
 </tr><tr>
 <td class="field">dryMass</td>
 <td class="type">number</td>
 <td class="unit">t</td>
-<td><p>The craft&#39;s mass with every resource empty (tonnes).</p>
+<td><p>The craft&#39;s mass with every resource empty and its assigned crew aboard
+(tonnes).</p>
 </td>
 </tr><tr>
 <td class="field">centreOfMass <span class="optional">optional</span></td>
@@ -30446,7 +30448,7 @@ not a live reading, and never the subject&#39;s current state.</td>
 velocity relative to the body it orbits, in the non-rotating Z-up frame
 centred on that body.</p>
 </div>
-<details class="fields-block"><summary><span class="type-label">Fields</span> <span class="count">15 fields</span></summary>
+<details class="fields-block"><summary><span class="type-label">Fields</span> <span class="count">17 fields</span></summary>
 <div class="fields-wrap"><table class="fields">
 <thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Unit</th><th scope="col">Description</th></tr></thead>
 <tbody><tr>
@@ -30486,6 +30488,24 @@ relative to the body the state is.</p>
 <td class="type">number</td>
 <td class="unit">count</td>
 <td><p>The most points to return for this path. Zero takes the request&#39;s.</p>
+</td>
+</tr><tr>
+<td class="field">firstPoint <span class="optional">optional</span></td>
+<td class="type">number | null</td>
+<td class="unit">count</td>
+<td><p>The first of the path&#39;s points to return, counted from zero, the points
+being the ones the provider spreads the whole path over. Null returns them
+from the first. Useful for reading a long path a stretch at a time on the
+same points, asking each stretch only once the one before it has been read
+through.</p>
+</td>
+</tr><tr>
+<td class="field">lastPoint <span class="optional">optional</span></td>
+<td class="type">number | null</td>
+<td class="unit">count</td>
+<td><p>The last of the path&#39;s points to return, counted as <a class="code-ref" href="#schema-StateSeed"><code>StateSeed.firstPoint</code></a>
+is. Null returns them to the path&#39;s end. A path that ends sooner returns
+fewer.</p>
 </td>
 </tr><tr>
 <td class="field">burn <span class="optional">optional</span></td>
@@ -31388,7 +31408,8 @@ jettisoned.</p>
 <td class="field">dryMass <span class="optional">optional</span></td>
 <td class="type">number | null</td>
 <td class="unit">t</td>
-<td><p><code>Part.mass</code>: dry mass (tonnes). Null when it could not be read.</p>
+<td><p><code>Part.mass</code>: dry mass (tonnes), including the kerbals in the part with what
+their suits carry. Null when it could not be read.</p>
 </td>
 </tr><tr>
 <td class="field">inverseStage <span class="optional">optional</span></td>
