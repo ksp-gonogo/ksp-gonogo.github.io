@@ -1463,7 +1463,7 @@ pre code {
 <p class="nav-heading">Reference</p>
 <ul>
 <li class="nav-group" data-view="schemas"><details>
-<summary>Shared types <span class="count">201</span></summary>
+<summary>Shared types <span class="count">203</span></summary>
 <ul>
 <li data-name="ActionBinding"><a href="#schema-ActionBinding" title="ActionBinding">ActionBinding</a></li>
 <li data-name="ActionGroupState"><a href="#schema-ActionGroupState" title="ActionGroupState">ActionGroupState</a></li>
@@ -1530,6 +1530,7 @@ pre code {
 <li data-name="CrewStanding"><a href="#schema-CrewStanding" title="CrewStanding">CrewStanding</a></li>
 <li data-name="CrossfeedSet"><a href="#schema-CrossfeedSet" title="CrossfeedSet">CrossfeedSet</a></li>
 <li data-name="DockingPortState"><a href="#schema-DockingPortState" title="DockingPortState">DockingPortState</a></li>
+<li data-name="EditorAblator"><a href="#schema-EditorAblator" title="EditorAblator">EditorAblator</a></li>
 <li data-name="EditorActionGroup"><a href="#schema-EditorActionGroup" title="EditorActionGroup">EditorActionGroup</a></li>
 <li data-name="EditorAtmosphere"><a href="#schema-EditorAtmosphere" title="EditorAtmosphere">EditorAtmosphere</a></li>
 <li data-name="EditorCurveKey"><a href="#schema-EditorCurveKey" title="EditorCurveKey">EditorCurveKey</a></li>
@@ -1539,6 +1540,7 @@ pre code {
 <li data-name="EditorLiftingSurface"><a href="#schema-EditorLiftingSurface" title="EditorLiftingSurface">EditorLiftingSurface</a></li>
 <li data-name="EditorParachute"><a href="#schema-EditorParachute" title="EditorParachute">EditorParachute</a></li>
 <li data-name="EditorPartPhysics"><a href="#schema-EditorPartPhysics" title="EditorPartPhysics">EditorPartPhysics</a></li>
+<li data-name="EditorPartThermal"><a href="#schema-EditorPartThermal" title="EditorPartThermal">EditorPartThermal</a></li>
 <li data-name="EditorPowerFlow"><a href="#schema-EditorPowerFlow" title="EditorPowerFlow">EditorPowerFlow</a></li>
 <li data-name="EditorPropellant"><a href="#schema-EditorPropellant" title="EditorPropellant">EditorPropellant</a></li>
 <li data-name="EditorRcs"><a href="#schema-EditorRcs" title="EditorRcs">EditorRcs</a></li>
@@ -7691,6 +7693,7 @@ game&#39;s own drag does not act on the craft and no model stands in for it.</p>
         &quot;angularDrag&quot;: &quot;&lt;angularDrag: number&gt;&quot;,
         &quot;crashTolerance&quot;: &quot;&lt;crashTolerance: number m/s or null&gt;&quot;,
         &quot;bodyLiftMultiplier&quot;: &quot;&lt;bodyLiftMultiplier: number&gt;&quot;,
+        &quot;thermal&quot;: &quot;&lt;thermal&gt;&quot;,
         &quot;centreOfMassOffset&quot;: {
           &quot;x&quot;: &quot;&lt;x: number m&gt;&quot;,
           &quot;y&quot;: &quot;&lt;y: number m&gt;&quot;,
@@ -7712,7 +7715,8 @@ game&#39;s own drag does not act on the craft and no model stands in for it.</p>
           {
             &quot;name&quot;: &quot;&lt;name&gt;&quot;,
             &quot;density&quot;: &quot;&lt;density: number t&gt;&quot;,
-            &quot;displayName&quot;: &quot;&lt;displayName, or null&gt;&quot;
+            &quot;displayName&quot;: &quot;&lt;displayName, or null&gt;&quot;,
+            &quot;specificHeatCapacity&quot;: &quot;&lt;specificHeatCapacity: number or null&gt;&quot;
           }
         ],
         &quot;stackAttachments&quot;: [
@@ -16924,6 +16928,7 @@ game&#39;s own drag does not act on the vessel and no model stands in for it.</p
         &quot;angularDrag&quot;: &quot;&lt;angularDrag: number&gt;&quot;,
         &quot;crashTolerance&quot;: &quot;&lt;crashTolerance: number m/s or null&gt;&quot;,
         &quot;bodyLiftMultiplier&quot;: &quot;&lt;bodyLiftMultiplier: number&gt;&quot;,
+        &quot;thermal&quot;: &quot;&lt;thermal&gt;&quot;,
         &quot;centreOfMassOffset&quot;: {
           &quot;x&quot;: &quot;&lt;x: number m&gt;&quot;,
           &quot;y&quot;: &quot;&lt;y: number m&gt;&quot;,
@@ -16945,7 +16950,8 @@ game&#39;s own drag does not act on the vessel and no model stands in for it.</p
           {
             &quot;name&quot;: &quot;&lt;name&gt;&quot;,
             &quot;density&quot;: &quot;&lt;density: number t&gt;&quot;,
-            &quot;displayName&quot;: &quot;&lt;displayName, or null&gt;&quot;
+            &quot;displayName&quot;: &quot;&lt;displayName, or null&gt;&quot;,
+            &quot;specificHeatCapacity&quot;: &quot;&lt;specificHeatCapacity: number or null&gt;&quot;
           }
         ],
         &quot;stackAttachments&quot;: [
@@ -24850,6 +24856,93 @@ two together.</td>
 </tr></tbody></table></div>
 </details>
 </article>
+<article class="card" id="schema-EditorAblator">
+<header><h3><code>EditorAblator</code></h3></header>
+<p class="type-line"><span class="type">object</span></p>
+<div class="description"><p>A heat shield&#39;s figures, the part&#39;s <code>ModuleAblator</code>: it burns its ablative
+resource away while its skin is hotter than
+<a class="code-ref" href="#schema-EditorAblator"><code>EditorAblator.ablationTempThresh</code></a>, carrying the heat off with it.</p>
+</div>
+<details class="fields-block"><summary><span class="type-label">Fields</span> <span class="count">8 fields</span></summary>
+<div class="fields-wrap"><table class="fields">
+<thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Unit</th><th scope="col">Description</th></tr></thead>
+<tbody><tr>
+<td class="field">resource</td>
+<td class="type">string</td>
+<td class="unit"></td>
+<td><p>The resource the shield burns, by name (<code>ablativeResource</code>).</p>
+</td>
+</tr><tr>
+<td class="field">lossExp</td>
+<td class="type">number</td>
+<td class="unit">1</td>
+<td><p>The module&#39;s <code>lossExp</code>, the exponent of the burn rate&#39;s rise with
+temperature.</p>
+</td>
+</tr><tr>
+<td class="field">lossConst</td>
+<td class="type">number</td>
+<td class="unit">1</td>
+<td><p>The module&#39;s <code>lossConst</code>, the scale of the burn rate.</p>
+</td>
+</tr><tr>
+<td class="field">pyrolysisLossFactor</td>
+<td class="type">number</td>
+<td class="unit">1</td>
+<td><p>The module&#39;s <code>pyrolysisLossFactor</code>, the heat each unit of burned resource
+carries off.</p>
+</td>
+</tr><tr>
+<td class="field">ablationTempThresh</td>
+<td class="type">number</td>
+<td class="unit">K</td>
+<td><p>The skin temperature the shield starts to burn at (<code>ablationTempThresh</code>).</p>
+</td>
+</tr><tr>
+<td class="field">reentryConductivity</td>
+<td class="type">number</td>
+<td class="unit">1</td>
+<td><p>The <code>heatConductivity</code> the part takes while its shield faces the air
+(<code>reentryConductivity</code>).</p>
+</td>
+</tr><tr>
+<td class="field">nodeName <span class="optional">optional</span></td>
+<td class="type">string | null</td>
+<td class="unit"></td>
+<td><p>The attach node that faces the air while nothing is attached there
+(<code>nodeName</code>), when the part&#39;s conductivity becomes
+<a class="code-ref" href="#schema-EditorAblator"><code>EditorAblator.reentryConductivity</code></a>. <code>null</code> when the module goes by its own
+downward face instead, facing the air while less than a tenth of that face
+is covered.</p>
+</td>
+</tr><tr>
+<td class="field">nodeDirection <span class="optional">optional</span></td>
+<td class="type">object | null</td>
+<td class="unit"></td>
+<td><p>The outward direction of <a class="code-ref" href="#schema-EditorAblator"><code>EditorAblator.nodeName</code></a>&#39;s node in the part&#39;s
+frame, as a unit vector, to match against the part&#39;s stack attachments.
+<code>null</code> when <a class="code-ref" href="#schema-EditorAblator"><code>EditorAblator.nodeName</code></a> is, or the part has no such node.</p>
+<details><summary>Fields</summary><div class="fields-wrap"><table class="fields">
+<thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Unit</th><th scope="col">Description</th></tr></thead>
+<tbody><tr>
+<td class="field">x</td>
+<td class="type">number</td>
+<td class="unit">1</td>
+<td></td>
+</tr><tr>
+<td class="field">y</td>
+<td class="type">number</td>
+<td class="unit">1</td>
+<td></td>
+</tr><tr>
+<td class="field">z</td>
+<td class="type">number</td>
+<td class="unit">1</td>
+<td></td>
+</tr></tbody></table></div></details></td>
+</tr></tbody></table></div>
+</details>
+</article>
 <article class="card" id="schema-EditorActionGroup">
 <header><h3><code>EditorActionGroup</code></h3></header>
 <p class="type-line"><span class="type">object</span></p>
@@ -24888,7 +24981,7 @@ the bits.</p>
 <p class="type-line"><span class="type">object</span></p>
 <div class="description"><p>The air over a launch site, in <a class="code-ref" href="#schema-EditorLaunch"><code>EditorLaunch.atmosphere</code></a>.</p>
 </div>
-<details class="fields-block"><summary><span class="type-label">Fields</span> <span class="count">6 fields</span></summary>
+<details class="fields-block"><summary><span class="type-label">Fields</span> <span class="count">9 fields</span></summary>
 <div class="fields-wrap"><table class="fields">
 <thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Unit</th><th scope="col">Description</th></tr></thead>
 <tbody><tr>
@@ -24927,6 +25020,27 @@ the bits.</p>
 <td class="type">number[]</td>
 <td class="unit"></td>
 <td><p>The air temperature at each altitude over the site as it is now (kelvin).</p>
+</td>
+</tr><tr>
+<td class="field">convectionMultiplier <span class="optional">optional</span></td>
+<td class="type">number | null</td>
+<td class="unit">1</td>
+<td><p>The body&#39;s <code>convectionMultiplier</code>, scaling the heat its air carries into a
+craft. <code>null</code> when the capture carried none.</p>
+</td>
+</tr><tr>
+<td class="field">shockTemperatureMultiplier <span class="optional">optional</span></td>
+<td class="type">number | null</td>
+<td class="unit">1</td>
+<td><p>The body&#39;s <code>shockTemperatureMultiplier</code>, scaling the temperature of the
+shock in front of a craft. <code>null</code> when the capture carried none.</p>
+</td>
+</tr><tr>
+<td class="field">reentryHeatScale <span class="optional">optional</span></td>
+<td class="type">number | null</td>
+<td class="unit">1</td>
+<td><p>The save&#39;s re-entry heating setting as a multiplier (1 at 100%), which
+scales the heat the air carries in. <code>null</code> when the capture carried none.</p>
 </td>
 </tr></tbody></table></div>
 </details>
@@ -24974,7 +25088,7 @@ atmospheres.</p>
 <div class="description"><p>A drag cube: the figures of its six faces in the game&#39;s order, +X, -X, +Y,
 -Y, +Z, -Z.</p>
 </div>
-<details class="fields-block"><summary><span class="type-label">Fields</span> <span class="count">3 fields</span></summary>
+<details class="fields-block"><summary><span class="type-label">Fields</span> <span class="count">5 fields</span></summary>
 <div class="fields-wrap"><table class="fields">
 <thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Unit</th><th scope="col">Description</th></tr></thead>
 <tbody><tr>
@@ -24994,6 +25108,20 @@ atmospheres.</p>
 <td class="type">number[]</td>
 <td class="unit"></td>
 <td><p>The depth of each face (metres). Always six.</p>
+</td>
+</tr><tr>
+<td class="field">center <span class="optional">optional</span></td>
+<td class="type">number[] | null</td>
+<td class="unit"></td>
+<td><p>The middle of the cube&#39;s box in the part&#39;s frame (metres), x, y, z. <code>null</code>
+when the game gave no box.</p>
+</td>
+</tr><tr>
+<td class="field">size <span class="optional">optional</span></td>
+<td class="type">number[] | null</td>
+<td class="unit"></td>
+<td><p>The size of the cube&#39;s box along the part&#39;s axes (metres), x, y, z. <code>null</code>
+when the game gave no box.</p>
 </td>
 </tr></tbody></table></div>
 </details>
@@ -25262,7 +25390,7 @@ marked as in the part&#39;s frame are in the part&#39;s own axes; the part&#39;s
 in the craft is its <code>position</code> on <a class="code-ref" href="#channel-editor.parts"><code>editor.parts</code></a> and its
 <a class="code-ref" href="#schema-EditorPartPhysics"><code>EditorPartPhysics.rotation</code></a>.</p>
 </div>
-<details class="fields-block"><summary><span class="type-label">Fields</span> <span class="count">22 fields</span></summary>
+<details class="fields-block"><summary><span class="type-label">Fields</span> <span class="count">23 fields</span></summary>
 <div class="fields-wrap"><table class="fields">
 <thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Unit</th><th scope="col">Description</th></tr></thead>
 <tbody><tr>
@@ -25304,6 +25432,13 @@ lost. <code>null</code> when the capture carried none, never 0.</p>
 <td class="type">number</td>
 <td class="unit">1</td>
 <td><p>The part&#39;s <code>bodyLiftMultiplier</code>.</p>
+</td>
+</tr><tr>
+<td class="field">thermal <span class="optional">optional</span></td>
+<td class="type"><a class="type-ref" href="#schema-EditorPartThermal">EditorPartThermal</a> | null</td>
+<td class="unit"></td>
+<td><p>The figures the game heats and cools the part with. <code>null</code> when the game
+could not read them, never a block of zeros.</p>
 </td>
 </tr><tr>
 <td class="field">centreOfMassOffset</td>
@@ -25466,6 +25601,92 @@ editor, where nothing runs. Empty for a part with none.</p>
 <td class="type">boolean</td>
 <td class="unit"></td>
 <td><p>Whether the part holds the craft on the pad until its stage fires.</p>
+</td>
+</tr></tbody></table></div>
+</details>
+</article>
+<article class="card" id="schema-EditorPartThermal">
+<header><h3><code>EditorPartThermal</code></h3></header>
+<p class="type-line"><span class="type">object</span></p>
+<div class="description"><p>One part&#39;s thermal figures, in <a class="code-ref" href="#schema-EditorPartPhysics"><code>EditorPartPhysics.thermal</code></a>, as the game&#39;s
+own fields name them. The part&#39;s temperature limits and its present
+temperatures are on <a class="code-ref" href="#channel-vessel.parts"><code>vessel.parts</code></a> and <a class="code-ref" href="#channel-editor.parts"><code>editor.parts</code></a>.</p>
+</div>
+<details class="fields-block"><summary><span class="type-label">Fields</span> <span class="count">11 fields</span></summary>
+<div class="fields-wrap"><table class="fields">
+<thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Unit</th><th scope="col">Description</th></tr></thead>
+<tbody><tr>
+<td class="field">thermalMassModifier</td>
+<td class="type">number</td>
+<td class="unit">1</td>
+<td><p>The part&#39;s <code>thermalMassModifier</code>, scaling the heat its body takes to warm.</p>
+</td>
+</tr><tr>
+<td class="field">skinThermalMassModifier</td>
+<td class="type">number</td>
+<td class="unit">1</td>
+<td><p>The part&#39;s <code>skinThermalMassModifier</code>, scaling the heat its skin takes to
+warm.</p>
+</td>
+</tr><tr>
+<td class="field">skinMassPerArea</td>
+<td class="type">number</td>
+<td class="unit">1</td>
+<td><p>The part&#39;s <code>skinMassPerArea</code>, the mass of skin over each square metre of its
+surface (kg).</p>
+</td>
+</tr><tr>
+<td class="field">heatConductivity</td>
+<td class="type">number</td>
+<td class="unit">1</td>
+<td><p>The part&#39;s <code>heatConductivity</code>, scaling the heat that flows between its skin
+and its body.</p>
+</td>
+</tr><tr>
+<td class="field">skinInternalConductionMult</td>
+<td class="type">number</td>
+<td class="unit">1</td>
+<td><p>The part&#39;s <code>skinInternalConductionMult</code>.</p>
+</td>
+</tr><tr>
+<td class="field">skinSkinConductionMult</td>
+<td class="type">number</td>
+<td class="unit">1</td>
+<td><p>The part&#39;s <code>skinSkinConductionMult</code>, scaling the heat that flows between the
+skin facing the air and the skin behind it.</p>
+</td>
+</tr><tr>
+<td class="field">heatConvectiveConstant</td>
+<td class="type">number</td>
+<td class="unit">1</td>
+<td><p>The part&#39;s <code>heatConvectiveConstant</code>, scaling the heat the air passing it
+carries in.</p>
+</td>
+</tr><tr>
+<td class="field">emissiveConstant</td>
+<td class="type">number</td>
+<td class="unit">ratio</td>
+<td><p>The part&#39;s <code>emissiveConstant</code>, how well its skin radiates heat, from 0 to 1.</p>
+</td>
+</tr><tr>
+<td class="field">absorptiveConstant</td>
+<td class="type">number</td>
+<td class="unit">ratio</td>
+<td><p>The part&#39;s <code>absorptiveConstant</code>, how much of the light falling on its skin
+it takes in, from 0 to 1.</p>
+</td>
+</tr><tr>
+<td class="field">shieldedFromAirstream</td>
+<td class="type">boolean</td>
+<td class="unit"></td>
+<td><p>Whether the part sits inside a fairing or cargo bay, out of the air and the
+light (<code>ShieldedFromAirstream</code>).</p>
+</td>
+</tr><tr>
+<td class="field">ablator <span class="optional">optional</span></td>
+<td class="type"><a class="type-ref" href="#schema-EditorAblator">EditorAblator</a> | null</td>
+<td class="unit"></td>
+<td><p>The part&#39;s heat shield, or <code>null</code> for a part with none.</p>
 </td>
 </tr></tbody></table></div>
 </details>
@@ -25655,7 +25876,7 @@ in kilonewton metres and the provider converts.</p>
 <p class="type-line"><span class="type">object</span></p>
 <div class="description"><p>One resource a part carries and how heavy a unit of it is.</p>
 </div>
-<details class="fields-block"><summary><span class="type-label">Fields</span> <span class="count">3 fields</span></summary>
+<details class="fields-block"><summary><span class="type-label">Fields</span> <span class="count">4 fields</span></summary>
 <div class="fields-wrap"><table class="fields">
 <thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Unit</th><th scope="col">Description</th></tr></thead>
 <tbody><tr>
@@ -25676,6 +25897,14 @@ in kilonewton metres and the provider converts.</p>
 <td class="unit"></td>
 <td><p>The resource&#39;s name as the game shows it, in the game&#39;s language, such as
 &quot;Electric Charge&quot; for <code>ElectricCharge</code>. <code>null</code> where the game gives none.</p>
+</td>
+</tr><tr>
+<td class="field">specificHeatCapacity <span class="optional">optional</span></td>
+<td class="type">number | null</td>
+<td class="unit">1</td>
+<td><p>The heat one tonne of the resource takes to warm by one kelvin
+(<code>PartResourceDefinition.specificHeatCapacity</code>, kJ per tonne-kelvin). <code>null</code>
+when the capture carried none.</p>
 </td>
 </tr></tbody></table></div>
 </details>
