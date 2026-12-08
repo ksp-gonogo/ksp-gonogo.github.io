@@ -500,26 +500,17 @@ import { value as value2 } from "@ksp-gonogo/sitrep-sdk";
 import {
   Badge as Badge2,
   Cluster as Cluster2,
+  CommandedPaddle,
+  ControlLine,
+  ControlLineGroup,
   Panel as Panel2,
-  ReadoutCaption,
   Section as Section2,
   SelectableRow,
   Stepper,
   Text as Text2,
-  ToggleButton,
   Unit as Unit2,
   writeQuantity
 } from "@ksp-gonogo/ui-kit";
-
-// ../../mod/GonogoBreakingGroundUplink/client/src/unreadLabels.ts
-function motorStateText(engaged) {
-  if (engaged === null) return "unknown";
-  return engaged ? "on" : "off";
-}
-function lockStateText(locked) {
-  if (locked === null) return "Lock unknown";
-  return locked ? "Locked" : "Unlocked";
-}
 
 // ../../mod/GonogoBreakingGroundUplink/client/src/RoboticsConsole/servos.ts
 var TARGET_STEP = {
@@ -620,55 +611,47 @@ function RoboticsConsoleView({
           selected.target === null ? /* @__PURE__ */ jsx3(Text2, { level: "muted", size: "lg", role: "status", children: "Target unknown" }) : /* @__PURE__ */ jsx3(Text2, { level: "muted", size: "lg", children: /* @__PURE__ */ jsx3(Unit2, { value: readings.target, decimals }) }),
           showToggles && selected.atTarget !== null && /* @__PURE__ */ jsx3(Badge2, { tone: selected.atTarget ? "go" : void 0, role: "status", children: selected.atTarget ? "AT TARGET" : "MOVING" })
         ] }) }, "readout"),
-        /* @__PURE__ */ jsxs2(Section2, { gap: "related-dense", children: [
-          /* @__PURE__ */ jsxs2(Cluster2, { justify: "start", wrap: true, children: [
-            /* @__PURE__ */ jsx3(ReadoutCaption, { children: "Target" }),
-            /* @__PURE__ */ jsx3(Cluster2, { justify: "start", children: /* @__PURE__ */ jsx3(
-              Stepper,
-              {
-                label: "target",
-                unknown: "unknown",
-                value: targetCommand.commanded,
-                expected: targetCommand.expected,
-                lastSeen: targetCommand.lastSeen,
-                lastSeenCaption: targetCommand.lastSeenCaption,
-                step: TARGET_STEP[selected.type],
-                format: (v) => writeQuantity(value2(unitFor(selected.type), v), { decimals }),
-                command: stepCommand,
-                unavailable: targetCommand.commanded === null ? "The target is not reported" : null
-              }
-            ) })
-          ] }),
-          showToggles && /* @__PURE__ */ jsxs2(Cluster2, { justify: "start", wrap: true, children: [
-            /* @__PURE__ */ jsx3(
-              ToggleButton,
-              {
-                size: "sm",
-                tone: "go",
-                command: motorCommand,
-                state: selected.motorEngaged,
-                name: "Motor",
-                unavailable: selected.motorEngaged === null ? "The motor state is not reported" : null,
-                advise: selected.motorized === false ? "this part has no motor" : null,
-                marking: flagsMarked,
-                children: (shown) => `Motor ${motorStateText(typeof shown === "boolean" ? shown : null)}`
-              }
-            ),
-            /* @__PURE__ */ jsx3(
-              ToggleButton,
-              {
-                size: "sm",
-                tone: "warn",
-                command: lockCommand,
-                state: selected.locked,
-                name: "Lock",
-                unavailable: selected.locked === null ? "The lock state is not reported" : null,
-                marking: flagsMarked,
-                children: (shown) => lockStateText(typeof shown === "boolean" ? shown : null)
-              }
-            )
-          ] })
-        ] }, "target"),
+        /* @__PURE__ */ jsx3(Section2, { gap: "related-dense", children: /* @__PURE__ */ jsxs2(ControlLineGroup, { children: [
+          /* @__PURE__ */ jsx3(ControlLine, { label: "Target", children: /* @__PURE__ */ jsx3(
+            Stepper,
+            {
+              label: "target",
+              unknown: "unknown",
+              value: targetCommand.commanded,
+              expected: targetCommand.expected,
+              lastSeen: targetCommand.lastSeen,
+              lastSeenCaption: targetCommand.lastSeenCaption,
+              step: TARGET_STEP[selected.type],
+              format: (v) => writeQuantity(value2(unitFor(selected.type), v), { decimals }),
+              command: stepCommand,
+              unavailable: targetCommand.commanded === null ? "The target is not reported" : null
+            }
+          ) }),
+          showToggles && /* @__PURE__ */ jsx3(ControlLine, { label: "Motor", children: /* @__PURE__ */ jsx3(
+            CommandedPaddle,
+            {
+              command: motorCommand,
+              state: selected.motorEngaged,
+              name: "Motor",
+              unavailable: selected.motorEngaged === null ? "The motor state is not reported" : null,
+              advise: selected.motorized === false ? "this part has no motor" : null,
+              marking: flagsMarked,
+              "aria-label": "Toggle Motor"
+            }
+          ) }),
+          showToggles && /* @__PURE__ */ jsx3(ControlLine, { label: "Lock", children: /* @__PURE__ */ jsx3(
+            CommandedPaddle,
+            {
+              command: lockCommand,
+              state: selected.locked,
+              name: "Lock",
+              tone: "warn",
+              unavailable: selected.locked === null ? "The lock state is not reported" : null,
+              marking: flagsMarked,
+              "aria-label": "Toggle Lock"
+            }
+          ) })
+        ] }) }, "target"),
         showServoList && /* @__PURE__ */ jsx3(Section2, { gap: "related-dense", "aria-label": "Robotic joints", children: servos.map((s) => /* @__PURE__ */ jsxs2(
           SelectableRow,
           {
@@ -969,11 +952,11 @@ import {
 } from "@ksp-gonogo/sitrep-sdk";
 import {
   Button,
-  Cluster as Cluster3,
-  ReadoutCaption as ReadoutCaption2,
+  CommandedPaddle as CommandedPaddle2,
+  ControlLine as ControlLine2,
+  ControlLineGroup as ControlLineGroup2,
   Section as Section4,
   Stepper as Stepper2,
-  ToggleButton as ToggleButton2,
   writeQuantity as writeQuantity2
 } from "@ksp-gonogo/ui-kit";
 
@@ -1011,27 +994,6 @@ var clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
 
 // ../../mod/GonogoBreakingGroundUplink/client/src/RotorTachometer/RotorControls.tsx
 import { jsx as jsx5, jsxs as jsxs3 } from "react/jsx-runtime";
-var STEPPER_PAIRS = {
-  display: "flex",
-  flexWrap: "wrap",
-  alignItems: "center",
-  columnGap: "var(--gap-related)",
-  rowGap: "var(--gap-related-dense)"
-};
-var STEPPER_PAIR = {
-  display: "flex",
-  flexWrap: "wrap",
-  alignItems: "center",
-  gap: "var(--gap-related-dense)"
-};
-var CAPTION_WIDTH = { minWidth: "9ch" };
-function CaptionCell({ children }) {
-  return /* @__PURE__ */ jsx5("span", { style: CAPTION_WIDTH, children: /* @__PURE__ */ jsx5(ReadoutCaption2, { children }) });
-}
-function brakeStateText(brakePercentage) {
-  if (brakePercentage === null) return "unknown";
-  return brakePercentage > 0 ? "on" : "off";
-}
 function directionText(counterClockwise) {
   if (counterClockwise === null) return "Reverse";
   return counterClockwise ? "CCW" : "CW";
@@ -1052,106 +1014,92 @@ function RotorControls({
   reverseCommand,
   flagsMarked = null
 }) {
-  return /* @__PURE__ */ jsxs3(Section4, { gap: "related-dense", children: [
-    /* @__PURE__ */ jsxs3("div", { style: STEPPER_PAIRS, children: [
-      /* @__PURE__ */ jsxs3("div", { style: STEPPER_PAIR, children: [
-        /* @__PURE__ */ jsx5(CaptionCell, { children: "RPM cap" }),
-        /* @__PURE__ */ jsx5(
-          Stepper2,
-          {
-            label: "RPM cap",
-            unknown: "RPM cap unknown",
-            value: rpmCommand.commanded,
-            expected: rpmCommand.expected,
-            lastSeen: rpmCommand.lastSeen,
-            lastSeenCaption: rpmCommand.lastSeenCaption,
-            min: 0,
-            max: ROTOR_MAX_RPM,
-            step: RPM_STEP,
-            format: (v) => writeQuantity2(value3("rpm", v), { decimals: 0 }),
-            command: rpmStepCommand,
-            unavailable: rpmCommand.commanded === null ? "The RPM cap is not reported" : null
-          }
-        )
-      ] }),
-      /* @__PURE__ */ jsxs3("div", { style: STEPPER_PAIR, children: [
-        /* @__PURE__ */ jsx5(CaptionCell, { children: "Torque" }),
-        /* @__PURE__ */ jsx5(
-          Stepper2,
-          {
-            label: "Torque limit",
-            unknown: "Torque unknown",
-            value: torqueCommand.commanded,
-            expected: torqueCommand.expected,
-            lastSeen: torqueCommand.lastSeen,
-            lastSeenCaption: torqueCommand.lastSeenCaption,
-            min: 0,
-            max: 100,
-            step: TORQUE_STEP,
-            format: (v) => writeQuantity2(value3("%", v), { decimals: 0 }),
-            command: torqueStepCommand,
-            unavailable: torqueCommand.commanded === null ? "The torque limit is not reported" : null
-          }
-        )
-      ] })
-    ] }),
-    /* @__PURE__ */ jsxs3(Cluster3, { justify: "start", wrap: true, children: [
-      /* @__PURE__ */ jsx5(
-        ToggleButton2,
-        {
-          size: "sm",
-          tone: "go",
-          command: motorCommand,
-          state: selected.motorEngaged,
-          name: "Motor",
-          unavailable: selected.motorEngaged === null ? "The motor state is not reported" : null,
-          marking: flagsMarked,
-          children: (shown) => `Motor ${motorStateText(typeof shown === "boolean" ? shown : null)}`
-        }
-      ),
-      /* @__PURE__ */ jsx5(
-        ToggleButton2,
-        {
-          size: "sm",
-          tone: "warn",
-          command: lockCommand,
-          state: selected.locked,
-          name: "Lock",
-          unavailable: selected.locked === null ? "The lock state is not reported" : null,
-          marking: flagsMarked,
-          children: (shown) => lockStateText(typeof shown === "boolean" ? shown : null)
-        }
-      ),
-      /* @__PURE__ */ jsx5(
-        ToggleButton2,
-        {
-          size: "sm",
-          tone: "warn",
-          command: brakeCommand,
-          state: selected.brakePercentage === null ? null : selected.brakePercentage > 0,
-          name: "Brake",
-          unavailable: selected.brakePercentage === null ? "The brake is not reported" : null,
-          marking: flagsMarked,
-          children: (shown) => `Brake ${brakeStateText(typeof shown === "boolean" ? shown ? 100 : 0 : null)}`
-        }
-      ),
-      /* @__PURE__ */ jsx5(
-        Button,
-        {
-          size: "sm",
-          "aria-label": reverseLabel(selected.counterClockwise),
-          command: reverseCommand,
-          children: directionText(selected.counterClockwise)
-        }
-      )
-    ] })
-  ] });
+  return /* @__PURE__ */ jsx5(Section4, { gap: "related-dense", children: /* @__PURE__ */ jsxs3(ControlLineGroup2, { children: [
+    /* @__PURE__ */ jsx5(ControlLine2, { label: "RPM cap", children: /* @__PURE__ */ jsx5(
+      Stepper2,
+      {
+        label: "RPM cap",
+        unknown: "RPM cap unknown",
+        value: rpmCommand.commanded,
+        expected: rpmCommand.expected,
+        lastSeen: rpmCommand.lastSeen,
+        lastSeenCaption: rpmCommand.lastSeenCaption,
+        min: 0,
+        max: ROTOR_MAX_RPM,
+        step: RPM_STEP,
+        format: (v) => writeQuantity2(value3("rpm", v), { decimals: 0 }),
+        command: rpmStepCommand,
+        unavailable: rpmCommand.commanded === null ? "The RPM cap is not reported" : null
+      }
+    ) }),
+    /* @__PURE__ */ jsx5(ControlLine2, { label: "Torque", children: /* @__PURE__ */ jsx5(
+      Stepper2,
+      {
+        label: "Torque limit",
+        unknown: "Torque unknown",
+        value: torqueCommand.commanded,
+        expected: torqueCommand.expected,
+        lastSeen: torqueCommand.lastSeen,
+        lastSeenCaption: torqueCommand.lastSeenCaption,
+        min: 0,
+        max: 100,
+        step: TORQUE_STEP,
+        format: (v) => writeQuantity2(value3("%", v), { decimals: 0 }),
+        command: torqueStepCommand,
+        unavailable: torqueCommand.commanded === null ? "The torque limit is not reported" : null
+      }
+    ) }),
+    /* @__PURE__ */ jsx5(ControlLine2, { label: "Motor", children: /* @__PURE__ */ jsx5(
+      CommandedPaddle2,
+      {
+        command: motorCommand,
+        state: selected.motorEngaged,
+        name: "Motor",
+        unavailable: selected.motorEngaged === null ? "The motor state is not reported" : null,
+        marking: flagsMarked,
+        "aria-label": "Toggle Motor"
+      }
+    ) }),
+    /* @__PURE__ */ jsx5(ControlLine2, { label: "Lock", children: /* @__PURE__ */ jsx5(
+      CommandedPaddle2,
+      {
+        command: lockCommand,
+        state: selected.locked,
+        name: "Lock",
+        tone: "warn",
+        unavailable: selected.locked === null ? "The lock state is not reported" : null,
+        marking: flagsMarked,
+        "aria-label": "Toggle Lock"
+      }
+    ) }),
+    /* @__PURE__ */ jsx5(ControlLine2, { label: "Brake", children: /* @__PURE__ */ jsx5(
+      CommandedPaddle2,
+      {
+        command: brakeCommand,
+        state: selected.brakePercentage === null ? null : selected.brakePercentage > 0,
+        name: "Brake",
+        tone: "warn",
+        unavailable: selected.brakePercentage === null ? "The brake is not reported" : null,
+        marking: flagsMarked,
+        "aria-label": "Toggle Brake"
+      }
+    ) }),
+    /* @__PURE__ */ jsx5(
+      Button,
+      {
+        size: "sm",
+        "aria-label": reverseLabel(selected.counterClockwise),
+        command: reverseCommand,
+        children: directionText(selected.counterClockwise)
+      }
+    )
+  ] }) });
 }
 
 // ../../mod/GonogoBreakingGroundUplink/client/src/RotorTachometer/RotorGauge.tsx
 import { value as quantity2 } from "@ksp-gonogo/sitrep-sdk";
 import {
-  Cluster as Cluster4,
+  Cluster as Cluster3,
   Dial,
   Section as Section5,
   useElementSize,
@@ -1172,7 +1120,7 @@ function RotorGauge({
     Math.round(gaugeMaxH / 0.58)
   );
   const gaugeH = Math.round(gaugeW * 0.58);
-  return /* @__PURE__ */ jsx6(Section5, { children: /* @__PURE__ */ jsx6(Cluster4, { justify: "center", ref: gaugeRef, children: /* @__PURE__ */ jsx6(
+  return /* @__PURE__ */ jsx6(Section5, { children: /* @__PURE__ */ jsx6(Cluster3, { justify: "center", ref: gaugeRef, children: /* @__PURE__ */ jsx6(
     Dial,
     {
       startAngle: -90,

@@ -16415,7 +16415,7 @@ product, so how to show it (for example as a percentage) is up to the
 widget.</p>
 </div>
 <details class="fields-block" id="schema-DockAlignment">
-<summary><span class="type-label">Payload</span> <span class="type"><a class="type-ref" href="#schema-DockAlignment">DockAlignment</a></span> <span class="count">16 fields</span></summary>
+<summary><span class="type-label">Payload</span> <span class="type"><a class="type-ref" href="#schema-DockAlignment">DockAlignment</a></span> <span class="count">19 fields</span></summary>
 <div class="fields-wrap"><table class="fields">
 <thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Unit</th><th scope="col">Description</th></tr></thead>
 <tbody><tr>
@@ -16620,6 +16620,87 @@ right, up or forward and their opposites). Null when that vessel is not
 loaded or the game did not report it.</p>
 </td>
 </tr><tr>
+<td class="field">targetPortForward <span class="optional">optional</span></td>
+<td class="type">object | null</td>
+<td class="unit"></td>
+<td><p>The targeted port&#39;s docking axis (its forward) as a unit vector in the
+game&#39;s scene axes, as <a class="code-ref" href="#schema-DockAlignment"><code>DockAlignment.ownPortForward</code></a> gives the own port&#39;s.
+With it and <a class="code-ref" href="#schema-DockAlignment"><code>DockAlignment.forwardDot</code></a> the angle between the two ports can
+be followed as the craft turn. Null only when the targeted port&#39;s transform
+was unavailable this tick.</p>
+<details><summary>Fields</summary><div class="fields-wrap"><table class="fields">
+<thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Unit</th><th scope="col">Description</th></tr></thead>
+<tbody><tr>
+<td class="field">x</td>
+<td class="type">number</td>
+<td class="unit">1</td>
+<td></td>
+</tr><tr>
+<td class="field">y</td>
+<td class="type">number</td>
+<td class="unit">1</td>
+<td></td>
+</tr><tr>
+<td class="field">z</td>
+<td class="type">number</td>
+<td class="unit">1</td>
+<td></td>
+</tr></tbody></table></div></details></td>
+</tr><tr>
+<td class="field">ownAngularVelocity <span class="optional">optional</span></td>
+<td class="type">object | null</td>
+<td class="unit"></td>
+<td><p>How the own craft turns, as a rotation vector in the game&#39;s scene axes (the
+axes <a class="code-ref" href="#schema-DockAlignment"><code>DockAlignment.ownPortRight</code></a> is given in): its direction is the axis of
+the turn by the right-hand rule and its length the turn rate, in revolutions
+per minute. With the own port&#39;s axes it gives how the port&#39;s facing is
+changing. Null when the craft is on rails, since the game does not turn a
+craft on rails, or when the game did not report its turn this tick.</p>
+<details><summary>Fields</summary><div class="fields-wrap"><table class="fields">
+<thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Unit</th><th scope="col">Description</th></tr></thead>
+<tbody><tr>
+<td class="field">x</td>
+<td class="type">number</td>
+<td class="unit">rpm</td>
+<td></td>
+</tr><tr>
+<td class="field">y</td>
+<td class="type">number</td>
+<td class="unit">rpm</td>
+<td></td>
+</tr><tr>
+<td class="field">z</td>
+<td class="type">number</td>
+<td class="unit">rpm</td>
+<td></td>
+</tr></tbody></table></div></details></td>
+</tr><tr>
+<td class="field">targetAngularVelocity <span class="optional">optional</span></td>
+<td class="type">object | null</td>
+<td class="unit"></td>
+<td><p>How the targeted port&#39;s vessel turns, as <a class="code-ref" href="#schema-DockAlignment"><code>DockAlignment.ownAngularVelocity</code></a>
+gives it for the own craft. Null when that vessel is not loaded, since an
+unloaded vessel does not turn in the game&#39;s physics, or when the game did
+not report it.</p>
+<details><summary>Fields</summary><div class="fields-wrap"><table class="fields">
+<thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Unit</th><th scope="col">Description</th></tr></thead>
+<tbody><tr>
+<td class="field">x</td>
+<td class="type">number</td>
+<td class="unit">rpm</td>
+<td></td>
+</tr><tr>
+<td class="field">y</td>
+<td class="type">number</td>
+<td class="unit">rpm</td>
+<td></td>
+</tr><tr>
+<td class="field">z</td>
+<td class="type">number</td>
+<td class="unit">rpm</td>
+<td></td>
+</tr></tbody></table></div></details></td>
+</tr><tr>
 <td class="field">meta</td>
 <td class="type"><a class="type-ref" href="#schema-PayloadMeta">PayloadMeta</a></td>
 <td class="unit"></td>
@@ -16666,6 +16747,21 @@ loaded or the game did not report it.</p>
     &quot;targetSasOn&quot;: &quot;&lt;targetSasOn: true or false or null&gt;&quot;,
     &quot;targetSasMode&quot;: &quot;&lt;targetSasMode&gt;&quot;,
     &quot;targetTranslating&quot;: &quot;&lt;targetTranslating: true or false or null&gt;&quot;,
+    &quot;targetPortForward&quot;: {
+      &quot;x&quot;: &quot;&lt;x: number&gt;&quot;,
+      &quot;y&quot;: &quot;&lt;y: number&gt;&quot;,
+      &quot;z&quot;: &quot;&lt;z: number&gt;&quot;
+    },
+    &quot;ownAngularVelocity&quot;: {
+      &quot;x&quot;: &quot;&lt;x: number rpm&gt;&quot;,
+      &quot;y&quot;: &quot;&lt;y: number rpm&gt;&quot;,
+      &quot;z&quot;: &quot;&lt;z: number rpm&gt;&quot;
+    },
+    &quot;targetAngularVelocity&quot;: {
+      &quot;x&quot;: &quot;&lt;x: number rpm&gt;&quot;,
+      &quot;y&quot;: &quot;&lt;y: number rpm&gt;&quot;,
+      &quot;z&quot;: &quot;&lt;z: number rpm&gt;&quot;
+    },
     &quot;meta&quot;: {
       &quot;source&quot;: &quot;&lt;source&gt;&quot;
     }
@@ -28678,12 +28774,11 @@ stand-in for retracted.</li>
 (<a class="code-ref" href="#schema-PartResourceFlow"><code>PartResourceFlow.flow</code></a>/<a class="code-ref" href="#schema-PartResourceFlow"><code>PartResourceFlow.nominalFlow</code></a>).</p>
 <p><strong>Flow scope.</strong> <a class="code-ref" href="#schema-PartResourceFlow"><code>PartResourceFlow.flow</code></a> and <a class="code-ref" href="#schema-PartResourceFlow"><code>PartResourceFlow.nominalFlow</code></a>
 are populated only for modules whose live rate can be read directly: solar
-panels (<code>ModuleDeployableSolarPanel.flowRate</code> and <code>chargeRate</code>), alternators
-(<code>ModuleAlternator.outputRate</code>), and engine propellant consumption
-(<code>Propellant.currentRequirement</code>, signed negative). Resource converters,
-fuel cells and drills report storage only, with no rate.
-<a class="code-ref" href="#schema-PartResourceFlow"><code>PartResourceFlow.nominalFlow</code></a> is <code>null</code> whenever it would equal
-<a class="code-ref" href="#schema-PartResourceFlow"><code>PartResourceFlow.flow</code></a>.</p>
+panels, alternators, and engine propellant consumption (signed negative). An
+engine making no thrust reads zero for each of its propellants, and so does
+its alternator. Resource converters, fuel cells and drills report storage
+only, with no rate. <a class="code-ref" href="#schema-PartResourceFlow"><code>PartResourceFlow.nominalFlow</code></a> is <code>null</code> whenever it
+would equal <a class="code-ref" href="#schema-PartResourceFlow"><code>PartResourceFlow.flow</code></a>.</p>
 </div>
 <details class="fields-block"><summary><span class="type-label">Fields</span> <span class="count">8 fields</span></summary>
 <div class="fields-wrap"><table class="fields">
@@ -28705,8 +28800,9 @@ read.</p>
 <td class="field">flow <span class="optional">optional</span></td>
 <td class="type">number | null</td>
 <td class="unit">units/s</td>
-<td><p>Signed units per second: positive is producing, negative is consuming.
-<code>null</code> when no module with a readable rate contributes.</p>
+<td><p>Signed units per second: positive is producing, negative is consuming. Zero
+for each propellant of an engine making no thrust, and for that engine&#39;s
+alternator. <code>null</code> when no module with a readable rate contributes.</p>
 </td>
 </tr><tr>
 <td class="field">nominalFlow <span class="optional">optional</span></td>
