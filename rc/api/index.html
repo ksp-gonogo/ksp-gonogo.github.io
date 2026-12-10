@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Gonogo API</title>
-<meta name="description" content="The WebSocket API of the Gonogo mod, contract version 52.12.0: every channel and command, with a console that sends frames to a running game." />
+<meta name="description" content="The WebSocket API of the Gonogo mod, contract version 52.13.0: every channel and command, with a console that sends frames to a running game." />
 <style>
 *,
 *::before,
@@ -1015,7 +1015,7 @@ pre code {
 <button type="button" id="nav-toggle" class="nav-toggle" aria-controls="sidebar" aria-expanded="false">Contents</button>
 <a class="brand" href="https://ksp-gonogo.github.io/">gonogo</a>
 <span class="crumb">API</span>
-<span class="version">contract 52.12.0</span>
+<span class="version">contract 52.13.0</span>
 <span class="spacer"></span>
 <button type="button" id="theme-toggle">Light</button>
 <button type="button" id="console-toggle" class="console-toggle" aria-controls="console" aria-expanded="false">Console</button>
@@ -1692,7 +1692,7 @@ means, all over one socket.</p>
   &quot;bootId&quot;: &quot;5b0d6c2e&quot;,
   &quot;modVersion&quot;: &quot;1.0.0&quot;,
   &quot;contractMajor&quot;: 52,
-  &quot;contractMinor&quot;: 12
+  &quot;contractMinor&quot;: 13
 }</code></pre><pre class="json"><code>{
   &quot;type&quot;: &quot;game-state&quot;,
   &quot;state&quot;: &quot;ready&quot;,
@@ -27657,7 +27657,7 @@ equal to each other or to <a class="code-ref" href="#schema-ManeuverNode"><code>
 modelled&quot;, while a zero duration with a thrust would mean infinite
 acceleration.</p>
 </div>
-<details class="fields-block"><summary><span class="type-label">Fields</span> <span class="count">10 fields</span></summary>
+<details class="fields-block"><summary><span class="type-label">Fields</span> <span class="count">11 fields</span></summary>
 <div class="fields-wrap"><table class="fields">
 <thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Unit</th><th scope="col">Description</th></tr></thead>
 <tbody><tr>
@@ -27744,6 +27744,17 @@ as for <a class="code-ref" href="#schema-ManeuverNode"><code>ManeuverNode.dvRadi
 <td class="unit">m/s</td>
 <td><p>Magnitude of the burn&#39;s delta-v, in m/s. Null only if KSP&#39;s own dv magnitude
 was non-finite this tick, as for <a class="code-ref" href="#schema-ManeuverNode"><code>ManeuverNode.dvRadial</code></a>.</p>
+</td>
+</tr><tr>
+<td class="field">dvRemaining <span class="optional">optional</span></td>
+<td class="type">number | null</td>
+<td class="unit">m/s</td>
+<td><p>The delta-v this node still has left to burn from the vessel&#39;s current
+orbit, in m/s, as the game&#39;s own maneuver display reckons it. It equals
+<a class="code-ref" href="#schema-ManeuverNode"><code>ManeuverNode.dvTotal</code></a> until the burn starts and falls towards zero as it is
+flown, while <a class="code-ref" href="#schema-ManeuverNode"><code>ManeuverNode.dvTotal</code></a> stays at the planned figure. Null where
+the game has no figure to give: a plan restored from a save while a kerbal
+is out of the craft, or a non-finite reading this tick.</p>
 </td>
 </tr><tr>
 <td class="field">patches</td>
