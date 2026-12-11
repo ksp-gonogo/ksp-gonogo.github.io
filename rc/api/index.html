@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Gonogo API</title>
-<meta name="description" content="The WebSocket API of the Gonogo mod, contract version 52.13.0: every channel and command, with a console that sends frames to a running game." />
+<meta name="description" content="The WebSocket API of the Gonogo mod, contract version 52.14.0: every channel and command, with a console that sends frames to a running game." />
 <style>
 *,
 *::before,
@@ -1015,7 +1015,7 @@ pre code {
 <button type="button" id="nav-toggle" class="nav-toggle" aria-controls="sidebar" aria-expanded="false">Contents</button>
 <a class="brand" href="https://ksp-gonogo.github.io/">gonogo</a>
 <span class="crumb">API</span>
-<span class="version">contract 52.13.0</span>
+<span class="version">contract 52.14.0</span>
 <span class="spacer"></span>
 <button type="button" id="theme-toggle">Light</button>
 <button type="button" id="console-toggle" class="console-toggle" aria-controls="console" aria-expanded="false">Console</button>
@@ -1692,7 +1692,7 @@ means, all over one socket.</p>
   &quot;bootId&quot;: &quot;5b0d6c2e&quot;,
   &quot;modVersion&quot;: &quot;1.0.0&quot;,
   &quot;contractMajor&quot;: 52,
-  &quot;contractMinor&quot;: 13
+  &quot;contractMinor&quot;: 14
 }</code></pre><pre class="json"><code>{
   &quot;type&quot;: &quot;game-state&quot;,
   &quot;state&quot;: &quot;ready&quot;,
@@ -13952,8 +13952,9 @@ not be read as either editor.</p>
 <td class="field">requiresFunds <span class="optional">optional</span></td>
 <td class="type">number | null</td>
 <td class="unit">funds</td>
-<td><p>Funds needed before this can launch, the full craft cost
-(<code>CraftProfileInfo.totalCost</code>).</p>
+<td><p>Funds needed before this can launch: the full craft cost
+(<code>CraftProfileInfo.totalCost</code>), or what a mod that performs this launch
+charges for it, which is zero for a vehicle it has already paid for.</p>
 </td>
 </tr><tr>
 <td class="field">missingParts <span class="optional">optional</span></td>
@@ -26892,7 +26893,7 @@ empty when it gave none.</p>
 not be decided from the arguments supplied, or could not be decided from the
 game&#39;s state.</p>
 </div>
-<details class="fields-block"><summary><span class="type-label">Fields</span> <span class="count">4 values</span></summary>
+<details class="fields-block"><summary><span class="type-label">Fields</span> <span class="count">5 values</span></summary>
 <div class="fields-wrap"><table class="fields">
 <thead><tr><th scope="col">Value</th><th scope="col">Name</th><th scope="col">Description</th></tr></thead>
 <tbody><tr>
@@ -26917,6 +26918,12 @@ facility KSP does not track under the name declared. Distinct from
 <a class="code-ref" href="#schema-GateOutcome"><code>2 (Abstain)</code></a> because nothing further the caller supplies will
 resolve it, and distinct from <a class="code-ref" href="#schema-GateOutcome"><code>0 (Pass)</code></a> because an unreadable limit
 is not the same as no limit.</td>
+</tr><tr>
+<td class="field">4</td>
+<td class="field">Advise</td>
+<td>Nothing blocks this, but an advisory requirement is not met. The command is
+sent when pressed at any delay; the verdict&#39;s error code and detail say what
+is not met, for the control to show beside it.</td>
 </tr></tbody></table></div>
 </details>
 </article>
