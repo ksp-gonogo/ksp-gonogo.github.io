@@ -27756,10 +27756,11 @@ was non-finite this tick, as for <a class="code-ref" href="#schema-ManeuverNode"
 <td class="field">dvRemaining <span class="optional">optional</span></td>
 <td class="type">number | null</td>
 <td class="unit">m/s</td>
-<td><p>The delta-v this node still has left to burn from the vessel&#39;s current
-orbit, in m/s, as the game&#39;s own maneuver display reckons it. It equals
+<td><p>The delta-v this node still has left to burn, in m/s. On the first node it
+is the game&#39;s own maneuver display figure, which equals
 <a class="code-ref" href="#schema-ManeuverNode"><code>ManeuverNode.dvTotal</code></a> until the burn starts and falls towards zero as it is
-flown, while <a class="code-ref" href="#schema-ManeuverNode"><code>ManeuverNode.dvTotal</code></a> stays at the planned figure. Null where
+flown, while <a class="code-ref" href="#schema-ManeuverNode"><code>ManeuverNode.dvTotal</code></a> stays at the planned figure. On a later
+node it equals <a class="code-ref" href="#schema-ManeuverNode"><code>ManeuverNode.dvTotal</code></a> until the node is first. Null where
 the game has no figure to give: a plan restored from a save while a kerbal
 is out of the craft, or a non-finite reading this tick.</p>
 </td>
