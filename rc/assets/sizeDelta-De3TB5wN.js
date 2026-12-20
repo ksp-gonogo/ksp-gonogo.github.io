@@ -149,7 +149,9 @@ import{j as a}from"./ext-react-jsx-runtime-Cf8x2fCZ.js";import{r as d}from"./ext
 
   ${({$straddle:e})=>e?S`
           position: absolute;
-          right: var(--inset-console-foot);
+          right: calc(
+            var(--inset-console-foot) + var(--inset-console-standing)
+          );
           top: var(--inset-console-foot-straddled);
           transform: translateY(-50%);
           z-index: 1;
