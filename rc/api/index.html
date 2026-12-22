@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Gonogo API</title>
-<meta name="description" content="The WebSocket API of the Gonogo mod, contract version 52.14.0: every channel and command, with a console that sends frames to a running game." />
+<meta name="description" content="The WebSocket API of the Gonogo mod, contract version 52.18.0: every channel and command, with a console that sends frames to a running game." />
 <style>
 *,
 *::before,
@@ -1015,7 +1015,7 @@ pre code {
 <button type="button" id="nav-toggle" class="nav-toggle" aria-controls="sidebar" aria-expanded="false">Contents</button>
 <a class="brand" href="https://ksp-gonogo.github.io/">gonogo</a>
 <span class="crumb">API</span>
-<span class="version">contract 52.14.0</span>
+<span class="version">contract 52.18.0</span>
 <span class="spacer"></span>
 <button type="button" id="theme-toggle">Light</button>
 <button type="button" id="console-toggle" class="console-toggle" aria-controls="console" aria-expanded="false">Console</button>
@@ -1464,7 +1464,7 @@ pre code {
 <p class="nav-heading">Reference</p>
 <ul>
 <li class="nav-group" data-view="schemas"><details>
-<summary>Shared types <span class="count">203</span></summary>
+<summary>Shared types <span class="count">205</span></summary>
 <ul>
 <li data-name="ActionBinding"><a href="#schema-ActionBinding" title="ActionBinding">ActionBinding</a></li>
 <li data-name="ActionGroupState"><a href="#schema-ActionGroupState" title="ActionGroupState">ActionGroupState</a></li>
@@ -1539,6 +1539,7 @@ pre code {
 <li data-name="EditorEngine"><a href="#schema-EditorEngine" title="EditorEngine">EditorEngine</a></li>
 <li data-name="EditorGroupAction"><a href="#schema-EditorGroupAction" title="EditorGroupAction">EditorGroupAction</a></li>
 <li data-name="EditorLiftingSurface"><a href="#schema-EditorLiftingSurface" title="EditorLiftingSurface">EditorLiftingSurface</a></li>
+<li data-name="EditorPanelSunRay"><a href="#schema-EditorPanelSunRay" title="EditorPanelSunRay">EditorPanelSunRay</a></li>
 <li data-name="EditorParachute"><a href="#schema-EditorParachute" title="EditorParachute">EditorParachute</a></li>
 <li data-name="EditorPartPhysics"><a href="#schema-EditorPartPhysics" title="EditorPartPhysics">EditorPartPhysics</a></li>
 <li data-name="EditorPartThermal"><a href="#schema-EditorPartThermal" title="EditorPartThermal">EditorPartThermal</a></li>
@@ -1602,6 +1603,7 @@ pre code {
 <li data-name="PartModuleState"><a href="#schema-PartModuleState" title="PartModuleState">PartModuleState</a></li>
 <li data-name="PartResourceFlow"><a href="#schema-PartResourceFlow" title="PartResourceFlow">PartResourceFlow</a></li>
 <li data-name="PartSeats"><a href="#schema-PartSeats" title="PartSeats">PartSeats</a></li>
+<li data-name="PartShapeMesh"><a href="#schema-PartShapeMesh" title="PartShapeMesh">PartShapeMesh</a></li>
 <li data-name="PartShapePose"><a href="#schema-PartShapePose" title="PartShapePose">PartShapePose</a></li>
 <li data-name="PathSpacing"><a href="#schema-PathSpacing" title="PathSpacing">PathSpacing</a></li>
 <li data-name="PayloadMeta"><a href="#schema-PayloadMeta" title="PayloadMeta">PayloadMeta</a></li>
@@ -1693,7 +1695,7 @@ means, all over one socket.</p>
   &quot;bootId&quot;: &quot;5b0d6c2e&quot;,
   &quot;modVersion&quot;: &quot;1.0.0&quot;,
   &quot;contractMajor&quot;: 52,
-  &quot;contractMinor&quot;: 14
+  &quot;contractMinor&quot;: 18
 }</code></pre><pre class="json"><code>{
   &quot;type&quot;: &quot;game-state&quot;,
   &quot;state&quot;: &quot;ready&quot;,
@@ -3624,7 +3626,7 @@ A step that has ended aboard stays ended and is never fired again, the step
 that was active keeps the instant it became active, and every alarm of the
 earlier plan that the new one does not list is removed. An upload with no
 steps takes the plan off the craft. An upload of a revision lower than the
-one the craft holds for the same plan is ignored.</p>
+last one the craft took is ignored, whichever plan either was of.</p>
 </div>
 <details class="fields-block" id="schema-PlanUploadArgs">
 <summary><span class="type-label">Arguments</span> <span class="type"><a class="type-ref" href="#schema-PlanUploadArgs">PlanUploadArgs</a></span> <span class="count">5 fields</span></summary>
@@ -3653,7 +3655,7 @@ this craft&#39;s own vantage and acts on it.</p>
 <td class="field">revision</td>
 <td class="type">number</td>
 <td class="unit">count</td>
-<td><p>Counts up with each upload of the plan to this craft.</p>
+<td><p>Counts up with each upload to this craft, across every plan sent to it.</p>
 </td>
 </tr><tr>
 <td class="field">steps</td>
@@ -7715,6 +7717,25 @@ game&#39;s own drag does not act on the craft and no model stands in for it.</p>
           &quot;z&quot;: &quot;&lt;z: number m&gt;&quot;
         },
         &quot;dragCube&quot;: &quot;&lt;dragCube&gt;&quot;,
+        &quot;colliders&quot;: [
+          {
+            &quot;key&quot;: &quot;&lt;key&gt;&quot;,
+            &quot;shown&quot;: &quot;&lt;shown: true or false&gt;&quot;,
+            &quot;min&quot;: {
+              &quot;x&quot;: null,
+              &quot;y&quot;: null,
+              &quot;z&quot;: null
+            },
+            &quot;max&quot;: {
+              &quot;x&quot;: null,
+              &quot;y&quot;: null,
+              &quot;z&quot;: null
+            },
+            &quot;positions&quot;: &quot;&lt;positions&gt;&quot;,
+            &quot;indices&quot;: &quot;&lt;indices&gt;&quot;,
+            &quot;sourceTriangles&quot;: &quot;&lt;sourceTriangles: number count&gt;&quot;
+          }
+        ],
         &quot;dragModel&quot;: &quot;&lt;dragModel&gt;&quot;,
         &quot;resources&quot;: [
           {
@@ -15682,7 +15703,10 @@ asteroids are included.</p>
         &quot;endedUt&quot;: &quot;&lt;endedUt: number ut or null&gt;&quot;,
         &quot;endKind&quot;: &quot;&lt;endKind&gt;&quot;,
         &quot;crewDead&quot;: &quot;&lt;crewDead: number count or null&gt;&quot;,
-        &quot;crewMissing&quot;: &quot;&lt;crewMissing: number count or null&gt;&quot;
+        &quot;crewMissing&quot;: &quot;&lt;crewMissing: number count or null&gt;&quot;,
+        &quot;cameraPartIds&quot;: [
+          &quot;&lt;cameraPartIds item&gt;&quot;
+        ]
       }
     ]
   },
@@ -17078,6 +17102,25 @@ game&#39;s own drag does not act on the vessel and no model stands in for it.</p
           &quot;z&quot;: &quot;&lt;z: number m&gt;&quot;
         },
         &quot;dragCube&quot;: &quot;&lt;dragCube&gt;&quot;,
+        &quot;colliders&quot;: [
+          {
+            &quot;key&quot;: &quot;&lt;key&gt;&quot;,
+            &quot;shown&quot;: &quot;&lt;shown: true or false&gt;&quot;,
+            &quot;min&quot;: {
+              &quot;x&quot;: null,
+              &quot;y&quot;: null,
+              &quot;z&quot;: null
+            },
+            &quot;max&quot;: {
+              &quot;x&quot;: null,
+              &quot;y&quot;: null,
+              &quot;z&quot;: null
+            },
+            &quot;positions&quot;: &quot;&lt;positions&gt;&quot;,
+            &quot;indices&quot;: &quot;&lt;indices&gt;&quot;,
+            &quot;sourceTriangles&quot;: &quot;&lt;sourceTriangles: number count&gt;&quot;
+          }
+        ],
         &quot;dragModel&quot;: &quot;&lt;dragModel&gt;&quot;,
         &quot;resources&quot;: [
           {
@@ -17457,7 +17500,7 @@ a leftover reading from orbit, or a 0 from a body with no terrain.</p>
 (no terrain fit, not in an atmosphere, and so on), never an unverified 0.</p>
 </div>
 <details class="fields-block" id="schema-VesselLanding">
-<summary><span class="type-label">Payload</span> <span class="type"><a class="type-ref" href="#schema-VesselLanding">VesselLanding</a></span> <span class="count">27 fields</span></summary>
+<summary><span class="type-label">Payload</span> <span class="type"><a class="type-ref" href="#schema-VesselLanding">VesselLanding</a></span> <span class="count">29 fields</span></summary>
 <div class="fields-wrap"><table class="fields">
 <thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Unit</th><th scope="col">Description</th></tr></thead>
 <tbody><tr>
@@ -17636,16 +17679,20 @@ read.</p>
 <td class="type">number | null</td>
 <td class="unit">m/s</td>
 <td><p>Projected touchdown speed in m/s under a terminal descent to the ground
-(terminal velocity scaled to ground-level density). In an atmosphere, use
-this rather than a vacuum impact speed. Null outside an atmosphere.</p>
+(terminal velocity scaled to ground-level density), on the drag measured
+now. It leaves out any parachute still to open fully;
+<a class="code-ref" href="#schema-VesselLanding"><code>VesselLanding.fullDeployTouchdownSpeed</code></a> counts them. In an atmosphere, use
+one of the two rather than a vacuum impact speed. Null outside an
+atmosphere.</p>
 </td>
 </tr><tr>
 <td class="field">atmosphericTimeToImpact <span class="optional">optional</span></td>
 <td class="type">number | null</td>
 <td class="unit">s</td>
 <td><p>Atmosphere-aware time to impact in seconds, integrating the
-terminal-velocity profile down the density column. Null outside an
-atmosphere.</p>
+terminal-velocity profile down the density column on the drag measured now.
+<a class="code-ref" href="#schema-VesselLanding"><code>VesselLanding.fullDeployTimeToImpact</code></a> is the same with the parachutes still
+to open counted. Null outside an atmosphere.</p>
 </td>
 </tr><tr>
 <td class="field">descentRegime <span class="optional">optional</span></td>
@@ -17671,8 +17718,11 @@ atmosphere, and for a weightless vessel.</p>
 <td><p>Parachute state affecting the estimate: <code>&quot;none&quot;</code> (no parachute is staged or
 open), <code>&quot;armed&quot;</code> (a parachute is staged and waiting to open: a future jump
 in drag the estimate cannot see, so flag it) or <code>&quot;deployed&quot;</code> (a parachute is
-open or semi-deployed, so its drag is already in the measurement). Null
-outside an atmosphere.</p>
+open or semi-deployed). A semi-deployed parachute&#39;s streamer is in the
+measured drag, and the far greater drag it gives once fully open is not:
+<a class="code-ref" href="#schema-VesselLanding"><code>VesselLanding.parachuteDeployment</code></a> tells the two apart, and
+<a class="code-ref" href="#schema-VesselLanding"><code>VesselLanding.fullDeployTouchdownSpeed</code></a> counts the opening. Null outside an
+atmosphere.</p>
 </td>
 </tr><tr>
 <td class="field">parachuteDeployment <span class="optional">optional</span></td>
@@ -17706,6 +17756,26 @@ already open or cut, and for a parachute the game does not rate.</p>
 parachute opens fully, the greatest when there are several, since that one
 opens first. Null when none is armed or semi-deployed, outside an
 atmosphere, and for a parachute the game does not report one for.</p>
+</td>
+</tr><tr>
+<td class="field">fullDeployTouchdownSpeed <span class="optional">optional</span></td>
+<td class="type">number | null</td>
+<td class="unit">m/s</td>
+<td><p>Projected touchdown speed in m/s once the parachutes that are armed,
+semi-deployed or part way through opening have opened as far as they can
+before the ground. A parachute that opens too low to finish slowing the
+craft gives the speed it still has when it lands. Null when no parachute has
+still to open fully, when none of them opens above the ground, for a
+parachute whose drag the game does not report, and outside an atmosphere.</p>
+</td>
+</tr><tr>
+<td class="field">fullDeployTimeToImpact <span class="optional">optional</span></td>
+<td class="type">number | null</td>
+<td class="unit">s</td>
+<td><p>Time to impact in seconds for the same fall as
+<a class="code-ref" href="#schema-VesselLanding"><code>VesselLanding.fullDeployTouchdownSpeed</code></a>: on the drag measured now down to
+the height the first parachute opens fully at, then slowing under it. Null
+whenever that speed is null.</p>
 </td>
 </tr><tr>
 <td class="field">meta</td>
@@ -17753,6 +17823,8 @@ atmosphere, and for a parachute the game does not report one for.</p>
     &quot;parachuteDeployment&quot;: &quot;&lt;parachuteDeployment, or null&gt;&quot;,
     &quot;parachuteDeploySafety&quot;: &quot;&lt;parachuteDeploySafety, or null&gt;&quot;,
     &quot;parachuteFullDeployAltitude&quot;: &quot;&lt;parachuteFullDeployAltitude: number m or null&gt;&quot;,
+    &quot;fullDeployTouchdownSpeed&quot;: &quot;&lt;fullDeployTouchdownSpeed: number m/s or null&gt;&quot;,
+    &quot;fullDeployTimeToImpact&quot;: &quot;&lt;fullDeployTimeToImpact: number s or null&gt;&quot;,
     &quot;meta&quot;: {
       &quot;source&quot;: &quot;&lt;source&gt;&quot;
     }
@@ -22589,7 +22661,7 @@ tracking station follows. An object with no resolvable stable id is left out
 rather than given a made-up one, so <a class="code-ref" href="#schema-CatalogEntry"><code>CatalogEntry.vesselId</code></a> is always
 present.</p>
 </div>
-<details class="fields-block"><summary><span class="type-label">Fields</span> <span class="count">26 fields</span></summary>
+<details class="fields-block"><summary><span class="type-label">Fields</span> <span class="count">27 fields</span></summary>
 <div class="fields-wrap"><table class="fields">
 <thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Unit</th><th scope="col">Description</th></tr></thead>
 <tbody><tr>
@@ -22823,6 +22895,22 @@ the roster was not read.</p>
 the game&#39;s roster marks missing after the end: they return to the roster
 when the game&#39;s respawn period for them ends. Null for any other end and
 when the roster was not read.</p>
+</td>
+</tr><tr>
+<td class="field">cameraPartIds <span class="optional">optional</span></td>
+<td class="type">string[] | null</td>
+<td class="unit"></td>
+<td><p>The parts of this craft that carry a camera, as the craft last reported them
+to this centre: each part&#39;s flight id in the form of <a class="code-ref" href="#schema-VesselPart"><code>VesselPart.id</code></a>, in
+ascending numeric order. A part that leaves the craft, by a split or by
+being destroyed, leaves this list when the craft&#39;s report of it reaches this
+centre, and the craft a split makes lists its own parts from its first
+report. Useful for listing and labelling a craft&#39;s cameras as this centre
+knows the craft.</p>
+<p>Null when no report of the craft&#39;s cameras has reached this centre, which is
+always the case with no camera Uplink installed and for an object this
+centre has only seen. An empty list is a craft that reported carrying no
+camera. Seeing the craft never changes it.</p>
 </td>
 </tr></tbody></table></div>
 </details>
@@ -25546,6 +25634,102 @@ for a surface no attached part switches off.</p>
 </tr></tbody></table></div>
 </details>
 </article>
+<article class="card" id="schema-EditorPanelSunRay">
+<header><h3><code>EditorPanelSunRay</code></h3></header>
+<p class="type-line"><span class="type">object</span></p>
+<div class="description"><p>The line of sight a solar panel needs to the star. The game draws one line
+from <a class="code-ref" href="#schema-EditorPanelSunRay"><code>EditorPanelSunRay.origin</code></a>, moved <a class="code-ref" href="#schema-EditorPanelSunRay"><code>EditorPanelSunRay.offset</code></a> toward the
+star, on toward the star, and the panel makes nothing while any solid part
+of the craft other than the panel itself lies on it. A solid the line starts
+inside does not count. Useful for predicting when a craft&#39;s own parts shade
+a panel.</p>
+</div>
+<details class="fields-block"><summary><span class="type-label">Fields</span> <span class="count">4 fields</span></summary>
+<div class="fields-wrap"><table class="fields">
+<thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Unit</th><th scope="col">Description</th></tr></thead>
+<tbody><tr>
+<td class="field">origin</td>
+<td class="type">object</td>
+<td class="unit"></td>
+<td><p>The point the line starts from, as the panel stands (metres, in the part&#39;s
+frame).</p>
+<details><summary>Fields</summary><div class="fields-wrap"><table class="fields">
+<thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Unit</th><th scope="col">Description</th></tr></thead>
+<tbody><tr>
+<td class="field">x</td>
+<td class="type">number</td>
+<td class="unit">m</td>
+<td></td>
+</tr><tr>
+<td class="field">y</td>
+<td class="type">number</td>
+<td class="unit">m</td>
+<td></td>
+</tr><tr>
+<td class="field">z</td>
+<td class="type">number</td>
+<td class="unit">m</td>
+<td></td>
+</tr></tbody></table></div></details></td>
+</tr><tr>
+<td class="field">offset</td>
+<td class="type">number</td>
+<td class="unit">m</td>
+<td><p>How far toward the star the line&#39;s start is moved from
+<a class="code-ref" href="#schema-EditorPanelSunRay"><code>EditorPanelSunRay.origin</code></a> (metres).</p>
+</td>
+</tr><tr>
+<td class="field">pivotOrigin <span class="optional">optional</span></td>
+<td class="type">object | null</td>
+<td class="unit"></td>
+<td><p>A point on the axis a tracking panel turns about (metres, in the part&#39;s
+frame). <a class="code-ref" href="#schema-EditorPanelSunRay"><code>EditorPanelSunRay.origin</code></a> turns with the panel about this axis.
+<code>null</code> for a panel with no pivot.</p>
+<details><summary>Fields</summary><div class="fields-wrap"><table class="fields">
+<thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Unit</th><th scope="col">Description</th></tr></thead>
+<tbody><tr>
+<td class="field">x</td>
+<td class="type">number</td>
+<td class="unit">m</td>
+<td></td>
+</tr><tr>
+<td class="field">y</td>
+<td class="type">number</td>
+<td class="unit">m</td>
+<td></td>
+</tr><tr>
+<td class="field">z</td>
+<td class="type">number</td>
+<td class="unit">m</td>
+<td></td>
+</tr></tbody></table></div></details></td>
+</tr><tr>
+<td class="field">pivotAxis <span class="optional">optional</span></td>
+<td class="type">object | null</td>
+<td class="unit"></td>
+<td><p>The axis a tracking panel turns about, as a unit vector in the part&#39;s frame.
+<code>null</code> for a panel with no pivot.</p>
+<details><summary>Fields</summary><div class="fields-wrap"><table class="fields">
+<thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Unit</th><th scope="col">Description</th></tr></thead>
+<tbody><tr>
+<td class="field">x</td>
+<td class="type">number</td>
+<td class="unit">1</td>
+<td></td>
+</tr><tr>
+<td class="field">y</td>
+<td class="type">number</td>
+<td class="unit">1</td>
+<td></td>
+</tr><tr>
+<td class="field">z</td>
+<td class="type">number</td>
+<td class="unit">1</td>
+<td></td>
+</tr></tbody></table></div></details></td>
+</tr></tbody></table></div>
+</details>
+</article>
 <article class="card" id="schema-EditorParachute">
 <header><h3><code>EditorParachute</code></h3></header>
 <p class="type-line"><span class="type">object</span></p>
@@ -25591,7 +25775,7 @@ marked as in the part&#39;s frame are in the part&#39;s own axes; the part&#39;s
 in the craft is its <code>position</code> on <a class="code-ref" href="#channel-editor.parts"><code>editor.parts</code></a> and its
 <a class="code-ref" href="#schema-EditorPartPhysics"><code>EditorPartPhysics.rotation</code></a>.</p>
 </div>
-<details class="fields-block"><summary><span class="type-label">Fields</span> <span class="count">25 fields</span></summary>
+<details class="fields-block"><summary><span class="type-label">Fields</span> <span class="count">26 fields</span></summary>
 <div class="fields-wrap"><table class="fields">
 <thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Unit</th><th scope="col">Description</th></tr></thead>
 <tbody><tr>
@@ -25738,6 +25922,18 @@ part&#39;s frame).</p>
 <td class="unit"></td>
 <td><p>The part&#39;s drag cube as the game weights it for the part as it stands.
 <code>null</code> unless <a class="code-ref" href="#schema-EditorPartPhysics"><code>EditorPartPhysics.dragModel</code></a> is <code>&quot;cube&quot;</code>.</p>
+</td>
+</tr><tr>
+<td class="field">colliders <span class="optional">optional</span></td>
+<td class="type"><a class="type-ref" href="#schema-PartShapeMesh">PartShapeMesh</a>[] | null</td>
+<td class="unit"></td>
+<td><p>The part&#39;s solid shapes, one for each collider the game tests a line of
+sight against, in the part&#39;s own frame and as the part stands (a deployed
+leg where it is deployed). Each is packed the way a <a class="code-ref" href="#schema-PartShapeMesh"><code>PartShapeMesh</code></a> of
+<code>parts.shape.&lt;key&gt;</code> is, and is convex: the solid is everything inside its
+points. Useful for working out whether one part of the craft hides another
+from the sun. <code>null</code> when the shapes were not read, which is not the same as
+an empty list, a part with nothing solid.</p>
 </td>
 </tr><tr>
 <td class="field">dragModel</td>
@@ -26135,7 +26331,7 @@ when the capture carried none.</p>
 <div class="description"><p>How a solar panel meets the light: which way it faces and how its output
 falls off with distance from the star.</p>
 </div>
-<details class="fields-block"><summary><span class="type-label">Fields</span> <span class="count">4 fields</span></summary>
+<details class="fields-block"><summary><span class="type-label">Fields</span> <span class="count">5 fields</span></summary>
 <div class="fields-wrap"><table class="fields">
 <thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Unit</th><th scope="col">Description</th></tr></thead>
 <tbody><tr>
@@ -26185,6 +26381,14 @@ part&#39;s frame.</p>
 <td><p>The output multiplier against distance from the star in metres, as the keys
 of the game&#39;s curve. Empty when the panel has no curve, which is read as 1
 everywhere.</p>
+</td>
+</tr><tr>
+<td class="field">sunRay <span class="optional">optional</span></td>
+<td class="type"><a class="type-ref" href="#schema-EditorPanelSunRay">EditorPanelSunRay</a> | null</td>
+<td class="unit"></td>
+<td><p>The line the game tests for anything between the panel and the star. <code>null</code>
+when the panel names no point to test from, and the panel is then taken to
+see the star whenever its craft does.</p>
 </td>
 </tr></tbody></table></div>
 </details>
@@ -29021,6 +29225,109 @@ report it.</p>
 </tr></tbody></table></div>
 </details>
 </article>
+<article class="card" id="schema-PartShapeMesh">
+<header><h3><code>PartShapeMesh</code></h3></header>
+<p class="type-line"><span class="type">object</span></p>
+<div class="description"><p>One mesh of a <code>PartShape</code> as a small indexed triangle list in the part&#39;s own
+frame.</p>
+<p>To read the points: decode <a class="code-ref" href="#schema-PartShapeMesh"><code>PartShapeMesh.positions</code></a> from base64 into
+unsigned 16-bit little-endian integers, three per point (x, y, z); each
+value <code>q</code> stands for <code>min + q / 65535 × (max − min)</code> on its axis, with
+<a class="code-ref" href="#schema-PartShapeMesh"><code>PartShapeMesh.min</code></a> and <a class="code-ref" href="#schema-PartShapeMesh"><code>PartShapeMesh.max</code></a>. Decode <a class="code-ref" href="#schema-PartShapeMesh"><code>PartShapeMesh.indices</code></a>
+the same way into unsigned 16-bit integers, three per triangle, each an
+index into those points.</p>
+</div>
+<details class="fields-block"><summary><span class="type-label">Fields</span> <span class="count">7 fields</span></summary>
+<div class="fields-wrap"><table class="fields">
+<thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Unit</th><th scope="col">Description</th></tr></thead>
+<tbody><tr>
+<td class="field">key</td>
+<td class="type">string</td>
+<td class="unit"></td>
+<td><p>The mesh&#39;s name within its part: the path of transform names from the part&#39;s
+model down to the mesh, joined by <code>/</code>, with <code>#2</code>, <code>#3</code> and so on after a
+name that an earlier sibling already has. The same mesh on every part of
+this kind has the same key, and <a class="code-ref" href="#schema-PartShapePose"><code>PartShapePose.mesh</code></a> names a mesh by it.</p>
+</td>
+</tr><tr>
+<td class="field">shown</td>
+<td class="type">boolean</td>
+<td class="unit"></td>
+<td><p>Whether the part as built draws this mesh. A mesh it hides, such as an
+engine&#39;s shroud with nothing mounted below, is still here, so a part that
+later shows it can draw it.</p>
+</td>
+</tr><tr>
+<td class="field">min</td>
+<td class="type">object</td>
+<td class="unit"></td>
+<td><p>The low corner of the box the points are packed into (metres, part-local).</p>
+<details><summary>Fields</summary><div class="fields-wrap"><table class="fields">
+<thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Unit</th><th scope="col">Description</th></tr></thead>
+<tbody><tr>
+<td class="field">x</td>
+<td class="type">number</td>
+<td class="unit">m</td>
+<td></td>
+</tr><tr>
+<td class="field">y</td>
+<td class="type">number</td>
+<td class="unit">m</td>
+<td></td>
+</tr><tr>
+<td class="field">z</td>
+<td class="type">number</td>
+<td class="unit">m</td>
+<td></td>
+</tr></tbody></table></div></details></td>
+</tr><tr>
+<td class="field">max</td>
+<td class="type">object</td>
+<td class="unit"></td>
+<td><p>The high corner of the box the points are packed into (metres, part-local).
+Equal to <a class="code-ref" href="#schema-PartShapeMesh"><code>PartShapeMesh.min</code></a> on an axis the mesh is flat along.</p>
+<details><summary>Fields</summary><div class="fields-wrap"><table class="fields">
+<thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Unit</th><th scope="col">Description</th></tr></thead>
+<tbody><tr>
+<td class="field">x</td>
+<td class="type">number</td>
+<td class="unit">m</td>
+<td></td>
+</tr><tr>
+<td class="field">y</td>
+<td class="type">number</td>
+<td class="unit">m</td>
+<td></td>
+</tr><tr>
+<td class="field">z</td>
+<td class="type">number</td>
+<td class="unit">m</td>
+<td></td>
+</tr></tbody></table></div></details></td>
+</tr><tr>
+<td class="field">positions</td>
+<td class="type">string</td>
+<td class="unit"></td>
+<td><p>The points, base64 of unsigned 16-bit little-endian integers, three per
+point, packed into the box from <a class="code-ref" href="#schema-PartShapeMesh"><code>PartShapeMesh.min</code></a> to <a class="code-ref" href="#schema-PartShapeMesh"><code>PartShapeMesh.max</code></a>.</p>
+</td>
+</tr><tr>
+<td class="field">indices</td>
+<td class="type">string</td>
+<td class="unit"></td>
+<td><p>The triangles, base64 of unsigned 16-bit little-endian point indices, three
+per triangle. Empty for a mesh with no triangles.</p>
+</td>
+</tr><tr>
+<td class="field">sourceTriangles</td>
+<td class="type">number</td>
+<td class="unit">count</td>
+<td><p>How many triangles the mesh has in the game, before it was reduced for the
+wire.</p>
+</td>
+</tr></tbody></table></div>
+</details>
+</article>
 <article class="card" id="schema-PartShapePose">
 <header><h3><code>PartShapePose</code></h3></header>
 <p class="type-line"><span class="type">object</span></p>
@@ -29035,7 +29342,7 @@ or a mesh the part has switched off or on.</p>
 <td class="field">mesh</td>
 <td class="type">string</td>
 <td class="unit"></td>
-<td><p>The mesh, by its <code>PartShapeMesh.key</code>.</p>
+<td><p>The mesh, by its <a class="code-ref" href="#schema-PartShapeMesh"><code>PartShapeMesh.key</code></a>.</p>
 </td>
 </tr><tr>
 <td class="field">shown</td>
