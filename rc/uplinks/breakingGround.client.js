@@ -952,9 +952,7 @@ import {
   CommandedPaddle as CommandedPaddle2,
   ControlLine as ControlLine2,
   ControlLineGroup as ControlLineGroup2,
-  ReadoutCaption,
   Section as Section4,
-  Stack as Stack2,
   Stepper as Stepper2,
   writeQuantity as writeQuantity2
 } from "@ksp-gonogo/ui-kit";
@@ -1075,22 +1073,19 @@ function RotorControls({
         "aria-label": "Toggle Brake"
       }
     ) }),
-    /* @__PURE__ */ jsxs3(Stack2, { gap: "related-dense", style: { alignItems: "flex-start" }, children: [
-      /* @__PURE__ */ jsx5(ReadoutCaption, { children: "Direction" }),
-      /* @__PURE__ */ jsx5(
-        CommandedPaddle2,
-        {
-          command: directionCommand,
-          state: selected.counterClockwise === null ? null : !selected.counterClockwise,
-          name: "Direction",
-          onWord: "Forward",
-          offWord: "Reverse",
-          unavailable: selected.counterClockwise === null ? "The direction is not reported" : null,
-          marking: flagsMarked,
-          "aria-label": "Direction"
-        }
-      )
-    ] })
+    /* @__PURE__ */ jsx5(ControlLine2, { label: "Direction", children: /* @__PURE__ */ jsx5(
+      CommandedPaddle2,
+      {
+        command: directionCommand,
+        state: selected.counterClockwise === null ? null : !selected.counterClockwise,
+        name: "Direction",
+        onWord: "Forward",
+        offWord: "Reverse",
+        unavailable: selected.counterClockwise === null ? "The direction is not reported" : null,
+        marking: flagsMarked,
+        "aria-label": "Direction"
+      }
+    ) })
   ] }) });
 }
 

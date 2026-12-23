@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T09:20:36.082Z",
+  "generatedAt": "2026-12-23T20:11:18.455Z",
   "uplinks": [
     {
       "id": "breakingGround",
@@ -13,9 +13,9 @@
           "minAppVersion": "1.0.0",
           "apiVersion": "7.0.0",
           "contractMajor": 52,
-          "contractMinor": 21,
+          "contractMinor": 27,
           "bundleUrl": "/rc/uplinks/breakingGround.client.js",
-          "integrity": "sha256-ec40d8fa9c6a6fef773e2dc67ace5a550cb97734db5a590bf1ed497e9f5b805b",
+          "integrity": "sha256-339edff8c0c2721b6a3a0dd828a54a36640f61115046541a282d9f190c72f161",
           "expectedClientHash": null
         }
       ]
@@ -32,7 +32,7 @@
           "minAppVersion": "1.0.0",
           "apiVersion": "7.0.0",
           "contractMajor": 52,
-          "contractMinor": 21,
+          "contractMinor": 27,
           "bundleUrl": "/rc/uplinks/makingHistory.client.js",
           "integrity": "sha256-d9b65a728810dc7833f1eda387549065e78cad098afbb3b717e0ff41951efc20",
           "expectedClientHash": null

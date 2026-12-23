@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Gonogo API</title>
-<meta name="description" content="The WebSocket API of the Gonogo mod, contract version 52.21.0: every channel and command, with a console that sends frames to a running game." />
+<meta name="description" content="The WebSocket API of the Gonogo mod, contract version 52.27.0: every channel and command, with a console that sends frames to a running game." />
 <style>
 *,
 *::before,
@@ -1015,7 +1015,7 @@ pre code {
 <button type="button" id="nav-toggle" class="nav-toggle" aria-controls="sidebar" aria-expanded="false">Contents</button>
 <a class="brand" href="https://ksp-gonogo.github.io/">gonogo</a>
 <span class="crumb">API</span>
-<span class="version">contract 52.21.0</span>
+<span class="version">contract 52.27.0</span>
 <span class="spacer"></span>
 <button type="button" id="theme-toggle">Light</button>
 <button type="button" id="console-toggle" class="console-toggle" aria-controls="console" aria-expanded="false">Console</button>
@@ -1465,7 +1465,7 @@ pre code {
 <p class="nav-heading">Reference</p>
 <ul>
 <li class="nav-group" data-view="schemas"><details>
-<summary>Shared types <span class="count">207</span></summary>
+<summary>Shared types <span class="count">211</span></summary>
 <ul>
 <li data-name="ActionBinding"><a href="#schema-ActionBinding" title="ActionBinding">ActionBinding</a></li>
 <li data-name="ActionGroupState"><a href="#schema-ActionGroupState" title="ActionGroupState">ActionGroupState</a></li>
@@ -1534,7 +1534,9 @@ pre code {
 <li data-name="DockingPortState"><a href="#schema-DockingPortState" title="DockingPortState">DockingPortState</a></li>
 <li data-name="EditorAblator"><a href="#schema-EditorAblator" title="EditorAblator">EditorAblator</a></li>
 <li data-name="EditorActionGroup"><a href="#schema-EditorActionGroup" title="EditorActionGroup">EditorActionGroup</a></li>
+<li data-name="EditorAirbrake"><a href="#schema-EditorAirbrake" title="EditorAirbrake">EditorAirbrake</a></li>
 <li data-name="EditorAtmosphere"><a href="#schema-EditorAtmosphere" title="EditorAtmosphere">EditorAtmosphere</a></li>
+<li data-name="EditorCanopy"><a href="#schema-EditorCanopy" title="EditorCanopy">EditorCanopy</a></li>
 <li data-name="EditorCanopyOpening"><a href="#schema-EditorCanopyOpening" title="EditorCanopyOpening">EditorCanopyOpening</a></li>
 <li data-name="EditorCurveKey"><a href="#schema-EditorCurveKey" title="EditorCurveKey">EditorCurveKey</a></li>
 <li data-name="EditorDragCube"><a href="#schema-EditorDragCube" title="EditorDragCube">EditorDragCube</a></li>
@@ -1554,6 +1556,8 @@ pre code {
 <li data-name="EditorSolarPanel"><a href="#schema-EditorSolarPanel" title="EditorSolarPanel">EditorSolarPanel</a></li>
 <li data-name="EditorStackAttachment"><a href="#schema-EditorStackAttachment" title="EditorStackAttachment">EditorStackAttachment</a></li>
 <li data-name="EditorWheel"><a href="#schema-EditorWheel" title="EditorWheel">EditorWheel</a></li>
+<li data-name="EngineThrottleResponse"><a href="#schema-EngineThrottleResponse" title="EngineThrottleResponse">EngineThrottleResponse</a></li>
+<li data-name="EngineThrustBuildUp"><a href="#schema-EngineThrustBuildUp" title="EngineThrustBuildUp">EngineThrustBuildUp</a></li>
 <li data-name="EvaCrewMember"><a href="#schema-EvaCrewMember" title="EvaCrewMember">EvaCrewMember</a></li>
 <li data-name="ExperimentActionArgs"><a href="#schema-ExperimentActionArgs" title="ExperimentActionArgs">ExperimentActionArgs</a></li>
 <li data-name="FairingShell"><a href="#schema-FairingShell" title="FairingShell">FairingShell</a></li>
@@ -1698,7 +1702,7 @@ means, all over one socket.</p>
   &quot;bootId&quot;: &quot;5b0d6c2e&quot;,
   &quot;modVersion&quot;: &quot;1.0.0&quot;,
   &quot;contractMajor&quot;: 52,
-  &quot;contractMinor&quot;: 21
+  &quot;contractMinor&quot;: 27
 }</code></pre><pre class="json"><code>{
   &quot;type&quot;: &quot;game-state&quot;,
   &quot;state&quot;: &quot;ready&quot;,
@@ -6947,7 +6951,7 @@ you would have to test.</p>
 (<a class="code-ref" href="#frame-stream-data"><code>stream-data.Meta</code></a>), never the payload body.</p>
 </div>
 <details class="fields-block" id="schema-StageDeltaVEntry">
-<summary><span class="type-label">Payload</span> <span class="type"><a class="type-ref" href="#schema-StageDeltaVEntry">StageDeltaVEntry</a>[]</span> <span class="count">16 fields</span></summary>
+<summary><span class="type-label">Payload</span> <span class="type"><a class="type-ref" href="#schema-StageDeltaVEntry">StageDeltaVEntry</a>[]</span> <span class="count">17 fields</span></summary>
 <div class="fields-wrap"><table class="fields">
 <thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Unit</th><th scope="col">Description</th></tr></thead>
 <tbody><tr>
@@ -7052,6 +7056,16 @@ stage number, since <code>DeltaVStageInfo</code> itself has only aggregate masse
 as an empty map, never null, when no tracked resource is active in this
 stage.</p>
 </td>
+</tr><tr>
+<td class="field">thrustBuildUp <span class="optional">optional</span></td>
+<td class="type"><a class="type-ref" href="#schema-EngineThrustBuildUp">EngineThrustBuildUp</a>[] | null</td>
+<td class="unit"></td>
+<td><p>How the thrust of the engines this stage lights builds, one entry for each
+engine whose build-up is known. An engine still burning from the stage
+listed before is not in it, since it is already at thrust. Shares are of the
+whole stage&#39;s thrust. Null when the build-up is known for none of them,
+which does not say they reach full thrust at once.</p>
+</td>
 </tr></tbody></table></div>
 </details>
 <details class="example"><summary>Shape of its stream-data frame, with placeholder values</summary><pre class="json"><code>{
@@ -7074,7 +7088,22 @@ stage.</p>
       &quot;endMass&quot;: &quot;&lt;endMass: number t or null&gt;&quot;,
       &quot;dryMass&quot;: &quot;&lt;dryMass: number t or null&gt;&quot;,
       &quot;fuelMass&quot;: &quot;&lt;fuelMass: number t or null&gt;&quot;,
-      &quot;resources&quot;: {}
+      &quot;resources&quot;: {},
+      &quot;thrustBuildUp&quot;: [
+        {
+          &quot;thrustShare&quot;: &quot;&lt;thrustShare: number ratio&gt;&quot;,
+          &quot;response&quot;: {
+            &quot;responseRate&quot;: null,
+            &quot;igniteLevelMultiplier&quot;: null,
+            &quot;startupMultiplier&quot;: null,
+            &quot;startedMultiplier&quot;: null,
+            &quot;clamp&quot;: null,
+            &quot;pressureFedStartupMultiplier&quot;: null,
+            &quot;pressureFed&quot;: null,
+            &quot;instant&quot;: null
+          }
+        }
+      ]
     }
   ],
   &quot;meta&quot;: {
@@ -7361,7 +7390,13 @@ plan can fire.</p>
         &quot;endMass&quot;: &quot;&lt;endMass: number t or null&gt;&quot;,
         &quot;dryMass&quot;: &quot;&lt;dryMass: number t or null&gt;&quot;,
         &quot;fuelMass&quot;: &quot;&lt;fuelMass: number t or null&gt;&quot;,
-        &quot;resources&quot;: {}
+        &quot;resources&quot;: {},
+        &quot;thrustBuildUp&quot;: [
+          {
+            &quot;thrustShare&quot;: &quot;&lt;thrustShare: number ratio&gt;&quot;,
+            &quot;response&quot;: null
+          }
+        ]
       }
     ],
     &quot;deltaV&quot;: &quot;&lt;deltaV&gt;&quot;,
@@ -7846,6 +7881,21 @@ game&#39;s own drag does not act on the craft and no model stands in for it.</p>
           }
         ],
         &quot;parachute&quot;: &quot;&lt;parachute&gt;&quot;,
+        &quot;canopies&quot;: [
+          {
+            &quot;dragCoefficient&quot;: &quot;&lt;dragCoefficient: number or null&gt;&quot;,
+            &quot;partOpenArea&quot;: &quot;&lt;partOpenArea: number m² or null&gt;&quot;,
+            &quot;openArea&quot;: &quot;&lt;openArea: number m² or null&gt;&quot;,
+            &quot;partOpenSeconds&quot;: &quot;&lt;partOpenSeconds: number s or null&gt;&quot;,
+            &quot;openSeconds&quot;: &quot;&lt;openSeconds: number s or null&gt;&quot;,
+            &quot;minAirPressureToOpen&quot;: &quot;&lt;minAirPressureToOpen: number ratio or null&gt;&quot;,
+            &quot;opensBelow&quot;: &quot;&lt;opensBelow: number m or null&gt;&quot;,
+            &quot;deployAltitude&quot;: &quot;&lt;deployAltitude: number m or null&gt;&quot;,
+            &quot;cutAltitude&quot;: &quot;&lt;cutAltitude: number m or null&gt;&quot;,
+            &quot;delaySeconds&quot;: &quot;&lt;delaySeconds: number s or null&gt;&quot;,
+            &quot;descendingOnly&quot;: &quot;&lt;descendingOnly: true or false or null&gt;&quot;
+          }
+        ],
         &quot;wheel&quot;: &quot;&lt;wheel&gt;&quot;,
         &quot;power&quot;: [
           {
@@ -15770,6 +15820,7 @@ asteroids are included.</p>
         &quot;crewCapacity&quot;: &quot;&lt;crewCapacity: number count or null&gt;&quot;,
         &quot;commsConnected&quot;: &quot;&lt;commsConnected: true or false or null&gt;&quot;,
         &quot;commsControlSource&quot;: &quot;&lt;commsControlSource&gt;&quot;,
+        &quot;commsRouteHops&quot;: &quot;&lt;commsRouteHops: number count or null&gt;&quot;,
         &quot;orbit&quot;: &quot;&lt;orbit&gt;&quot;,
         &quot;placeSource&quot;: &quot;&lt;placeSource&gt;&quot;,
         &quot;placeAsOfUt&quot;: &quot;&lt;placeAsOfUt: number ut or null&gt;&quot;,
@@ -17345,6 +17396,21 @@ game&#39;s own drag does not act on the vessel and no model stands in for it.</p
           }
         ],
         &quot;parachute&quot;: &quot;&lt;parachute&gt;&quot;,
+        &quot;canopies&quot;: [
+          {
+            &quot;dragCoefficient&quot;: &quot;&lt;dragCoefficient: number or null&gt;&quot;,
+            &quot;partOpenArea&quot;: &quot;&lt;partOpenArea: number m² or null&gt;&quot;,
+            &quot;openArea&quot;: &quot;&lt;openArea: number m² or null&gt;&quot;,
+            &quot;partOpenSeconds&quot;: &quot;&lt;partOpenSeconds: number s or null&gt;&quot;,
+            &quot;openSeconds&quot;: &quot;&lt;openSeconds: number s or null&gt;&quot;,
+            &quot;minAirPressureToOpen&quot;: &quot;&lt;minAirPressureToOpen: number ratio or null&gt;&quot;,
+            &quot;opensBelow&quot;: &quot;&lt;opensBelow: number m or null&gt;&quot;,
+            &quot;deployAltitude&quot;: &quot;&lt;deployAltitude: number m or null&gt;&quot;,
+            &quot;cutAltitude&quot;: &quot;&lt;cutAltitude: number m or null&gt;&quot;,
+            &quot;delaySeconds&quot;: &quot;&lt;delaySeconds: number s or null&gt;&quot;,
+            &quot;descendingOnly&quot;: &quot;&lt;descendingOnly: true or false or null&gt;&quot;
+          }
+        ],
         &quot;wheel&quot;: &quot;&lt;wheel&gt;&quot;,
         &quot;power&quot;: [
           {
@@ -17648,7 +17714,7 @@ a leftover reading from orbit, or a 0 from a body with no terrain.</p>
 (no terrain fit, not in an atmosphere, and so on), never an unverified 0.</p>
 </div>
 <details class="fields-block" id="schema-VesselLanding">
-<summary><span class="type-label">Payload</span> <span class="type"><a class="type-ref" href="#schema-VesselLanding">VesselLanding</a></span> <span class="count">33 fields</span></summary>
+<summary><span class="type-label">Payload</span> <span class="type"><a class="type-ref" href="#schema-VesselLanding">VesselLanding</a></span> <span class="count">35 fields</span></summary>
 <div class="fields-wrap"><table class="fields">
 <thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Unit</th><th scope="col">Description</th></tr></thead>
 <tbody><tr>
@@ -17942,6 +18008,31 @@ turns, extends its landing legs or drops a stage. Null when the craft&#39;s
 geometry could not be read.</p>
 </td>
 </tr><tr>
+<td class="field">touchdownSinkSpeed <span class="optional">optional</span></td>
+<td class="type">number | null</td>
+<td class="unit">m/s</td>
+<td><p>The speed into the ground, in m/s, at the touchdown the other fields
+describe: the downward part of <a class="code-ref" href="#schema-VesselLanding"><code>VesselLanding.poweredTouchdownSpeed</code></a> while
+the engines burn, else of <a class="code-ref" href="#schema-VesselLanding"><code>VesselLanding.fullDeployTouchdownSpeed</code></a> where a
+parachute has still to open, else of
+<a class="code-ref" href="#schema-VesselLanding"><code>VesselLanding.projectedTouchdownSpeed</code></a>. Null whenever that speed is null,
+and outside an atmosphere.</p>
+</td>
+</tr><tr>
+<td class="field">touchdownSinkLimit <span class="optional">optional</span></td>
+<td class="type">number | null</td>
+<td class="unit">m/s</td>
+<td><p>The speed into the ground, in m/s, that a craft about to touch down on its
+wheels survives. Wheels roll at any speed over the ground, so while this is
+present a landing is judged by comparing <a class="code-ref" href="#schema-VesselLanding"><code>VesselLanding.touchdownSinkSpeed</code></a>
+with it, rather than the whole speed with <a class="code-ref" href="#schema-VesselLanding"><code>VesselLanding.touchdownLimit</code></a>. It
+is an estimate on the safe side: the smallest crash tolerance of the parts
+the wheels hold off the ground, or the speed that damages the wheels where
+that is less. Null when anything other than a wheel would meet the ground
+first, landing legs included, and when the craft&#39;s geometry could not be
+read.</p>
+</td>
+</tr><tr>
 <td class="field">upwardThrustToWeight <span class="optional">optional</span></td>
 <td class="type">number | null</td>
 <td class="unit">1</td>
@@ -18021,6 +18112,8 @@ stop the vessel before the ground.</p>
     &quot;fullDeployTouchdownSpeed&quot;: &quot;&lt;fullDeployTouchdownSpeed: number m/s or null&gt;&quot;,
     &quot;fullDeployTimeToImpact&quot;: &quot;&lt;fullDeployTimeToImpact: number s or null&gt;&quot;,
     &quot;touchdownLimit&quot;: &quot;&lt;touchdownLimit: number m/s or null&gt;&quot;,
+    &quot;touchdownSinkSpeed&quot;: &quot;&lt;touchdownSinkSpeed: number m/s or null&gt;&quot;,
+    &quot;touchdownSinkLimit&quot;: &quot;&lt;touchdownSinkLimit: number m/s or null&gt;&quot;,
     &quot;upwardThrustToWeight&quot;: &quot;&lt;upwardThrustToWeight: number or null&gt;&quot;,
     &quot;poweredTouchdownSpeed&quot;: &quot;&lt;poweredTouchdownSpeed: number m/s or null&gt;&quot;,
     &quot;poweredTimeToImpact&quot;: &quot;&lt;poweredTimeToImpact: number s or null&gt;&quot;,
@@ -18764,7 +18857,7 @@ revert, a destroy or a recovery. A vessel out of contact is still the active
 vessel and keeps its last value.</p>
 </div>
 <details class="fields-block" id="schema-VesselPropulsion">
-<summary><span class="type-label">Payload</span> <span class="type"><a class="type-ref" href="#schema-VesselPropulsion">VesselPropulsion</a></span> <span class="count">8 fields</span></summary>
+<summary><span class="type-label">Payload</span> <span class="type"><a class="type-ref" href="#schema-VesselPropulsion">VesselPropulsion</a></span> <span class="count">9 fields</span></summary>
 <div class="fields-wrap"><table class="fields">
 <thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Unit</th><th scope="col">Description</th></tr></thead>
 <tbody><tr>
@@ -18848,6 +18941,16 @@ happened yet. A consumer may report that thrust ceased with delta-v owed; it
 may not report a shortfall.</p>
 </td>
 </tr><tr>
+<td class="field">thrustBuildUp <span class="optional">optional</span></td>
+<td class="type"><a class="type-ref" href="#schema-EngineThrustBuildUp">EngineThrustBuildUp</a>[] | null</td>
+<td class="unit"></td>
+<td><p>How the thrust of the engines counted in <a class="code-ref" href="#schema-VesselPropulsion"><code>VesselPropulsion.availableThrust</code></a>
+builds after they light, one entry for each engine whose build-up is known.
+Shares are of <a class="code-ref" href="#schema-VesselPropulsion"><code>VesselPropulsion.availableThrust</code></a>, so any thrust they do not
+add up to belongs to engines whose build-up is not known. Null when it is
+known for none of them, which does not say they reach full thrust at once.</p>
+</td>
+</tr><tr>
 <td class="field">meta</td>
 <td class="type"><a class="type-ref" href="#schema-PayloadMeta">PayloadMeta</a></td>
 <td class="unit"></td>
@@ -18866,6 +18969,21 @@ may not report a shortfall.</p>
     &quot;massFlow&quot;: &quot;&lt;massFlow: number kg/s or null&gt;&quot;,
     &quot;thrustStartedUt&quot;: &quot;&lt;thrustStartedUt: number ut or null&gt;&quot;,
     &quot;lastThrustEndUt&quot;: &quot;&lt;lastThrustEndUt: number ut or null&gt;&quot;,
+    &quot;thrustBuildUp&quot;: [
+      {
+        &quot;thrustShare&quot;: &quot;&lt;thrustShare: number ratio&gt;&quot;,
+        &quot;response&quot;: {
+          &quot;responseRate&quot;: &quot;&lt;responseRate: number&gt;&quot;,
+          &quot;igniteLevelMultiplier&quot;: &quot;&lt;igniteLevelMultiplier: number&gt;&quot;,
+          &quot;startupMultiplier&quot;: &quot;&lt;startupMultiplier: number&gt;&quot;,
+          &quot;startedMultiplier&quot;: &quot;&lt;startedMultiplier: number&gt;&quot;,
+          &quot;clamp&quot;: &quot;&lt;clamp: number&gt;&quot;,
+          &quot;pressureFedStartupMultiplier&quot;: &quot;&lt;pressureFedStartupMultiplier: number&gt;&quot;,
+          &quot;pressureFed&quot;: &quot;&lt;pressureFed: true or false&gt;&quot;,
+          &quot;instant&quot;: &quot;&lt;instant: true or false&gt;&quot;
+        }
+      }
+    ],
     &quot;meta&quot;: {
       &quot;source&quot;: &quot;&lt;source&gt;&quot;
     }
@@ -22860,7 +22978,7 @@ tracking station follows. An object with no resolvable stable id is left out
 rather than given a made-up one, so <a class="code-ref" href="#schema-CatalogEntry"><code>CatalogEntry.vesselId</code></a> is always
 present.</p>
 </div>
-<details class="fields-block"><summary><span class="type-label">Fields</span> <span class="count">27 fields</span></summary>
+<details class="fields-block"><summary><span class="type-label">Fields</span> <span class="count">28 fields</span></summary>
 <div class="fields-wrap"><table class="fields">
 <thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Unit</th><th scope="col">Description</th></tr></thead>
 <tbody><tr>
@@ -22964,6 +23082,17 @@ comms backend is active yet or its route could not be asked for.</p>
 and Unknown vessel-type case described there, and for every vessel that is
 not loaded, since the game recomputes the level only while the vessel is
 loaded.</p>
+</td>
+</tr><tr>
+<td class="field">commsRouteHops <span class="optional">optional</span></td>
+<td class="type">number | null</td>
+<td class="unit">count</td>
+<td><p>The number of hops in this vessel&#39;s route to a ground station: 1 is a direct
+link, 2 or more is relayed. It is a count of the path the vessel&#39;s signal
+delay is measured over, as the receiving centre has heard it. Null means no
+route is known, not &quot;no link&quot;: the link is <a class="code-ref" href="#schema-CatalogEntry"><code>CatalogEntry.commsConnected</code></a>. It
+is null while the centre knows of no link, in a save with no comms model,
+and where the game holds no path to a ground station for the vessel.</p>
 </td>
 </tr><tr>
 <td class="field">orbit <span class="optional">optional</span></td>
@@ -25401,6 +25530,71 @@ the bits.</p>
 </tr></tbody></table></div>
 </details>
 </article>
+<article class="card" id="schema-EditorAirbrake">
+<header><h3><code>EditorAirbrake</code></h3></header>
+<p class="type-line"><span class="type">object</span></p>
+<div class="description"><p>An airbrake&#39;s flap: the normal the air meets on it closed and open.</p>
+</div>
+<details class="fields-block"><summary><span class="type-label">Fields</span> <span class="count">3 fields</span></summary>
+<div class="fields-wrap"><table class="fields">
+<thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Unit</th><th scope="col">Description</th></tr></thead>
+<tbody><tr>
+<td class="field">retractedNormal</td>
+<td class="type">object</td>
+<td class="unit"></td>
+<td><p>The normal the game drags the flap by while it is closed, as a unit vector
+in the part&#39;s frame.</p>
+<details><summary>Fields</summary><div class="fields-wrap"><table class="fields">
+<thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Unit</th><th scope="col">Description</th></tr></thead>
+<tbody><tr>
+<td class="field">x</td>
+<td class="type">number</td>
+<td class="unit">1</td>
+<td></td>
+</tr><tr>
+<td class="field">y</td>
+<td class="type">number</td>
+<td class="unit">1</td>
+<td></td>
+</tr><tr>
+<td class="field">z</td>
+<td class="type">number</td>
+<td class="unit">1</td>
+<td></td>
+</tr></tbody></table></div></details></td>
+</tr><tr>
+<td class="field">deployedNormal</td>
+<td class="type">object</td>
+<td class="unit"></td>
+<td><p>The normal the game drags the flap by while it is open to the angle set on
+the part, as a unit vector in the part&#39;s frame.</p>
+<details><summary>Fields</summary><div class="fields-wrap"><table class="fields">
+<thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Unit</th><th scope="col">Description</th></tr></thead>
+<tbody><tr>
+<td class="field">x</td>
+<td class="type">number</td>
+<td class="unit">1</td>
+<td></td>
+</tr><tr>
+<td class="field">y</td>
+<td class="type">number</td>
+<td class="unit">1</td>
+<td></td>
+</tr><tr>
+<td class="field">z</td>
+<td class="type">number</td>
+<td class="unit">1</td>
+<td></td>
+</tr></tbody></table></div></details></td>
+</tr><tr>
+<td class="field">deployed</td>
+<td class="type">boolean</td>
+<td class="unit"></td>
+<td><p>Whether the flap is open.</p>
+</td>
+</tr></tbody></table></div>
+</details>
+</article>
 <article class="card" id="schema-EditorAtmosphere">
 <header><h3><code>EditorAtmosphere</code></h3></header>
 <p class="type-line"><span class="type">object</span></p>
@@ -25466,6 +25660,90 @@ shock in front of a craft. <code>null</code> when the capture carried none.</p>
 <td class="unit">1</td>
 <td><p>The save&#39;s re-entry heating setting as a multiplier (1 at 100%), which
 scales the heat the air carries in. <code>null</code> when the capture carried none.</p>
+</td>
+</tr></tbody></table></div>
+</details>
+</article>
+<article class="card" id="schema-EditorCanopy">
+<header><h3><code>EditorCanopy</code></h3></header>
+<p class="type-line"><span class="type">object</span></p>
+<div class="description"><p>One canopy whose drag is its own area&#39;s, as it is set up on its part. Useful
+for predicting how fast the craft comes down under it. Used by the flight
+prediction in planning mode.</p>
+<p>Every figure is <code>null</code> when the canopy could not be read, so a craft that
+carries one is never mistaken for a craft without.</p>
+</div>
+<details class="fields-block"><summary><span class="type-label">Fields</span> <span class="count">11 fields</span></summary>
+<div class="fields-wrap"><table class="fields">
+<thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Unit</th><th scope="col">Description</th></tr></thead>
+<tbody><tr>
+<td class="field">dragCoefficient <span class="optional">optional</span></td>
+<td class="type">number | null</td>
+<td class="unit">1</td>
+<td><p>The canopy&#39;s drag coefficient, by its area.</p>
+</td>
+</tr><tr>
+<td class="field">partOpenArea <span class="optional">optional</span></td>
+<td class="type">number | null</td>
+<td class="unit">m²</td>
+<td><p>The canopy&#39;s area part open (m²).</p>
+</td>
+</tr><tr>
+<td class="field">openArea <span class="optional">optional</span></td>
+<td class="type">number | null</td>
+<td class="unit">m²</td>
+<td><p>The canopy&#39;s area fully open (m²).</p>
+</td>
+</tr><tr>
+<td class="field">partOpenSeconds <span class="optional">optional</span></td>
+<td class="type">number | null</td>
+<td class="unit">s</td>
+<td><p>How long the canopy takes to open part way (seconds).</p>
+</td>
+</tr><tr>
+<td class="field">openSeconds <span class="optional">optional</span></td>
+<td class="type">number | null</td>
+<td class="unit">s</td>
+<td><p>How long the canopy takes from part open to fully open (seconds).</p>
+</td>
+</tr><tr>
+<td class="field">minAirPressureToOpen <span class="optional">optional</span></td>
+<td class="type">number | null</td>
+<td class="unit">ratio</td>
+<td><p>The lowest air pressure the canopy opens in (atmospheres). <code>null</code> for one
+that opens below a height instead.</p>
+</td>
+</tr><tr>
+<td class="field">opensBelow <span class="optional">optional</span></td>
+<td class="type">number | null</td>
+<td class="unit">m</td>
+<td><p>The height above the ground the canopy may open below (metres). <code>null</code> for
+one that opens by air pressure instead.</p>
+</td>
+</tr><tr>
+<td class="field">deployAltitude <span class="optional">optional</span></td>
+<td class="type">number | null</td>
+<td class="unit">m</td>
+<td><p>The height above the ground the canopy opens fully at (metres).</p>
+</td>
+</tr><tr>
+<td class="field">cutAltitude <span class="optional">optional</span></td>
+<td class="type">number | null</td>
+<td class="unit">m</td>
+<td><p>The height above the ground the canopy is cut away at (metres). <code>null</code> for
+one that is never cut.</p>
+</td>
+</tr><tr>
+<td class="field">delaySeconds <span class="optional">optional</span></td>
+<td class="type">number | null</td>
+<td class="unit">s</td>
+<td><p>How long the canopy stays packed after it is armed (seconds).</p>
+</td>
+</tr><tr>
+<td class="field">descendingOnly <span class="optional">optional</span></td>
+<td class="type">boolean | null</td>
+<td class="unit"></td>
+<td><p>Whether the canopy stays packed while the craft climbs.</p>
 </td>
 </tr></tbody></table></div>
 </details>
@@ -25938,7 +26216,7 @@ its staging is switched off, and only the part&#39;s own action opens it.</p>
 <p class="type-line"><span class="type">object</span></p>
 <div class="description"><p>A part&#39;s lifting surface, a wing or a control surface.</p>
 </div>
-<details class="fields-block"><summary><span class="type-label">Fields</span> <span class="count">11 fields</span></summary>
+<details class="fields-block"><summary><span class="type-label">Fields</span> <span class="count">12 fields</span></summary>
 <div class="fields-wrap"><table class="fields">
 <thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Unit</th><th scope="col">Description</th></tr></thead>
 <tbody><tr>
@@ -26036,6 +26314,12 @@ part that has both. <code>null</code> when the capture carried none.</p>
 <td><p>The <code>Id</code> of the part attached over the surface, which switches off its lift
 and drag until the two separate. <code>null</code> when nothing is attached there, and
 for a surface no attached part switches off.</p>
+</td>
+</tr><tr>
+<td class="field">airbrake <span class="optional">optional</span></td>
+<td class="type"><a class="type-ref" href="#schema-EditorAirbrake">EditorAirbrake</a> | null</td>
+<td class="unit"></td>
+<td><p>The flap of an airbrake, or <code>null</code> for any other surface.</p>
 </td>
 </tr></tbody></table></div>
 </details>
@@ -26141,7 +26425,7 @@ frame). <a class="code-ref" href="#schema-EditorPanelSunRay"><code>EditorPanelSu
 <p class="type-line"><span class="type">object</span></p>
 <div class="description"><p>A part&#39;s parachute.</p>
 </div>
-<details class="fields-block"><summary><span class="type-label">Fields</span> <span class="count">5 fields</span></summary>
+<details class="fields-block"><summary><span class="type-label">Fields</span> <span class="count">11 fields</span></summary>
 <div class="fields-wrap"><table class="fields">
 <thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Unit</th><th scope="col">Description</th></tr></thead>
 <tbody><tr>
@@ -26177,6 +26461,51 @@ has none.</p>
 <td><p>How the canopy&#39;s drag grows as it opens. <code>null</code> when the game could not say
 how long it takes.</p>
 </td>
+</tr><tr>
+<td class="field">chuteMaxTemp <span class="optional">optional</span></td>
+<td class="type">number | null</td>
+<td class="unit">K</td>
+<td><p>The temperature the canopy survives (kelvin). An armed canopy opens only
+once the air ahead of the craft is no hotter than this times
+<a class="code-ref" href="#schema-EditorParachute"><code>EditorParachute.safeMult</code></a>. <code>null</code> when the game did not say.</p>
+</td>
+</tr><tr>
+<td class="field">safeMult <span class="optional">optional</span></td>
+<td class="type">number | null</td>
+<td class="unit">ratio</td>
+<td><p>The share of <a class="code-ref" href="#schema-EditorParachute"><code>EditorParachute.chuteMaxTemp</code></a> the air ahead of the craft must
+be under for the game to call opening safe. <code>null</code> when the game did not
+say.</p>
+</td>
+</tr><tr>
+<td class="field">machHeatMultBase <span class="optional">optional</span></td>
+<td class="type">number | null</td>
+<td class="unit">ratio</td>
+<td><p>The air ahead of the craft is taken as hotter than the air around it by this
+plus the Mach number, to the power <a class="code-ref" href="#schema-EditorParachute"><code>EditorParachute.machHeatMultPow</code></a>. <code>null</code>
+when the game did not say.</p>
+</td>
+</tr><tr>
+<td class="field">machHeatMultScalar <span class="optional">optional</span></td>
+<td class="type">number | null</td>
+<td class="unit">ratio</td>
+<td><p>What the Mach number is multiplied by to bring that heating in: none of it
+at 0.8, all of it from 1.5. <code>null</code> when the game did not say.</p>
+</td>
+</tr><tr>
+<td class="field">machHeatMultPow <span class="optional">optional</span></td>
+<td class="type">number | null</td>
+<td class="unit">ratio</td>
+<td><p>The power in <a class="code-ref" href="#schema-EditorParachute"><code>EditorParachute.machHeatMultBase</code></a>&#39;s rule. <code>null</code> when the game
+did not say.</p>
+</td>
+</tr><tr>
+<td class="field">automateSafeDeploy <span class="optional">optional</span></td>
+<td class="type">number | null</td>
+<td class="unit">count</td>
+<td><p>The risk the player lets an armed canopy open at: 0 only when the game calls
+it safe, 1 when risky too, 2 at any speed. <code>null</code> when the game did not say.</p>
+</td>
 </tr></tbody></table></div>
 </details>
 </article>
@@ -26188,7 +26517,7 @@ marked as in the part&#39;s frame are in the part&#39;s own axes; the part&#39;s
 in the craft is its <code>position</code> on <a class="code-ref" href="#channel-editor.parts"><code>editor.parts</code></a> and its
 <a class="code-ref" href="#schema-EditorPartPhysics"><code>EditorPartPhysics.rotation</code></a>.</p>
 </div>
-<details class="fields-block"><summary><span class="type-label">Fields</span> <span class="count">28 fields</span></summary>
+<details class="fields-block"><summary><span class="type-label">Fields</span> <span class="count">29 fields</span></summary>
 <div class="fields-wrap"><table class="fields">
 <thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Unit</th><th scope="col">Description</th></tr></thead>
 <tbody><tr>
@@ -26420,6 +26749,14 @@ with none.</p>
 <td class="type"><a class="type-ref" href="#schema-EditorParachute">EditorParachute</a> | null</td>
 <td class="unit"></td>
 <td><p>The part&#39;s parachute, or <code>null</code> when it has none.</p>
+</td>
+</tr><tr>
+<td class="field">canopies <span class="optional">optional</span></td>
+<td class="type"><a class="type-ref" href="#schema-EditorCanopy">EditorCanopy</a>[] | null</td>
+<td class="unit"></td>
+<td><p>The part&#39;s canopies that drag by their own area rather than by a drag cube
+of the part, one entry each. <code>null</code> when the part has none. A part with
+these has no <a class="code-ref" href="#schema-EditorPartPhysics"><code>EditorPartPhysics.parachute</code></a>.</p>
 </td>
 </tr><tr>
 <td class="field">wheel <span class="optional">optional</span></td>
@@ -26935,6 +27272,98 @@ not retract or whose deployment could not be read (s).</p>
 <td class="unit">s</td>
 <td><p>The seconds a retractable wheel takes to retract, or <code>null</code> for one that
 does not retract or whose deployment could not be read (s).</p>
+</td>
+</tr></tbody></table></div>
+</details>
+</article>
+<article class="card" id="schema-EngineThrottleResponse">
+<header><h3><code>EngineThrottleResponse</code></h3></header>
+<p class="type-line"><span class="type">object</span></p>
+<div class="description"><p>How an engine&#39;s throttle opens after it lights: the figures that move it
+from closed to open one physics frame at a time. Part of
+<a class="code-ref" href="#schema-EngineThrustBuildUp"><code>EngineThrustBuildUp</code></a>, and what an engine throttle response provider answers
+with.</p>
+</div>
+<details class="fields-block"><summary><span class="type-label">Fields</span> <span class="count">8 fields</span></summary>
+<div class="fields-wrap"><table class="fields">
+<thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Unit</th><th scope="col">Description</th></tr></thead>
+<tbody><tr>
+<td class="field">responseRate</td>
+<td class="type">number</td>
+<td class="unit">1</td>
+<td><p>How fast the throttle moves toward open, as a fraction of full throttle per
+second, before the start-up and started factors scale it.</p>
+</td>
+</tr><tr>
+<td class="field">igniteLevelMultiplier</td>
+<td class="type">number</td>
+<td class="unit">1</td>
+<td><p>The factor on the throttle fraction, in hundredths, below which the engine
+counts as just lit.</p>
+</td>
+</tr><tr>
+<td class="field">startupMultiplier</td>
+<td class="type">number</td>
+<td class="unit">1</td>
+<td><p>The factor on the response rate while the engine is just lit.</p>
+</td>
+</tr><tr>
+<td class="field">startedMultiplier</td>
+<td class="type">number</td>
+<td class="unit">1</td>
+<td><p>The factor on the response rate once the engine is past just lit.</p>
+</td>
+</tr><tr>
+<td class="field">clamp</td>
+<td class="type">number</td>
+<td class="unit">1</td>
+<td><p>The gap to fully open, as a throttle fraction, below which the throttle
+snaps open.</p>
+</td>
+</tr><tr>
+<td class="field">pressureFedStartupMultiplier</td>
+<td class="type">number</td>
+<td class="unit">1</td>
+<td><p>The extra factor on the start-up rate of a pressure-fed engine.</p>
+</td>
+</tr><tr>
+<td class="field">pressureFed</td>
+<td class="type">boolean</td>
+<td class="unit"></td>
+<td><p>True for a pressure-fed engine.</p>
+</td>
+</tr><tr>
+<td class="field">instant</td>
+<td class="type">boolean</td>
+<td class="unit"></td>
+<td><p>True for an engine whose throttle opens at once.</p>
+</td>
+</tr></tbody></table></div>
+</details>
+</article>
+<article class="card" id="schema-EngineThrustBuildUp">
+<header><h3><code>EngineThrustBuildUp</code></h3></header>
+<p class="type-line"><span class="type">object</span></p>
+<div class="description"><p>How part of a set of engines builds thrust after it lights: the share of the
+set&#39;s thrust one engine gives, and how that engine&#39;s throttle opens. Useful
+for timing a burn so it allows for the seconds before full thrust. Listed by
+<a class="code-ref" href="#channel-vessel.propulsion"><code>vessel.propulsion</code></a> for the engines lit now and by <a class="code-ref" href="#channel-dv.stages"><code>dv.stages</code></a> for the
+engines each stage lights.</p>
+</div>
+<details class="fields-block"><summary><span class="type-label">Fields</span> <span class="count">2 fields</span></summary>
+<div class="fields-wrap"><table class="fields">
+<thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Unit</th><th scope="col">Description</th></tr></thead>
+<tbody><tr>
+<td class="field">thrustShare</td>
+<td class="type">number</td>
+<td class="unit">ratio</td>
+<td><p>The engine&#39;s share of the full thrust of the set it is listed in, 0 to 1.</p>
+</td>
+</tr><tr>
+<td class="field">response</td>
+<td class="type"><a class="type-ref" href="#schema-EngineThrottleResponse">EngineThrottleResponse</a></td>
+<td class="unit"></td>
+<td><p>How the engine&#39;s throttle opens.</p>
 </td>
 </tr></tbody></table></div>
 </details>
