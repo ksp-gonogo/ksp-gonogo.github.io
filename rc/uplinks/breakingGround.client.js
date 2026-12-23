@@ -876,8 +876,8 @@ registerComponent2({
   name: "Robotics Console",
   description: "Drive Breaking Ground hinges, rotation servos and pistons.",
   tags: ["telemetry", "robotics"],
-  defaultSize: { w: 5, h: 8 },
-  minSize: { w: 4, h: 4 },
+  defaultSize: { w: 5, h: 12 },
+  minSize: { w: 4, h: 5 },
   component: RoboticsConsoleComponent,
   dataRequirements: [
     "robotics.servos",
@@ -947,15 +947,14 @@ var rotorActions = [
 ];
 
 // ../../mod/GonogoBreakingGroundUplink/client/src/RotorTachometer/RotorControls.tsx
+import { value as value3 } from "@ksp-gonogo/sitrep-sdk";
 import {
-  value as value3
-} from "@ksp-gonogo/sitrep-sdk";
-import {
-  Button,
   CommandedPaddle as CommandedPaddle2,
   ControlLine as ControlLine2,
   ControlLineGroup as ControlLineGroup2,
+  ReadoutCaption,
   Section as Section4,
+  Stack as Stack2,
   Stepper as Stepper2,
   writeQuantity as writeQuantity2
 } from "@ksp-gonogo/ui-kit";
@@ -994,14 +993,6 @@ var clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
 
 // ../../mod/GonogoBreakingGroundUplink/client/src/RotorTachometer/RotorControls.tsx
 import { jsx as jsx5, jsxs as jsxs3 } from "react/jsx-runtime";
-function directionText(counterClockwise) {
-  if (counterClockwise === null) return "Reverse";
-  return counterClockwise ? "CCW" : "CW";
-}
-function reverseLabel(counterClockwise) {
-  if (counterClockwise === null) return void 0;
-  return `Reverse (now ${counterClockwise ? "CCW" : "CW"})`;
-}
 function RotorControls({
   selected,
   rpmCommand,
@@ -1011,7 +1002,7 @@ function RotorControls({
   brakeCommand,
   motorCommand,
   lockCommand,
-  reverseCommand,
+  directionCommand,
   flagsMarked = null
 }) {
   return /* @__PURE__ */ jsx5(Section4, { gap: "related-dense", children: /* @__PURE__ */ jsxs3(ControlLineGroup2, { children: [
@@ -1084,15 +1075,22 @@ function RotorControls({
         "aria-label": "Toggle Brake"
       }
     ) }),
-    /* @__PURE__ */ jsx5(
-      Button,
-      {
-        size: "sm",
-        "aria-label": reverseLabel(selected.counterClockwise),
-        command: reverseCommand,
-        children: directionText(selected.counterClockwise)
-      }
-    )
+    /* @__PURE__ */ jsxs3(Stack2, { gap: "related-dense", style: { alignItems: "flex-start" }, children: [
+      /* @__PURE__ */ jsx5(ReadoutCaption, { children: "Direction" }),
+      /* @__PURE__ */ jsx5(
+        CommandedPaddle2,
+        {
+          command: directionCommand,
+          state: selected.counterClockwise === null ? null : !selected.counterClockwise,
+          name: "Direction",
+          onWord: "Forward",
+          offWord: "Reverse",
+          unavailable: selected.counterClockwise === null ? "The direction is not reported" : null,
+          marking: flagsMarked,
+          "aria-label": "Direction"
+        }
+      )
+    ] })
   ] }) });
 }
 
@@ -1169,6 +1167,7 @@ function RotorTachometerComponent({
   const motorCmd = useCommand2("robotics.rotor.setMotor");
   const lockCmd = useCommand2("robotics.rotor.setLock");
   const reverseCmd = useCommand2("robotics.rotor.reverse");
+  const directionCmd = useCommand2("robotics.rotor.setDirection");
   const rotors = parseRotors(roboticsRaw);
   const [selectedId, setSelectedId] = useState2(null);
   const selected = rotors.find((r) => r.partId === selectedId) ?? rotors[0] ?? null;
@@ -1246,7 +1245,10 @@ function RotorTachometerComponent({
     (locked) => ({ partId, enabled: locked }),
     { label: "Lock" }
   );
-  const reverseCommand = reverseCmd.with({ partId }, { label: "Reverse" });
+  const directionCommand = directionCmd.toArgs(
+    (forward) => ({ partId, counterClockwise: !forward }),
+    { label: "Direction" }
+  );
   useActionInput2({
     // The steppers are relative, so they dispatch nothing while the cap is unread.
     "rpm-up": (p) => {
@@ -1280,7 +1282,7 @@ function RotorTachometerComponent({
       if (p.kind === "button" && p.value !== true) return void 0;
       if (!selected) return void 0;
       reverse(selected.partId);
-      return selected.counterClockwise === null ? void 0 : { Direction: selected.counterClockwise ? "CW" : "CCW" };
+      return selected.counterClockwise === null ? void 0 : { Direction: selected.counterClockwise ? "Forward" : "Reverse" };
     }
   });
   if (rotors.length === 0 || !selected) {
@@ -1335,7 +1337,7 @@ function RotorTachometerComponent({
             brakeCommand,
             motorCommand,
             lockCommand,
-            reverseCommand,
+            directionCommand,
             flagsMarked
           },
           "controls"
@@ -1376,7 +1378,7 @@ registerComponent3({
   name: "Rotor Tachometer",
   description: "RPM and controls for Breaking Ground rotors.",
   tags: ["telemetry", "robotics"],
-  defaultSize: { w: 6, h: 10 },
+  defaultSize: { w: 6, h: 15 },
   minSize: { w: 4, h: 4 },
   component: RotorTachometerComponent,
   dataRequirements: [

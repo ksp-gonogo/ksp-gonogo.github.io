@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Gonogo API</title>
-<meta name="description" content="The WebSocket API of the Gonogo mod, contract version 52.18.0: every channel and command, with a console that sends frames to a running game." />
+<meta name="description" content="The WebSocket API of the Gonogo mod, contract version 52.21.0: every channel and command, with a console that sends frames to a running game." />
 <style>
 *,
 *::before,
@@ -1015,7 +1015,7 @@ pre code {
 <button type="button" id="nav-toggle" class="nav-toggle" aria-controls="sidebar" aria-expanded="false">Contents</button>
 <a class="brand" href="https://ksp-gonogo.github.io/">gonogo</a>
 <span class="crumb">API</span>
-<span class="version">contract 52.18.0</span>
+<span class="version">contract 52.21.0</span>
 <span class="spacer"></span>
 <button type="button" id="theme-toggle">Light</button>
 <button type="button" id="console-toggle" class="console-toggle" aria-controls="console" aria-expanded="false">Console</button>
@@ -1287,7 +1287,7 @@ pre code {
 
 </details></li>
 <li class="nav-group" data-view="ns-robotics"><details>
-<summary>robotics <span class="count">12</span></summary>
+<summary>robotics <span class="count">13</span></summary>
 <p class="nav-sub">Telemetry</p><ul>
 <li data-name="robotics.available"><a href="#channel-robotics.available" title="robotics.available">available</a></li>
 <li data-name="robotics.servos"><a href="#channel-robotics.servos" title="robotics.servos">servos</a></li>
@@ -1295,6 +1295,7 @@ pre code {
 <p class="nav-sub">Commands</p><ul>
 <li data-name="robotics.rotor.reverse"><a href="#channel-robotics.rotor.reverse" title="robotics.rotor.reverse">rotor.reverse</a></li>
 <li data-name="robotics.rotor.setBrake"><a href="#channel-robotics.rotor.setBrake" title="robotics.rotor.setBrake">rotor.setBrake</a></li>
+<li data-name="robotics.rotor.setDirection"><a href="#channel-robotics.rotor.setDirection" title="robotics.rotor.setDirection">rotor.setDirection</a></li>
 <li data-name="robotics.rotor.setLock"><a href="#channel-robotics.rotor.setLock" title="robotics.rotor.setLock">rotor.setLock</a></li>
 <li data-name="robotics.rotor.setMotor"><a href="#channel-robotics.rotor.setMotor" title="robotics.rotor.setMotor">rotor.setMotor</a></li>
 <li data-name="robotics.rotor.setRpmLimit"><a href="#channel-robotics.rotor.setRpmLimit" title="robotics.rotor.setRpmLimit">rotor.setRpmLimit</a></li>
@@ -1464,7 +1465,7 @@ pre code {
 <p class="nav-heading">Reference</p>
 <ul>
 <li class="nav-group" data-view="schemas"><details>
-<summary>Shared types <span class="count">205</span></summary>
+<summary>Shared types <span class="count">207</span></summary>
 <ul>
 <li data-name="ActionBinding"><a href="#schema-ActionBinding" title="ActionBinding">ActionBinding</a></li>
 <li data-name="ActionGroupState"><a href="#schema-ActionGroupState" title="ActionGroupState">ActionGroupState</a></li>
@@ -1534,9 +1535,11 @@ pre code {
 <li data-name="EditorAblator"><a href="#schema-EditorAblator" title="EditorAblator">EditorAblator</a></li>
 <li data-name="EditorActionGroup"><a href="#schema-EditorActionGroup" title="EditorActionGroup">EditorActionGroup</a></li>
 <li data-name="EditorAtmosphere"><a href="#schema-EditorAtmosphere" title="EditorAtmosphere">EditorAtmosphere</a></li>
+<li data-name="EditorCanopyOpening"><a href="#schema-EditorCanopyOpening" title="EditorCanopyOpening">EditorCanopyOpening</a></li>
 <li data-name="EditorCurveKey"><a href="#schema-EditorCurveKey" title="EditorCurveKey">EditorCurveKey</a></li>
 <li data-name="EditorDragCube"><a href="#schema-EditorDragCube" title="EditorDragCube">EditorDragCube</a></li>
 <li data-name="EditorEngine"><a href="#schema-EditorEngine" title="EditorEngine">EditorEngine</a></li>
+<li data-name="EditorFairingPanels"><a href="#schema-EditorFairingPanels" title="EditorFairingPanels">EditorFairingPanels</a></li>
 <li data-name="EditorGroupAction"><a href="#schema-EditorGroupAction" title="EditorGroupAction">EditorGroupAction</a></li>
 <li data-name="EditorLiftingSurface"><a href="#schema-EditorLiftingSurface" title="EditorLiftingSurface">EditorLiftingSurface</a></li>
 <li data-name="EditorPanelSunRay"><a href="#schema-EditorPanelSunRay" title="EditorPanelSunRay">EditorPanelSunRay</a></li>
@@ -1679,7 +1682,7 @@ pre code {
 <section class="view" data-view="start" id="overview" aria-labelledby="overview-title">
 <h1 id="overview-title">Gonogo WebSocket API</h1>
 <div class="lede"><p>The WebSocket API of the Gonogo mod: 108 telemetry channels a client
-subscribes to and 103 commands it sends, each with its payload and what it
+subscribes to and 104 commands it sends, each with its payload and what it
 means, all over one socket.</p>
 </div>
 <p class="aside">Building a widget or an Uplink? Use the SDK instead: <a href="https://ksp-gonogo.github.io/uplink-dev-docs/">the Uplink developer docs</a>.</p>
@@ -1695,7 +1698,7 @@ means, all over one socket.</p>
   &quot;bootId&quot;: &quot;5b0d6c2e&quot;,
   &quot;modVersion&quot;: &quot;1.0.0&quot;,
   &quot;contractMajor&quot;: 52,
-  &quot;contractMinor&quot;: 18
+  &quot;contractMinor&quot;: 21
 }</code></pre><pre class="json"><code>{
   &quot;type&quot;: &quot;game-state&quot;,
   &quot;state&quot;: &quot;ready&quot;,
@@ -7698,6 +7701,10 @@ game&#39;s own drag does not act on the craft and no model stands in for it.</p>
         &quot;bodyLiftMultiplier&quot;: &quot;&lt;bodyLiftMultiplier: number&gt;&quot;,
         &quot;bodyLiftProviderPartId&quot;: &quot;&lt;bodyLiftProviderPartId, or null&gt;&quot;,
         &quot;thermal&quot;: &quot;&lt;thermal&gt;&quot;,
+        &quot;shieldedBy&quot;: [
+          &quot;&lt;shieldedBy item&gt;&quot;
+        ],
+        &quot;fairingPanels&quot;: &quot;&lt;fairingPanels&gt;&quot;,
         &quot;centreOfMassOffset&quot;: {
           &quot;x&quot;: &quot;&lt;x: number m&gt;&quot;,
           &quot;y&quot;: &quot;&lt;y: number m&gt;&quot;,
@@ -7772,12 +7779,39 @@ game&#39;s own drag does not act on the craft and no model stands in for it.</p>
               &quot;y&quot;: null,
               &quot;z&quot;: null
             },
+            &quot;gimbalAxisX&quot;: {
+              &quot;x&quot;: null,
+              &quot;y&quot;: null,
+              &quot;z&quot;: null
+            },
+            &quot;gimbalAxisY&quot;: {
+              &quot;x&quot;: null,
+              &quot;y&quot;: null,
+              &quot;z&quot;: null
+            },
+            &quot;gimbalRangeXPositive&quot;: &quot;&lt;gimbalRangeXPositive: number ° or null&gt;&quot;,
+            &quot;gimbalRangeXNegative&quot;: &quot;&lt;gimbalRangeXNegative: number ° or null&gt;&quot;,
+            &quot;gimbalRangeYPositive&quot;: &quot;&lt;gimbalRangeYPositive: number ° or null&gt;&quot;,
+            &quot;gimbalRangeYNegative&quot;: &quot;&lt;gimbalRangeYNegative: number ° or null&gt;&quot;,
+            &quot;gimbalLimiter&quot;: &quot;&lt;gimbalLimiter: number % or null&gt;&quot;,
+            &quot;gimbalLock&quot;: &quot;&lt;gimbalLock: true or false or null&gt;&quot;,
+            &quot;gimbalResponseSpeed&quot;: &quot;&lt;gimbalResponseSpeed: number or null&gt;&quot;,
             &quot;thrustPosition&quot;: {
               &quot;x&quot;: null,
               &quot;y&quot;: null,
               &quot;z&quot;: null
             },
             &quot;thrustDirection&quot;: {
+              &quot;x&quot;: null,
+              &quot;y&quot;: null,
+              &quot;z&quot;: null
+            },
+            &quot;restThrustPosition&quot;: {
+              &quot;x&quot;: null,
+              &quot;y&quot;: null,
+              &quot;z&quot;: null
+            },
+            &quot;restThrustDirection&quot;: {
               &quot;x&quot;: null,
               &quot;y&quot;: null,
               &quot;z&quot;: null
@@ -10938,7 +10972,7 @@ else paid.</p>
 <nav class="pager" aria-label="Namespaces"><a href="#ns-parts">Previous: <code>parts</code></a><a href="#ns-robotics">Next: <code>robotics</code></a></nav>
 </section>
 <section class="view" data-view="ns-robotics" id="ns-robotics" aria-labelledby="ns-robotics-title">
-<h2 id="ns-robotics-title"><code>robotics</code> <span class="count" aria-hidden="true">2 telemetry, 10 commands</span></h2>
+<h2 id="ns-robotics-title"><code>robotics</code> <span class="count" aria-hidden="true">2 telemetry, 11 commands</span></h2>
 <p class="namespace-description">Robotic rotors, hinges and pistons</p>
 <h3 class="group-title">Telemetry <span class="count" aria-hidden="true">2</span></h3>
 <article class="card channel channel-telemetry" id="channel-robotics.available">
@@ -11195,7 +11229,7 @@ torque on the rotor&#39;s joint.</p>
   }
 }</code></pre></details>
 </article>
-<h3 class="group-title">Commands <span class="count" aria-hidden="true">10</span></h3>
+<h3 class="group-title">Commands <span class="count" aria-hidden="true">11</span></h3>
 <article class="card channel channel-command" id="channel-robotics.rotor.reverse">
 <header>
 <span class="kind kind-command">Command</span>
@@ -11206,7 +11240,8 @@ torque on the rotor&#39;s joint.</p>
 <div class="description"><p>Args for <a class="code-ref" href="#channel-robotics.rotor.reverse"><code>robotics.rotor.reverse</code></a>: flips the rotor&#39;s spin direction. It is
 the one robotics command that is a toggle, reversing whichever way the rotor
 spins now, so it carries no state field, only the <a class="code-ref" href="#schema-RotorReverseArgs"><code>RotorReverseArgs.partId</code></a>
-to act on.</p>
+to act on. <a class="code-ref" href="#channel-robotics.rotor.setDirection"><code>robotics.rotor.setDirection</code></a> sets a direction whichever way the
+rotor spins now.</p>
 </div>
 <details class="fields-block" id="schema-RotorReverseArgs">
 <summary><span class="type-label">Arguments</span> <span class="type"><a class="type-ref" href="#schema-RotorReverseArgs">RotorReverseArgs</a></span> <span class="count">1 field</span></summary>
@@ -11276,6 +11311,51 @@ carries.</p>
   &quot;args&quot;: {
     &quot;partId&quot;: &quot;&lt;partId&gt;&quot;,
     &quot;percent&quot;: &quot;&lt;percent: number %&gt;&quot;
+  },
+  &quot;sentAt&quot;: 0
+}</code></pre></details>
+</article>
+<article class="card channel channel-command" id="channel-robotics.rotor.setDirection">
+<header>
+<span class="kind kind-command">Command</span>
+<h4><code>robotics.rotor.setDirection</code></h4>
+<button class="try" type="button" data-op="channel:robotics.rotor.setDirection" aria-label="Open robotics.rotor.setDirection in the console">Open in console</button>
+</header>
+<p class="facts"><a class="chip" href="#overview-channel-properties" title="The command travels from the command centre and runs when it arrives"><span class="chip-label">Takes effect</span> after the signal delay</a><a class="chip" href="#overview-channel-properties" title="When the signal delay is more than zero, a command-accepted frame arrives before the command-response"><span class="chip-label">Receipt</span> command-accepted when delayed</a></p>
+<div class="description"><p>Set which way a rotor spins. Args for <a class="code-ref" href="#channel-robotics.rotor.setDirection"><code>robotics.rotor.setDirection</code></a>: the
+absolute direction to apply, keyed by <a class="code-ref" href="#schema-RotorSetDirectionArgs"><code>RotorSetDirectionArgs.partId</code></a>. A
+rotor already spinning that way is left as it is.</p>
+</div>
+<details class="fields-block" id="schema-RotorSetDirectionArgs">
+<summary><span class="type-label">Arguments</span> <span class="type"><a class="type-ref" href="#schema-RotorSetDirectionArgs">RotorSetDirectionArgs</a></span> <span class="count">2 fields</span></summary>
+<div class="fields-wrap"><table class="fields">
+<thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Unit</th><th scope="col">Description</th></tr></thead>
+<tbody><tr>
+<td class="field">partId</td>
+<td class="type">string</td>
+<td class="unit"></td>
+<td><p>The part&#39;s flight id, as a string: the id each <code>parts.robotics</code> entry
+carries.</p>
+</td>
+</tr><tr>
+<td class="field">counterClockwise</td>
+<td class="type">boolean</td>
+<td class="unit"></td>
+<td><p>True to spin the rotor counter-clockwise, false to spin it clockwise.</p>
+</td>
+</tr></tbody></table></div>
+</details><p class="type-line"><span class="type-label">Result</span> <span class="type"><a class="type-ref" href="#schema-CommandResult">CommandResult</a></span></p>
+<details class="example"><summary>Shape of its command-request, with placeholder values</summary><pre class="json"><code>{
+  &quot;type&quot;: &quot;command-request&quot;,
+  &quot;requestId&quot;: &quot;&quot;,
+  &quot;command&quot;: &quot;robotics.rotor.setDirection&quot;,
+  &quot;label&quot;: &quot;robotics.rotor.setDirection&quot;,
+  &quot;topic&quot;: &quot;&quot;,
+  &quot;seenBootId&quot;: &quot;&quot;,
+  &quot;seenEpoch&quot;: 0,
+  &quot;args&quot;: {
+    &quot;partId&quot;: &quot;&lt;partId&gt;&quot;,
+    &quot;counterClockwise&quot;: &quot;&lt;counterClockwise: true or false&gt;&quot;
   },
   &quot;sentAt&quot;: 0
 }</code></pre></details>
@@ -15938,7 +16018,7 @@ the root frame repeats the primary one.</p>
 orbital elements, so it is streamed raw.</p>
 </div>
 <details class="fields-block" id="schema-VesselAttitude">
-<summary><span class="type-label">Payload</span> <span class="type"><a class="type-ref" href="#schema-VesselAttitude">VesselAttitude</a></span> <span class="count">8 fields</span></summary>
+<summary><span class="type-label">Payload</span> <span class="type"><a class="type-ref" href="#schema-VesselAttitude">VesselAttitude</a></span> <span class="count">12 fields</span></summary>
 <div class="fields-wrap"><table class="fields">
 <thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Unit</th><th scope="col">Description</th></tr></thead>
 <tbody><tr>
@@ -15982,6 +16062,39 @@ game measures it, so a vessel banked to the right reads negative.</p>
 <td><p>As <a class="code-ref" href="#schema-VesselAttitude"><code>VesselAttitude.roll</code></a>, measured at the root part. Degrees, -180 to 180.</p>
 </td>
 </tr><tr>
+<td class="field">pitchRate <span class="optional">optional</span></td>
+<td class="type">number | null</td>
+<td class="unit">rad/s</td>
+<td><p>How fast the vessel pitches against the stars, about its own axes, positive
+with the nose rising toward its top. Radians per second. Zero is a vessel
+that holds still against the stars, so one held against the ground below it
+still turns with the body. Absent when the game did not say how the vessel
+turns, and absence is not zero.</p>
+</td>
+</tr><tr>
+<td class="field">yawRate <span class="optional">optional</span></td>
+<td class="type">number | null</td>
+<td class="unit">rad/s</td>
+<td><p>As <a class="code-ref" href="#schema-VesselAttitude"><code>VesselAttitude.pitchRate</code></a>, how fast the vessel yaws, positive with the
+nose going to its right. Radians per second.</p>
+</td>
+</tr><tr>
+<td class="field">rollRate <span class="optional">optional</span></td>
+<td class="type">number | null</td>
+<td class="unit">rad/s</td>
+<td><p>As <a class="code-ref" href="#schema-VesselAttitude"><code>VesselAttitude.pitchRate</code></a>, how fast the vessel rolls, positive when it
+banks to the left as <a class="code-ref" href="#schema-VesselAttitude"><code>VesselAttitude.roll</code></a> is. Radians per second.</p>
+</td>
+</tr><tr>
+<td class="field">sceneTurnsBelow <span class="optional">optional</span></td>
+<td class="type">number | null</td>
+<td class="unit">m</td>
+<td><p>The height above the body&#39;s datum below which the game turns its scene with
+the body, so that a vessel SAS holds steady there turns with the body
+against the stars. Above it such a vessel stands still against them. Absent
+when the game states none.</p>
+</td>
+</tr><tr>
 <td class="field">angleOfAttack <span class="optional">optional</span></td>
 <td class="type">number | null</td>
 <td class="unit">°</td>
@@ -16009,6 +16122,10 @@ the air, and absence is not zero.</p>
     &quot;pitchRootFrame&quot;: &quot;&lt;pitchRootFrame: number °&gt;&quot;,
     &quot;headingRootFrame&quot;: &quot;&lt;headingRootFrame: number °&gt;&quot;,
     &quot;rollRootFrame&quot;: &quot;&lt;rollRootFrame: number °&gt;&quot;,
+    &quot;pitchRate&quot;: &quot;&lt;pitchRate: number rad/s or null&gt;&quot;,
+    &quot;yawRate&quot;: &quot;&lt;yawRate: number rad/s or null&gt;&quot;,
+    &quot;rollRate&quot;: &quot;&lt;rollRate: number rad/s or null&gt;&quot;,
+    &quot;sceneTurnsBelow&quot;: &quot;&lt;sceneTurnsBelow: number m or null&gt;&quot;,
     &quot;angleOfAttack&quot;: &quot;&lt;angleOfAttack: number ° or null&gt;&quot;,
     &quot;meta&quot;: {
       &quot;source&quot;: &quot;&lt;source&gt;&quot;
@@ -17083,6 +17200,10 @@ game&#39;s own drag does not act on the vessel and no model stands in for it.</p
         &quot;bodyLiftMultiplier&quot;: &quot;&lt;bodyLiftMultiplier: number&gt;&quot;,
         &quot;bodyLiftProviderPartId&quot;: &quot;&lt;bodyLiftProviderPartId, or null&gt;&quot;,
         &quot;thermal&quot;: &quot;&lt;thermal&gt;&quot;,
+        &quot;shieldedBy&quot;: [
+          &quot;&lt;shieldedBy item&gt;&quot;
+        ],
+        &quot;fairingPanels&quot;: &quot;&lt;fairingPanels&gt;&quot;,
         &quot;centreOfMassOffset&quot;: {
           &quot;x&quot;: &quot;&lt;x: number m&gt;&quot;,
           &quot;y&quot;: &quot;&lt;y: number m&gt;&quot;,
@@ -17157,12 +17278,39 @@ game&#39;s own drag does not act on the vessel and no model stands in for it.</p
               &quot;y&quot;: null,
               &quot;z&quot;: null
             },
+            &quot;gimbalAxisX&quot;: {
+              &quot;x&quot;: null,
+              &quot;y&quot;: null,
+              &quot;z&quot;: null
+            },
+            &quot;gimbalAxisY&quot;: {
+              &quot;x&quot;: null,
+              &quot;y&quot;: null,
+              &quot;z&quot;: null
+            },
+            &quot;gimbalRangeXPositive&quot;: &quot;&lt;gimbalRangeXPositive: number ° or null&gt;&quot;,
+            &quot;gimbalRangeXNegative&quot;: &quot;&lt;gimbalRangeXNegative: number ° or null&gt;&quot;,
+            &quot;gimbalRangeYPositive&quot;: &quot;&lt;gimbalRangeYPositive: number ° or null&gt;&quot;,
+            &quot;gimbalRangeYNegative&quot;: &quot;&lt;gimbalRangeYNegative: number ° or null&gt;&quot;,
+            &quot;gimbalLimiter&quot;: &quot;&lt;gimbalLimiter: number % or null&gt;&quot;,
+            &quot;gimbalLock&quot;: &quot;&lt;gimbalLock: true or false or null&gt;&quot;,
+            &quot;gimbalResponseSpeed&quot;: &quot;&lt;gimbalResponseSpeed: number or null&gt;&quot;,
             &quot;thrustPosition&quot;: {
               &quot;x&quot;: null,
               &quot;y&quot;: null,
               &quot;z&quot;: null
             },
             &quot;thrustDirection&quot;: {
+              &quot;x&quot;: null,
+              &quot;y&quot;: null,
+              &quot;z&quot;: null
+            },
+            &quot;restThrustPosition&quot;: {
+              &quot;x&quot;: null,
+              &quot;y&quot;: null,
+              &quot;z&quot;: null
+            },
+            &quot;restThrustDirection&quot;: {
               &quot;x&quot;: null,
               &quot;y&quot;: null,
               &quot;z&quot;: null
@@ -17500,7 +17648,7 @@ a leftover reading from orbit, or a 0 from a body with no terrain.</p>
 (no terrain fit, not in an atmosphere, and so on), never an unverified 0.</p>
 </div>
 <details class="fields-block" id="schema-VesselLanding">
-<summary><span class="type-label">Payload</span> <span class="type"><a class="type-ref" href="#schema-VesselLanding">VesselLanding</a></span> <span class="count">29 fields</span></summary>
+<summary><span class="type-label">Payload</span> <span class="type"><a class="type-ref" href="#schema-VesselLanding">VesselLanding</a></span> <span class="count">33 fields</span></summary>
 <div class="fields-wrap"><table class="fields">
 <thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Unit</th><th scope="col">Description</th></tr></thead>
 <tbody><tr>
@@ -17671,8 +17819,9 @@ there is no grid.</p>
 <td><p>Terminal velocity in m/s at the current altitude and configuration, from the
 measured aggregate drag force against local gravity. An estimate that
 assumes the current configuration holds (same attitude, no parachute yet to
-open). Null outside an atmosphere, or when the vessel&#39;s parts could not be
-read.</p>
+open). A craft making more lift than drag is gliding, and lift counts with
+the drag, so this is the speed its glide settles at. Null outside an
+atmosphere, or when the vessel&#39;s parts could not be read.</p>
 </td>
 </tr><tr>
 <td class="field">projectedTouchdownSpeed <span class="optional">optional</span></td>
@@ -17680,7 +17829,9 @@ read.</p>
 <td class="unit">m/s</td>
 <td><p>Projected touchdown speed in m/s under a terminal descent to the ground
 (terminal velocity scaled to ground-level density), on the drag measured
-now. It leaves out any parachute still to open fully;
+now, or on the lift and drag together for a craft that is gliding. It is the
+speed along the craft&#39;s path, so a glide&#39;s is mostly over the ground. It
+leaves out any parachute still to open fully;
 <a class="code-ref" href="#schema-VesselLanding"><code>VesselLanding.fullDeployTouchdownSpeed</code></a> counts them. In an atmosphere, use
 one of the two rather than a vacuum impact speed. Null outside an
 atmosphere.</p>
@@ -17691,6 +17842,7 @@ atmosphere.</p>
 <td class="unit">s</td>
 <td><p>Atmosphere-aware time to impact in seconds, integrating the
 terminal-velocity profile down the density column on the drag measured now.
+A craft that is gliding is taken to go on down at its present angle.
 <a class="code-ref" href="#schema-VesselLanding"><code>VesselLanding.fullDeployTimeToImpact</code></a> is the same with the parachutes still
 to open counted. Null outside an atmosphere.</p>
 </td>
@@ -17706,10 +17858,11 @@ to open counted. Null outside an atmosphere.</p>
 <td class="type">number | null</td>
 <td class="unit">1</td>
 <td><p>The aggregate aerodynamic drag force divided by the vessel&#39;s weight (local
-gravity): the numeric form of <a class="code-ref" href="#schema-VesselLanding"><code>VesselLanding.descentRegime</code></a>. &gt;1 decelerating
-(drag beats gravity), 1 at terminal, &lt;1 still accelerating. A dimensionless
-ratio from 0 upward like TWR, not a 0..1 fraction. Null outside an
-atmosphere, and for a weightless vessel.</p>
+gravity): the numeric form of <a class="code-ref" href="#schema-VesselLanding"><code>VesselLanding.descentRegime</code></a>. For a craft
+making more lift than drag it is the lift and drag together that are divided
+by the weight. &gt;1 decelerating (drag beats gravity), 1 at terminal, &lt;1 still
+accelerating. A dimensionless ratio from 0 upward like TWR, not a 0..1
+fraction. Null outside an atmosphere, and for a weightless vessel.</p>
 </td>
 </tr><tr>
 <td class="field">parachuteState <span class="optional">optional</span></td>
@@ -17778,6 +17931,48 @@ the height the first parachute opens fully at, then slowing under it. Null
 whenever that speed is null.</p>
 </td>
 </tr><tr>
+<td class="field">touchdownLimit <span class="optional">optional</span></td>
+<td class="type">number | null</td>
+<td class="unit">m/s</td>
+<td><p>The speed over the ground, in m/s, that the craft survives touching down at
+if it arrives pointing as it does now: the smallest crash tolerance among
+the parts that would meet the ground first. A part that meets the ground
+faster than its own tolerance is destroyed. It follows the craft as it
+turns, extends its landing legs or drops a stage. Null when the craft&#39;s
+geometry could not be read.</p>
+</td>
+</tr><tr>
+<td class="field">upwardThrustToWeight <span class="optional">optional</span></td>
+<td class="type">number | null</td>
+<td class="unit">1</td>
+<td><p>The upward part of the thrust the engines are giving now, divided by the
+vessel&#39;s weight: above 1 the engines slow the descent, at 1 they hold its
+speed, below 1 it still gains speed until drag makes up the rest. Negative
+when the thrust pushes the vessel down. While it is present the descent is a
+powered one, and <a class="code-ref" href="#schema-VesselLanding"><code>VesselLanding.poweredTouchdownSpeed</code></a> and
+<a class="code-ref" href="#schema-VesselLanding"><code>VesselLanding.poweredTimeToImpact</code></a> are the figures to show for it. Null
+with no engine burning, for a vessel carried more by its wings than its
+engines, outside an atmosphere, and when the vessel&#39;s parts could not be
+read.</p>
+</td>
+</tr><tr>
+<td class="field">poweredTouchdownSpeed <span class="optional">optional</span></td>
+<td class="type">number | null</td>
+<td class="unit">m/s</td>
+<td><p>The speed in m/s the vessel reaches the ground at if it keeps the thrust it
+has now and goes on pointing the same way, from the speed it has now, with
+drag and any parachute that opens on the way counted. Null when
+<a class="code-ref" href="#schema-VesselLanding"><code>VesselLanding.upwardThrustToWeight</code></a> is null, and when that thrust would
+stop the vessel before the ground.</p>
+</td>
+</tr><tr>
+<td class="field">poweredTimeToImpact <span class="optional">optional</span></td>
+<td class="type">number | null</td>
+<td class="unit">s</td>
+<td><p>Time to impact in seconds for the same descent as
+<a class="code-ref" href="#schema-VesselLanding"><code>VesselLanding.poweredTouchdownSpeed</code></a>. Null whenever that speed is null.</p>
+</td>
+</tr><tr>
 <td class="field">meta</td>
 <td class="type"><a class="type-ref" href="#schema-PayloadMeta">PayloadMeta</a></td>
 <td class="unit"></td>
@@ -17825,6 +18020,10 @@ whenever that speed is null.</p>
     &quot;parachuteFullDeployAltitude&quot;: &quot;&lt;parachuteFullDeployAltitude: number m or null&gt;&quot;,
     &quot;fullDeployTouchdownSpeed&quot;: &quot;&lt;fullDeployTouchdownSpeed: number m/s or null&gt;&quot;,
     &quot;fullDeployTimeToImpact&quot;: &quot;&lt;fullDeployTimeToImpact: number s or null&gt;&quot;,
+    &quot;touchdownLimit&quot;: &quot;&lt;touchdownLimit: number m/s or null&gt;&quot;,
+    &quot;upwardThrustToWeight&quot;: &quot;&lt;upwardThrustToWeight: number or null&gt;&quot;,
+    &quot;poweredTouchdownSpeed&quot;: &quot;&lt;poweredTouchdownSpeed: number m/s or null&gt;&quot;,
+    &quot;poweredTimeToImpact&quot;: &quot;&lt;poweredTimeToImpact: number s or null&gt;&quot;,
     &quot;meta&quot;: {
       &quot;source&quot;: &quot;&lt;source&gt;&quot;
     }
@@ -25271,6 +25470,39 @@ scales the heat the air carries in. <code>null</code> when the capture carried n
 </tr></tbody></table></div>
 </details>
 </article>
+<article class="card" id="schema-EditorCanopyOpening">
+<header><h3><code>EditorCanopyOpening</code></h3></header>
+<p class="type-line"><span class="type">object</span></p>
+<div class="description"><p>How a canopy opens, in <a class="code-ref" href="#schema-EditorParachute"><code>EditorParachute.opening</code></a>: first part way, then, once
+that has finished and the craft is low enough, fully. At a share <code>s</code> of
+either time the part&#39;s drag cube is <code>s</code> to the power of <code>Curve</code> of the way
+from the cube before to the cube after.</p>
+</div>
+<details class="fields-block"><summary><span class="type-label">Fields</span> <span class="count">3 fields</span></summary>
+<div class="fields-wrap"><table class="fields">
+<thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Unit</th><th scope="col">Description</th></tr></thead>
+<tbody><tr>
+<td class="field">semiDeploySeconds</td>
+<td class="type">number</td>
+<td class="unit">s</td>
+<td><p>How long the canopy takes to go from stowed to semi-deployed (seconds).</p>
+</td>
+</tr><tr>
+<td class="field">deploySeconds</td>
+<td class="type">number</td>
+<td class="unit">s</td>
+<td><p>How long the canopy takes to go from semi-deployed to fully deployed
+(seconds).</p>
+</td>
+</tr><tr>
+<td class="field">curve</td>
+<td class="type">number</td>
+<td class="unit">ratio</td>
+<td><p>The power of the share of the time gone that the drag cube follows.</p>
+</td>
+</tr></tbody></table></div>
+</details>
+</article>
 <article class="card" id="schema-EditorCurveKey">
 <header><h3><code>EditorCurveKey</code></h3></header>
 <p class="type-line"><span class="type">object</span></p>
@@ -25357,7 +25589,7 @@ when the game gave no box.</p>
 <p class="type-line"><span class="type">object</span></p>
 <div class="description"><p>One engine module of a part.</p>
 </div>
-<details class="fields-block"><summary><span class="type-label">Fields</span> <span class="count">13 fields</span></summary>
+<details class="fields-block"><summary><span class="type-label">Fields</span> <span class="count">24 fields</span></summary>
 <div class="fields-wrap"><table class="fields">
 <thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Unit</th><th scope="col">Description</th></tr></thead>
 <tbody><tr>
@@ -25423,6 +25655,105 @@ engine.</p>
 <td></td>
 </tr></tbody></table></div></details></td>
 </tr><tr>
+<td class="field">gimbalAxisX <span class="optional">optional</span></td>
+<td class="type">object | null</td>
+<td class="unit"></td>
+<td><p>The first of the two axes the gimbal turns the thrust about, with the gimbal
+centred (a unit vector in the part&#39;s frame). Where the engine has several
+nozzles it is that of the first the gimbal turns. <code>null</code> for an engine no
+gimbal turns, as every gimbal figure after it is.</p>
+<details><summary>Fields</summary><div class="fields-wrap"><table class="fields">
+<thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Unit</th><th scope="col">Description</th></tr></thead>
+<tbody><tr>
+<td class="field">x</td>
+<td class="type">number</td>
+<td class="unit">1</td>
+<td></td>
+</tr><tr>
+<td class="field">y</td>
+<td class="type">number</td>
+<td class="unit">1</td>
+<td></td>
+</tr><tr>
+<td class="field">z</td>
+<td class="type">number</td>
+<td class="unit">1</td>
+<td></td>
+</tr></tbody></table></div></details></td>
+</tr><tr>
+<td class="field">gimbalAxisY <span class="optional">optional</span></td>
+<td class="type">object | null</td>
+<td class="unit"></td>
+<td><p>The second axis the gimbal turns the thrust about, across
+<a class="code-ref" href="#schema-EditorEngine"><code>EditorEngine.gimbalAxisX</code></a> (a unit vector in the part&#39;s frame).</p>
+<details><summary>Fields</summary><div class="fields-wrap"><table class="fields">
+<thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Unit</th><th scope="col">Description</th></tr></thead>
+<tbody><tr>
+<td class="field">x</td>
+<td class="type">number</td>
+<td class="unit">1</td>
+<td></td>
+</tr><tr>
+<td class="field">y</td>
+<td class="type">number</td>
+<td class="unit">1</td>
+<td></td>
+</tr><tr>
+<td class="field">z</td>
+<td class="type">number</td>
+<td class="unit">1</td>
+<td></td>
+</tr></tbody></table></div></details></td>
+</tr><tr>
+<td class="field">gimbalRangeXPositive <span class="optional">optional</span></td>
+<td class="type">number | null</td>
+<td class="unit">°</td>
+<td><p>How far the gimbal turns the positive way about <a class="code-ref" href="#schema-EditorEngine"><code>EditorEngine.gimbalAxisX</code></a>
+at a full limiter (degrees).</p>
+</td>
+</tr><tr>
+<td class="field">gimbalRangeXNegative <span class="optional">optional</span></td>
+<td class="type">number | null</td>
+<td class="unit">°</td>
+<td><p>How far the gimbal turns the negative way about <a class="code-ref" href="#schema-EditorEngine"><code>EditorEngine.gimbalAxisX</code></a>
+at a full limiter (degrees, not negative).</p>
+</td>
+</tr><tr>
+<td class="field">gimbalRangeYPositive <span class="optional">optional</span></td>
+<td class="type">number | null</td>
+<td class="unit">°</td>
+<td><p>How far the gimbal turns the positive way about <a class="code-ref" href="#schema-EditorEngine"><code>EditorEngine.gimbalAxisY</code></a>
+at a full limiter (degrees).</p>
+</td>
+</tr><tr>
+<td class="field">gimbalRangeYNegative <span class="optional">optional</span></td>
+<td class="type">number | null</td>
+<td class="unit">°</td>
+<td><p>How far the gimbal turns the negative way about <a class="code-ref" href="#schema-EditorEngine"><code>EditorEngine.gimbalAxisY</code></a>
+at a full limiter (degrees, not negative).</p>
+</td>
+</tr><tr>
+<td class="field">gimbalLimiter <span class="optional">optional</span></td>
+<td class="type">number | null</td>
+<td class="unit">%</td>
+<td><p>The gimbal limiter the player set, 0 to 100: the share of its range the
+gimbal uses.</p>
+</td>
+</tr><tr>
+<td class="field">gimbalLock <span class="optional">optional</span></td>
+<td class="type">boolean | null</td>
+<td class="unit"></td>
+<td><p>Whether the player has locked the gimbal, which holds it centred.</p>
+</td>
+</tr><tr>
+<td class="field">gimbalResponseSpeed <span class="optional">optional</span></td>
+<td class="type">number | null</td>
+<td class="unit">1</td>
+<td><p>How fast the gimbal follows the controls, as the game&#39;s
+<code>gimbalResponseSpeed</code> (the fraction of the swing still to make, per second).
+<code>null</code> also for a gimbal that answers at once.</p>
+</td>
+</tr><tr>
 <td class="field">thrustPosition</td>
 <td class="type">object</td>
 <td class="unit"></td>
@@ -25451,6 +25782,56 @@ in the part&#39;s frame).</p>
 <td class="type">object</td>
 <td class="unit"></td>
 <td><p>The way the thrust pushes the craft, as a unit vector in the part&#39;s frame.</p>
+<details><summary>Fields</summary><div class="fields-wrap"><table class="fields">
+<thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Unit</th><th scope="col">Description</th></tr></thead>
+<tbody><tr>
+<td class="field">x</td>
+<td class="type">number</td>
+<td class="unit">1</td>
+<td></td>
+</tr><tr>
+<td class="field">y</td>
+<td class="type">number</td>
+<td class="unit">1</td>
+<td></td>
+</tr><tr>
+<td class="field">z</td>
+<td class="type">number</td>
+<td class="unit">1</td>
+<td></td>
+</tr></tbody></table></div></details></td>
+</tr><tr>
+<td class="field">restThrustPosition <span class="optional">optional</span></td>
+<td class="type">object | null</td>
+<td class="unit"></td>
+<td><p>Where the thrust acts with the gimbal centred, however far the controls have
+swung the nozzle when <a class="code-ref" href="#schema-EditorEngine"><code>EditorEngine.thrustPosition</code></a> is read (metres, in the
+part&#39;s frame). <code>null</code> for an engine no gimbal turns.</p>
+<details><summary>Fields</summary><div class="fields-wrap"><table class="fields">
+<thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Unit</th><th scope="col">Description</th></tr></thead>
+<tbody><tr>
+<td class="field">x</td>
+<td class="type">number</td>
+<td class="unit">m</td>
+<td></td>
+</tr><tr>
+<td class="field">y</td>
+<td class="type">number</td>
+<td class="unit">m</td>
+<td></td>
+</tr><tr>
+<td class="field">z</td>
+<td class="type">number</td>
+<td class="unit">m</td>
+<td></td>
+</tr></tbody></table></div></details></td>
+</tr><tr>
+<td class="field">restThrustDirection <span class="optional">optional</span></td>
+<td class="type">object | null</td>
+<td class="unit"></td>
+<td><p>The way the thrust pushes the craft with the gimbal centred, however far the
+controls have swung the nozzle when <a class="code-ref" href="#schema-EditorEngine"><code>EditorEngine.thrustDirection</code></a> is read
+(a unit vector in the part&#39;s frame). <code>null</code> for an engine no gimbal turns.</p>
 <details><summary>Fields</summary><div class="fields-wrap"><table class="fields">
 <thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Unit</th><th scope="col">Description</th></tr></thead>
 <tbody><tr>
@@ -25500,6 +25881,31 @@ for an engine that answers the throttle at once.</p>
 <td><p>How fast the engine&#39;s thrust follows a falling throttle, the counterpart of
 <a class="code-ref" href="#schema-EditorEngine"><code>EditorEngine.accelerationSpeed</code></a>. <code>null</code> for an engine that answers the
 throttle at once.</p>
+</td>
+</tr></tbody></table></div>
+</details>
+</article>
+<article class="card" id="schema-EditorFairingPanels">
+<header><h3><code>EditorFairingPanels</code></h3></header>
+<p class="type-line"><span class="type">object</span></p>
+<div class="description"><p>The panels a fairing base carries, in <a class="code-ref" href="#schema-EditorPartPhysics"><code>EditorPartPhysics.fairingPanels</code></a>.</p>
+</div>
+<details class="fields-block"><summary><span class="type-label">Fields</span> <span class="count">2 fields</span></summary>
+<div class="fields-wrap"><table class="fields">
+<thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Unit</th><th scope="col">Description</th></tr></thead>
+<tbody><tr>
+<td class="field">mass</td>
+<td class="type">number</td>
+<td class="unit">t</td>
+<td><p>The panels&#39; mass (tonnes), which the part&#39;s <code>dryMass</code> on <a class="code-ref" href="#channel-editor.parts"><code>editor.parts</code></a>
+includes.</p>
+</td>
+</tr><tr>
+<td class="field">jettisonedByStage</td>
+<td class="type">boolean</td>
+<td class="unit"></td>
+<td><p>Whether the panels come off when the part&#39;s own stage fires. <code>false</code> when
+its staging is switched off, and only the part&#39;s own action opens it.</p>
 </td>
 </tr></tbody></table></div>
 </details>
@@ -25735,7 +26141,7 @@ frame). <a class="code-ref" href="#schema-EditorPanelSunRay"><code>EditorPanelSu
 <p class="type-line"><span class="type">object</span></p>
 <div class="description"><p>A part&#39;s parachute.</p>
 </div>
-<details class="fields-block"><summary><span class="type-label">Fields</span> <span class="count">4 fields</span></summary>
+<details class="fields-block"><summary><span class="type-label">Fields</span> <span class="count">5 fields</span></summary>
 <div class="fields-wrap"><table class="fields">
 <thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Unit</th><th scope="col">Description</th></tr></thead>
 <tbody><tr>
@@ -25764,6 +26170,13 @@ none.</p>
 <td><p>The part&#39;s drag cube with the canopy fully deployed. <code>null</code> when the part
 has none.</p>
 </td>
+</tr><tr>
+<td class="field">opening <span class="optional">optional</span></td>
+<td class="type"><a class="type-ref" href="#schema-EditorCanopyOpening">EditorCanopyOpening</a> | null</td>
+<td class="unit"></td>
+<td><p>How the canopy&#39;s drag grows as it opens. <code>null</code> when the game could not say
+how long it takes.</p>
+</td>
 </tr></tbody></table></div>
 </details>
 </article>
@@ -25775,7 +26188,7 @@ marked as in the part&#39;s frame are in the part&#39;s own axes; the part&#39;s
 in the craft is its <code>position</code> on <a class="code-ref" href="#channel-editor.parts"><code>editor.parts</code></a> and its
 <a class="code-ref" href="#schema-EditorPartPhysics"><code>EditorPartPhysics.rotation</code></a>.</p>
 </div>
-<details class="fields-block"><summary><span class="type-label">Fields</span> <span class="count">26 fields</span></summary>
+<details class="fields-block"><summary><span class="type-label">Fields</span> <span class="count">28 fields</span></summary>
 <div class="fields-wrap"><table class="fields">
 <thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Unit</th><th scope="col">Description</th></tr></thead>
 <tbody><tr>
@@ -25833,6 +26246,22 @@ own, which is most of them.</p>
 <td class="unit"></td>
 <td><p>The figures the game heats and cools the part with. <code>null</code> when the game
 could not read them, never a block of zeros.</p>
+</td>
+</tr><tr>
+<td class="field">shieldedBy <span class="optional">optional</span></td>
+<td class="type">string[] | null</td>
+<td class="unit"></td>
+<td><p>The <code>Id</code> of each part whose closed fairing or cargo bay this part is inside,
+out of the air and the light. The game gives the part no drag and no lift
+while any of them stays closed and on the craft. Empty for a part in the
+open, <code>null</code> when the game could not say.</p>
+</td>
+</tr><tr>
+<td class="field">fairingPanels <span class="optional">optional</span></td>
+<td class="type"><a class="type-ref" href="#schema-EditorFairingPanels">EditorFairingPanels</a> | null</td>
+<td class="unit"></td>
+<td><p>The panels of the part&#39;s fairing. <code>null</code> for a part with no fairing, or one
+whose panels are gone.</p>
 </td>
 </tr><tr>
 <td class="field">centreOfMassOffset</td>
@@ -26331,7 +26760,7 @@ when the capture carried none.</p>
 <div class="description"><p>How a solar panel meets the light: which way it faces and how its output
 falls off with distance from the star.</p>
 </div>
-<details class="fields-block"><summary><span class="type-label">Fields</span> <span class="count">5 fields</span></summary>
+<details class="fields-block"><summary><span class="type-label">Fields</span> <span class="count">6 fields</span></summary>
 <div class="fields-wrap"><table class="fields">
 <thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Unit</th><th scope="col">Description</th></tr></thead>
 <tbody><tr>
@@ -26379,8 +26808,18 @@ part&#39;s frame.</p>
 <td class="type"><a class="type-ref" href="#schema-EditorCurveKey">EditorCurveKey</a>[]</td>
 <td class="unit"></td>
 <td><p>The output multiplier against distance from the star in metres, as the keys
-of the game&#39;s curve. Empty when the panel has no curve, which is read as 1
-everywhere.</p>
+of the game&#39;s curve. Empty when the panel does not follow a curve of its
+own, and <a class="code-ref" href="#schema-EditorSolarPanel"><code>EditorSolarPanel.ratedDistance</code></a> then says how its output falls
+off.</p>
+</td>
+</tr><tr>
+<td class="field">ratedDistance <span class="optional">optional</span></td>
+<td class="type">number | null</td>
+<td class="unit">m</td>
+<td><p>How far from the star&#39;s surface the panel makes its rate (metres). The
+output multiplier elsewhere is the square of this over the distance from the
+star&#39;s surface. <code>null</code> when the panel follows <a class="code-ref" href="#schema-EditorSolarPanel"><code>EditorSolarPanel.sunCurve</code></a>
+instead.</p>
 </td>
 </tr><tr>
 <td class="field">sunRay <span class="optional">optional</span></td>
@@ -32468,7 +32907,7 @@ neither matches.</p>
 <optgroup label="parts: telemetry"><option value="channel:parts.power">parts.power</option></optgroup>
 <optgroup label="recovery: telemetry"><option value="channel:recovery.hasRecent">recovery.hasRecent</option><option value="channel:recovery.lastSummary">recovery.lastSummary</option></optgroup>
 <optgroup label="robotics: telemetry"><option value="channel:robotics.available">robotics.available</option><option value="channel:robotics.servos">robotics.servos</option></optgroup>
-<optgroup label="robotics: commands"><option value="channel:robotics.rotor.reverse">robotics.rotor.reverse</option><option value="channel:robotics.rotor.setBrake">robotics.rotor.setBrake</option><option value="channel:robotics.rotor.setLock">robotics.rotor.setLock</option><option value="channel:robotics.rotor.setMotor">robotics.rotor.setMotor</option><option value="channel:robotics.rotor.setRpmLimit">robotics.rotor.setRpmLimit</option><option value="channel:robotics.rotor.setTorqueLimit">robotics.rotor.setTorqueLimit</option><option value="channel:robotics.servo.setAngle">robotics.servo.setAngle</option><option value="channel:robotics.servo.setExtension">robotics.servo.setExtension</option><option value="channel:robotics.servo.setLock">robotics.servo.setLock</option><option value="channel:robotics.servo.setMotor">robotics.servo.setMotor</option></optgroup>
+<optgroup label="robotics: commands"><option value="channel:robotics.rotor.reverse">robotics.rotor.reverse</option><option value="channel:robotics.rotor.setBrake">robotics.rotor.setBrake</option><option value="channel:robotics.rotor.setDirection">robotics.rotor.setDirection</option><option value="channel:robotics.rotor.setLock">robotics.rotor.setLock</option><option value="channel:robotics.rotor.setMotor">robotics.rotor.setMotor</option><option value="channel:robotics.rotor.setRpmLimit">robotics.rotor.setRpmLimit</option><option value="channel:robotics.rotor.setTorqueLimit">robotics.rotor.setTorqueLimit</option><option value="channel:robotics.servo.setAngle">robotics.servo.setAngle</option><option value="channel:robotics.servo.setExtension">robotics.servo.setExtension</option><option value="channel:robotics.servo.setLock">robotics.servo.setLock</option><option value="channel:robotics.servo.setMotor">robotics.servo.setMotor</option></optgroup>
 <optgroup label="science: telemetry"><option value="channel:science.archive">science.archive</option><option value="channel:science.experimentBreakdown">science.experimentBreakdown</option><option value="channel:science.experiments">science.experiments</option><option value="channel:science.instruments">science.instruments</option><option value="channel:science.lab">science.lab</option><option value="channel:science.sensors">science.sensors</option><option value="channel:science.transmissions">science.transmissions</option></optgroup>
 <optgroup label="science: commands"><option value="channel:science.experiment.deploy">science.experiment.deploy</option><option value="channel:science.experiment.start">science.experiment.start</option><option value="channel:science.experiment.stop">science.experiment.stop</option><option value="channel:science.experiment.transmit">science.experiment.transmit</option><option value="channel:science.lab.start">science.lab.start</option><option value="channel:science.lab.stop">science.lab.stop</option></optgroup>
 <optgroup label="settings: telemetry"><option value="channel:settings.gonogo">settings.gonogo</option></optgroup>
@@ -32509,7 +32948,7 @@ neither matches.</p>
 <ol id="log" aria-label="Frames sent and received"><li id="log-empty" class="log-note">Frames sent and received appear here.</li></ol>
 </aside>
 </div>
-<script type="application/json" id="operations">[{"id":"frame:command-request","group":"Connection frames","label":"command-request","frame":{"type":"command-request","requestId":"","command":"time.setPaused","label":"time.setPaused","topic":"","seenBootId":"","seenEpoch":0,"args":{"paused":"\u003cpaused: true or false>"},"sentAt":0}},{"id":"frame:subscribe","group":"Connection frames","label":"subscribe","frame":{"type":"subscribe","topic":"vessel.flight"}},{"id":"frame:unsubscribe","group":"Connection frames","label":"unsubscribe","frame":{"type":"unsubscribe","topic":""}},{"id":"frame:set-vantage","group":"Connection frames","label":"set-vantage","frame":{"type":"set-vantage","centreId":""}},{"id":"frame:claim","group":"Connection frames","label":"claim","frame":{"type":"claim","requestIds":[]}},{"id":"frame:ping","group":"Connection frames","label":"ping","frame":{"type":"ping","nonce":""}},{"id":"frame:command-group","group":"Connection frames","label":"command-group","frame":{"type":"command-group","groupId":"","members":[]}},{"id":"frame:cap-rate","group":"Connection frames","label":"cap-rate","frame":{"type":"cap-rate","tier":"base"}},{"id":"frame:set-rate","group":"Connection frames","label":"set-rate","frame":{"type":"set-rate","topic":"","tier":"base"}},{"id":"channel:alarm.activeList","group":"alarm: telemetry","label":"alarm.activeList","frame":{"type":"subscribe","topic":"alarm.activeList"}},{"id":"channel:alarm.game.list","group":"alarm: telemetry","label":"alarm.game.list","frame":{"type":"subscribe","topic":"alarm.game.list"}},{"id":"channel:alarm.scet.fired","group":"alarm: telemetry","label":"alarm.scet.fired","frame":{"type":"subscribe","topic":"alarm.scet.fired"}},{"id":"channel:alarm.scet.topics","group":"alarm: telemetry","label":"alarm.scet.topics","frame":{"type":"subscribe","topic":"alarm.scet.topics"}},{"id":"channel:alarm.game.delete","group":"alarm: commands","label":"alarm.game.delete","frame":{"type":"command-request","requestId":"","command":"alarm.game.delete","label":"alarm.game.delete","topic":"","seenBootId":"","seenEpoch":0,"args":{"id":"\u003cid: number>"},"sentAt":0}},{"id":"channel:alarm.scet.arm","group":"alarm: commands","label":"alarm.scet.arm","frame":{"type":"command-request","requestId":"","command":"alarm.scet.arm","label":"alarm.scet.arm","topic":"","seenBootId":"","seenEpoch":0,"args":{"id":"\u003cid>","name":"\u003cname>","vantage":"\u003cvantage>","subject":"\u003csubject>","save":"\u003csave>","condition":{"kind":"\u003ckind: 0 Time, 1 Threshold, 2 ContractParameter, 3 TopicInstant>","ut":"\u003cut: number ut>","leadSeconds":"\u003cleadSeconds: number s>","topic":"\u003ctopic>","fieldPath":"\u003cfieldPath>","op":"\u003cop: 0 GreaterThan, 1 GreaterThanOrEqual, 2 LessThan, 3 LessThanOrEqual, 4 Equal, 5 NotEqual>","threshold":"\u003cthreshold: number>","sustainSeconds":"\u003csustainSeconds: number s>","contractId":"\u003ccontractId>","parameterTitle":"\u003cparameterTitle>","targetState":"\u003ctargetState: 0 Incomplete, 1 Complete, 2 Failed>"},"onFire":[],"actsOn":"\u003cactsOn>","stopsWarp":"\u003cstopsWarp: true or false>","inGameAlarmClock":"\u003cinGameAlarmClock: true or false>","afterSeconds":"\u003cafterSeconds: number s>"},"sentAt":0}},{"id":"channel:alarm.scet.disarm","group":"alarm: commands","label":"alarm.scet.disarm","frame":{"type":"command-request","requestId":"","command":"alarm.scet.disarm","label":"alarm.scet.disarm","topic":"","seenBootId":"","seenEpoch":0,"args":{"id":"\u003cid>"},"sentAt":0}},{"id":"channel:alarm.scet.plan.upload","group":"alarm: commands","label":"alarm.scet.plan.upload","frame":{"type":"command-request","requestId":"","command":"alarm.scet.plan.upload","label":"alarm.scet.plan.upload","topic":"","seenBootId":"","seenEpoch":0,"args":{"save":"\u003csave>","vessel":"\u003cvessel>","plan":"\u003cplan>","revision":"\u003crevision: number count>","steps":[]},"sentAt":0}},{"id":"channel:career.contractEvent","group":"career: telemetry","label":"career.contractEvent","frame":{"type":"subscribe","topic":"career.contractEvent"}},{"id":"channel:career.facilities","group":"career: telemetry","label":"career.facilities","frame":{"type":"subscribe","topic":"career.facilities"}},{"id":"channel:career.mode","group":"career: telemetry","label":"career.mode","frame":{"type":"subscribe","topic":"career.mode"}},{"id":"channel:career.status","group":"career: telemetry","label":"career.status","frame":{"type":"subscribe","topic":"career.status"}},{"id":"channel:career.contract.accept","group":"career: commands","label":"career.contract.accept","frame":{"type":"command-request","requestId":"","command":"career.contract.accept","label":"career.contract.accept","topic":"","seenBootId":"","seenEpoch":0,"args":{"contractId":"\u003ccontractId>"},"sentAt":0}},{"id":"channel:career.contract.cancel","group":"career: commands","label":"career.contract.cancel","frame":{"type":"command-request","requestId":"","command":"career.contract.cancel","label":"career.contract.cancel","topic":"","seenBootId":"","seenEpoch":0,"args":{"contractId":"\u003ccontractId>"},"sentAt":0}},{"id":"channel:career.contract.decline","group":"career: commands","label":"career.contract.decline","frame":{"type":"command-request","requestId":"","command":"career.contract.decline","label":"career.contract.decline","topic":"","seenBootId":"","seenEpoch":0,"args":{"contractId":"\u003ccontractId>"},"sentAt":0}},{"id":"channel:career.crew.fire","group":"career: commands","label":"career.crew.fire","frame":{"type":"command-request","requestId":"","command":"career.crew.fire","label":"career.crew.fire","topic":"","seenBootId":"","seenEpoch":0,"args":{"kerbalName":"\u003ckerbalName>"},"sentAt":0}},{"id":"channel:career.crew.hire","group":"career: commands","label":"career.crew.hire","frame":{"type":"command-request","requestId":"","command":"career.crew.hire","label":"career.crew.hire","topic":"","seenBootId":"","seenEpoch":0,"args":{"applicantName":"\u003capplicantName>"},"sentAt":0}},{"id":"channel:career.facility.upgrade","group":"career: commands","label":"career.facility.upgrade","frame":{"type":"command-request","requestId":"","command":"career.facility.upgrade","label":"career.facility.upgrade","topic":"","seenBootId":"","seenEpoch":0,"args":{"facilityId":"\u003cfacilityId>"},"sentAt":0}},{"id":"channel:career.strategy.activate","group":"career: commands","label":"career.strategy.activate","frame":{"type":"command-request","requestId":"","command":"career.strategy.activate","label":"career.strategy.activate","topic":"","seenBootId":"","seenEpoch":0,"args":{"strategyId":"\u003cstrategyId>","factor":"\u003cfactor: number ratio>"},"sentAt":0}},{"id":"channel:career.strategy.deactivate","group":"career: commands","label":"career.strategy.deactivate","frame":{"type":"command-request","requestId":"","command":"career.strategy.deactivate","label":"career.strategy.deactivate","topic":"","seenBootId":"","seenEpoch":0,"args":{"strategyId":"\u003cstrategyId>"},"sentAt":0}},{"id":"channel:career.tech.unlock","group":"career: commands","label":"career.tech.unlock","frame":{"type":"command-request","requestId":"","command":"career.tech.unlock","label":"career.tech.unlock","topic":"","seenBootId":"","seenEpoch":0,"args":{"techId":"\u003ctechId>"},"sentAt":0}},{"id":"channel:commandCentre.activeVesselDelay","group":"commandCentre: telemetry","label":"commandCentre.activeVesselDelay","frame":{"type":"subscribe","topic":"commandCentre.activeVesselDelay"}},{"id":"channel:commandCentre.roster","group":"commandCentre: telemetry","label":"commandCentre.roster","frame":{"type":"subscribe","topic":"commandCentre.roster"}},{"id":"channel:commandCentre.separation","group":"commandCentre: telemetry","label":"commandCentre.separation","frame":{"type":"subscribe","topic":"commandCentre.separation"}},{"id":"channel:commandCentre.unreachable","group":"commandCentre: telemetry","label":"commandCentre.unreachable","frame":{"type":"subscribe","topic":"commandCentre.unreachable"}},{"id":"channel:commcast.ledger","group":"commcast: telemetry","label":"commcast.ledger","frame":{"type":"subscribe","topic":"commcast.ledger"}},{"id":"channel:commcast.transmissions","group":"commcast: telemetry","label":"commcast.transmissions","frame":{"type":"subscribe","topic":"commcast.transmissions"}},{"id":"channel:commcast.group.add","group":"commcast: commands","label":"commcast.group.add","frame":{"type":"command-request","requestId":"","command":"commcast.group.add","label":"commcast.group.add","topic":"","seenBootId":"","seenEpoch":0,"args":{"groupId":"\u003cgroupId>","added":[],"author":{"name":"\u003cname>","stationKey":"\u003cstationKey>","seat":"\u003cseat>"}},"sentAt":0}},{"id":"channel:commcast.group.open","group":"commcast: commands","label":"commcast.group.open","frame":{"type":"command-request","requestId":"","command":"commcast.group.open","label":"commcast.group.open","topic":"","seenBootId":"","seenEpoch":0,"args":{"groupId":"\u003cgroupId>","members":[],"author":{"name":"\u003cname>","stationKey":"\u003cstationKey>","seat":"\u003cseat>"}},"sentAt":0}},{"id":"channel:commcast.message.ack","group":"commcast: commands","label":"commcast.message.ack","frame":{"type":"command-request","requestId":"","command":"commcast.message.ack","label":"commcast.message.ack","topic":"","seenBootId":"","seenEpoch":0,"args":{"messageId":"\u003cmessageId>","author":{"name":"\u003cname>","stationKey":"\u003cstationKey>","seat":"\u003cseat>"}},"sentAt":0}},{"id":"channel:commcast.message.send","group":"commcast: commands","label":"commcast.message.send","frame":{"type":"command-request","requestId":"","command":"commcast.message.send","label":"commcast.message.send","topic":"","seenBootId":"","seenEpoch":0,"args":{"id":"\u003cid>","groupId":"\u003cgroupId>","body":"\u003cbody>","to":[],"author":{"name":"\u003cname>","stationKey":"\u003cstationKey>","seat":"\u003cseat>"}},"sentAt":0}},{"id":"channel:commcast.radio.transmit","group":"commcast: commands","label":"commcast.radio.transmit","frame":{"type":"command-request","requestId":"","command":"commcast.radio.transmit","label":"commcast.radio.transmit","topic":"","seenBootId":"","seenEpoch":0,"args":{"transmissionId":"\u003ctransmissionId>","groupId":"\u003cgroupId>","seq":"\u003cseq: number count>","chunks":[],"end":"\u003cend: true or false>","author":{"name":"\u003cname>","stationKey":"\u003cstationKey>","seat":"\u003cseat>"}},"sentAt":0}},{"id":"channel:comms.commandCentre","group":"comms: telemetry","label":"comms.commandCentre","frame":{"type":"subscribe","topic":"comms.commandCentre"}},{"id":"channel:comms.connectivity","group":"comms: telemetry","label":"comms.connectivity","frame":{"type":"subscribe","topic":"comms.connectivity"}},{"id":"channel:comms.contacts","group":"comms: telemetry","label":"comms.contacts","frame":{"type":"subscribe","topic":"comms.contacts"}},{"id":"channel:comms.control","group":"comms: telemetry","label":"comms.control","frame":{"type":"subscribe","topic":"comms.control"}},{"id":"channel:comms.degrade","group":"comms: telemetry","label":"comms.degrade","frame":{"type":"subscribe","topic":"comms.degrade"}},{"id":"channel:comms.delay","group":"comms: telemetry","label":"comms.delay","frame":{"type":"subscribe","topic":"comms.delay"}},{"id":"channel:comms.editorLinks","group":"comms: telemetry","label":"comms.editorLinks","frame":{"type":"subscribe","topic":"comms.editorLinks"}},{"id":"channel:comms.groundStations","group":"comms: telemetry","label":"comms.groundStations","frame":{"type":"subscribe","topic":"comms.groundStations"}},{"id":"channel:comms.journey","group":"comms: telemetry","label":"comms.journey","frame":{"type":"subscribe","topic":"comms.journey"}},{"id":"channel:comms.link","group":"comms: telemetry","label":"comms.link","frame":{"type":"subscribe","topic":"comms.link"}},{"id":"channel:comms.network","group":"comms: telemetry","label":"comms.network","frame":{"type":"subscribe","topic":"comms.network"}},{"id":"channel:comms.nextLoss","group":"comms: telemetry","label":"comms.nextLoss","frame":{"type":"subscribe","topic":"comms.nextLoss"}},{"id":"channel:comms.occlusion","group":"comms: telemetry","label":"comms.occlusion","frame":{"type":"subscribe","topic":"comms.occlusion"}},{"id":"channel:comms.path","group":"comms: telemetry","label":"comms.path","frame":{"type":"subscribe","topic":"comms.path"}},{"id":"channel:comms.route","group":"comms: telemetry","label":"comms.route","frame":{"type":"subscribe","topic":"comms.route"}},{"id":"channel:comms.signal","group":"comms: telemetry","label":"comms.signal","frame":{"type":"subscribe","topic":"comms.signal"}},{"id":"channel:comms.stockModel","group":"comms: telemetry","label":"comms.stockModel","frame":{"type":"subscribe","topic":"comms.stockModel"}},{"id":"channel:crash.hasRecent","group":"crash: telemetry","label":"crash.hasRecent","frame":{"type":"subscribe","topic":"crash.hasRecent"}},{"id":"channel:crash.lastCrash","group":"crash: telemetry","label":"crash.lastCrash","frame":{"type":"subscribe","topic":"crash.lastCrash"}},{"id":"channel:dv.stages","group":"dv: telemetry","label":"dv.stages","frame":{"type":"subscribe","topic":"dv.stages"}},{"id":"channel:dv.summary","group":"dv: telemetry","label":"dv.summary","frame":{"type":"subscribe","topic":"dv.summary"}},{"id":"channel:editor.craft","group":"editor: telemetry","label":"editor.craft","frame":{"type":"subscribe","topic":"editor.craft"}},{"id":"channel:editor.launch","group":"editor: telemetry","label":"editor.launch","frame":{"type":"subscribe","topic":"editor.launch"}},{"id":"channel:editor.parts","group":"editor: telemetry","label":"editor.parts","frame":{"type":"subscribe","topic":"editor.parts"}},{"id":"channel:editor.physics","group":"editor: telemetry","label":"editor.physics","frame":{"type":"subscribe","topic":"editor.physics"}},{"id":"channel:eva.crew","group":"eva: telemetry","label":"eva.crew","frame":{"type":"subscribe","topic":"eva.crew"}},{"id":"channel:eva.kerbal.setLamp","group":"eva: commands","label":"eva.kerbal.setLamp","frame":{"type":"command-request","requestId":"","command":"eva.kerbal.setLamp","label":"eva.kerbal.setLamp","topic":"","seenBootId":"","seenEpoch":0,"args":{"kerbalVesselId":"\u003ckerbalVesselId>","enabled":"\u003cenabled: true or false>"},"sentAt":0}},{"id":"channel:flight.current","group":"flight: telemetry","label":"flight.current","frame":{"type":"subscribe","topic":"flight.current"}},{"id":"channel:flight.ended","group":"flight: telemetry","label":"flight.ended","frame":{"type":"subscribe","topic":"flight.ended"}},{"id":"channel:flight.started","group":"flight: telemetry","label":"flight.started","frame":{"type":"subscribe","topic":"flight.started"}},{"id":"channel:flight.vesselChanged","group":"flight: telemetry","label":"flight.vesselChanged","frame":{"type":"subscribe","topic":"flight.vesselChanged"}},{"id":"channel:game.dlc","group":"game: telemetry","label":"game.dlc","frame":{"type":"subscribe","topic":"game.dlc"}},{"id":"channel:host.record","group":"host: telemetry","label":"host.record","frame":{"type":"subscribe","topic":"host.record"}},{"id":"channel:host.claim","group":"host: commands","label":"host.claim","frame":{"type":"command-request","requestId":"","command":"host.claim","label":"host.claim","topic":"","seenBootId":"","seenEpoch":0,"args":{"token":"\u003ctoken>"},"sentAt":0}},{"id":"channel:host.code.regenerate","group":"host: commands","label":"host.code.regenerate","frame":{"type":"command-request","requestId":"","command":"host.code.regenerate","label":"host.code.regenerate","topic":"","seenBootId":"","seenEpoch":0,"args":{"token":"\u003ctoken>"},"sentAt":0}},{"id":"channel:host.heartbeat","group":"host: commands","label":"host.heartbeat","frame":{"type":"command-request","requestId":"","command":"host.heartbeat","label":"host.heartbeat","topic":"","seenBootId":"","seenEpoch":0,"args":{"token":"\u003ctoken>"},"sentAt":0}},{"id":"channel:host.release","group":"host: commands","label":"host.release","frame":{"type":"command-request","requestId":"","command":"host.release","label":"host.release","topic":"","seenBootId":"","seenEpoch":0,"args":{"token":"\u003ctoken>"},"sentAt":0}},{"id":"channel:host.station.approve","group":"host: commands","label":"host.station.approve","frame":{"type":"command-request","requestId":"","command":"host.station.approve","label":"host.station.approve","topic":"","seenBootId":"","seenEpoch":0,"args":{"token":"\u003ctoken>","credential":"\u003ccredential>","name":"\u003cname>"},"sentAt":0}},{"id":"channel:host.station.check","group":"host: commands","label":"host.station.check","frame":{"type":"command-request","requestId":"","command":"host.station.check","label":"host.station.check","topic":"","seenBootId":"","seenEpoch":0,"args":{"token":"\u003ctoken>","credential":"\u003ccredential>"},"sentAt":0}},{"id":"channel:host.station.revoke","group":"host: commands","label":"host.station.revoke","frame":{"type":"command-request","requestId":"","command":"host.station.revoke","label":"host.station.revoke","topic":"","seenBootId":"","seenEpoch":0,"args":{"token":"\u003ctoken>","stationId":"\u003cstationId>"},"sentAt":0}},{"id":"channel:isru.converters","group":"isru: telemetry","label":"isru.converters","frame":{"type":"subscribe","topic":"isru.converters"}},{"id":"channel:isru.drills","group":"isru: telemetry","label":"isru.drills","frame":{"type":"subscribe","topic":"isru.drills"}},{"id":"channel:ksp.activeVessel","group":"ksp: telemetry","label":"ksp.activeVessel","frame":{"type":"subscribe","topic":"ksp.activeVessel"}},{"id":"channel:ksp.gameLoaded","group":"ksp: telemetry","label":"ksp.gameLoaded","frame":{"type":"subscribe","topic":"ksp.gameLoaded"}},{"id":"channel:ksp.revertAvailability","group":"ksp: telemetry","label":"ksp.revertAvailability","frame":{"type":"subscribe","topic":"ksp.revertAvailability"}},{"id":"channel:ksp.saves","group":"ksp: telemetry","label":"ksp.saves","frame":{"type":"subscribe","topic":"ksp.saves"}},{"id":"channel:ksp.switchableVessels","group":"ksp: telemetry","label":"ksp.switchableVessels","frame":{"type":"subscribe","topic":"ksp.switchableVessels"}},{"id":"channel:ksp.closeFlightResults","group":"ksp: commands","label":"ksp.closeFlightResults","frame":{"type":"command-request","requestId":"","command":"ksp.closeFlightResults","label":"ksp.closeFlightResults","topic":"","seenBootId":"","seenEpoch":0,"args":{},"sentAt":0}},{"id":"channel:ksp.launch","group":"ksp: commands","label":"ksp.launch","frame":{"type":"command-request","requestId":"","command":"ksp.launch","label":"ksp.launch","topic":"","seenBootId":"","seenEpoch":0,"args":{"shipName":"\u003cshipName>","facility":"\u003cfacility>","site":"\u003csite>","crew":[]},"sentAt":0}},{"id":"channel:ksp.launchEditorCraft","group":"ksp: commands","label":"ksp.launchEditorCraft","frame":{"type":"command-request","requestId":"","command":"ksp.launchEditorCraft","label":"ksp.launchEditorCraft","topic":"","seenBootId":"","seenEpoch":0,"args":{"site":"\u003csite>"},"sentAt":0}},{"id":"channel:ksp.quickload","group":"ksp: commands","label":"ksp.quickload","frame":{"type":"command-request","requestId":"","command":"ksp.quickload","label":"ksp.quickload","topic":"","seenBootId":"","seenEpoch":0,"args":{"saveId":"\u003csaveId>","requestedBy":"\u003crequestedBy>"},"sentAt":0}},{"id":"channel:ksp.quicksave","group":"ksp: commands","label":"ksp.quicksave","frame":{"type":"command-request","requestId":"","command":"ksp.quicksave","label":"ksp.quicksave","topic":"","seenBootId":"","seenEpoch":0,"args":{},"sentAt":0}},{"id":"channel:ksp.recover","group":"ksp: commands","label":"ksp.recover","frame":{"type":"command-request","requestId":"","command":"ksp.recover","label":"ksp.recover","topic":"","seenBootId":"","seenEpoch":0,"args":{},"sentAt":0}},{"id":"channel:ksp.recoverVessel","group":"ksp: commands","label":"ksp.recoverVessel","frame":{"type":"command-request","requestId":"","command":"ksp.recoverVessel","label":"ksp.recoverVessel","topic":"","seenBootId":"","seenEpoch":0,"args":{"vesselId":"\u003cvesselId>"},"sentAt":0}},{"id":"channel:ksp.revertToEditor","group":"ksp: commands","label":"ksp.revertToEditor","frame":{"type":"command-request","requestId":"","command":"ksp.revertToEditor","label":"ksp.revertToEditor","topic":"","seenBootId":"","seenEpoch":0,"args":{"editor":"\u003ceditor>"},"sentAt":0}},{"id":"channel:ksp.revertToLaunch","group":"ksp: commands","label":"ksp.revertToLaunch","frame":{"type":"command-request","requestId":"","command":"ksp.revertToLaunch","label":"ksp.revertToLaunch","topic":"","seenBootId":"","seenEpoch":0,"args":{},"sentAt":0}},{"id":"channel:ksp.switchVessel","group":"ksp: commands","label":"ksp.switchVessel","frame":{"type":"command-request","requestId":"","command":"ksp.switchVessel","label":"ksp.switchVessel","topic":"","seenBootId":"","seenEpoch":0,"args":{"vesselId":"\u003cvesselId>"},"sentAt":0}},{"id":"channel:ksp.toSpaceCenter","group":"ksp: commands","label":"ksp.toSpaceCenter","frame":{"type":"command-request","requestId":"","command":"ksp.toSpaceCenter","label":"ksp.toSpaceCenter","topic":"","seenBootId":"","seenEpoch":0,"args":{},"sentAt":0}},{"id":"channel:ksp.toTrackingStation","group":"ksp: commands","label":"ksp.toTrackingStation","frame":{"type":"command-request","requestId":"","command":"ksp.toTrackingStation","label":"ksp.toTrackingStation","topic":"","seenBootId":"","seenEpoch":0,"args":{},"sentAt":0}},{"id":"channel:missions.active","group":"missions: telemetry","label":"missions.active","frame":{"type":"subscribe","topic":"missions.active"}},{"id":"channel:mode.state","group":"mode: telemetry","label":"mode.state","frame":{"type":"subscribe","topic":"mode.state"}},{"id":"channel:mode.declare","group":"mode: commands","label":"mode.declare","frame":{"type":"command-request","requestId":"","command":"mode.declare","label":"mode.declare","topic":"","seenBootId":"","seenEpoch":0,"args":{"id":"\u003cid>","name":"\u003cname>","order":"\u003corder: number count>","activation":"\u003cactivation>","scenes":[],"answers":"\u003canswers>","modelled":"\u003cmodelled: true or false>","timeline":"\u003ctimeline>"},"sentAt":0}},{"id":"channel:mode.enter","group":"mode: commands","label":"mode.enter","frame":{"type":"command-request","requestId":"","command":"mode.enter","label":"mode.enter","topic":"","seenBootId":"","seenEpoch":0,"args":{"mode":"\u003cmode>"},"sentAt":0}},{"id":"channel:mode.exit","group":"mode: commands","label":"mode.exit","frame":{"type":"command-request","requestId":"","command":"mode.exit","label":"mode.exit","topic":"","seenBootId":"","seenEpoch":0,"args":{"mode":"\u003cmode>"},"sentAt":0}},{"id":"channel:mode.setInput","group":"mode: commands","label":"mode.setInput","frame":{"type":"command-request","requestId":"","command":"mode.setInput","label":"mode.setInput","topic":"","seenBootId":"","seenEpoch":0,"args":{"mode":"\u003cmode>","key":"\u003ckey>","value":"\u003cvalue>"},"sentAt":0}},{"id":"channel:mode.timeline.pause","group":"mode: commands","label":"mode.timeline.pause","frame":{"type":"command-request","requestId":"","command":"mode.timeline.pause","label":"mode.timeline.pause","topic":"","seenBootId":"","seenEpoch":0,"args":{"mode":"\u003cmode>","rate":"\u003crate: number ratio>"},"sentAt":0}},{"id":"channel:mode.timeline.play","group":"mode: commands","label":"mode.timeline.play","frame":{"type":"command-request","requestId":"","command":"mode.timeline.play","label":"mode.timeline.play","topic":"","seenBootId":"","seenEpoch":0,"args":{"mode":"\u003cmode>","rate":"\u003crate: number ratio>"},"sentAt":0}},{"id":"channel:mode.timeline.seek","group":"mode: commands","label":"mode.timeline.seek","frame":{"type":"command-request","requestId":"","command":"mode.timeline.seek","label":"mode.timeline.seek","topic":"","seenBootId":"","seenEpoch":0,"args":{"mode":"\u003cmode>","ut":"\u003cut: number ut>"},"sentAt":0}},{"id":"channel:mode.timeline.setRange","group":"mode: commands","label":"mode.timeline.setRange","frame":{"type":"command-request","requestId":"","command":"mode.timeline.setRange","label":"mode.timeline.setRange","topic":"","seenBootId":"","seenEpoch":0,"args":{"mode":"\u003cmode>","startUt":"\u003cstartUt: number ut>","endUt":"\u003cendUt: number ut>","marks":[],"rates":[],"noTimeline":"\u003cnoTimeline>"},"sentAt":0}},{"id":"channel:parts.power","group":"parts: telemetry","label":"parts.power","frame":{"type":"subscribe","topic":"parts.power"}},{"id":"channel:recovery.hasRecent","group":"recovery: telemetry","label":"recovery.hasRecent","frame":{"type":"subscribe","topic":"recovery.hasRecent"}},{"id":"channel:recovery.lastSummary","group":"recovery: telemetry","label":"recovery.lastSummary","frame":{"type":"subscribe","topic":"recovery.lastSummary"}},{"id":"channel:robotics.available","group":"robotics: telemetry","label":"robotics.available","frame":{"type":"subscribe","topic":"robotics.available"}},{"id":"channel:robotics.servos","group":"robotics: telemetry","label":"robotics.servos","frame":{"type":"subscribe","topic":"robotics.servos"}},{"id":"channel:robotics.rotor.reverse","group":"robotics: commands","label":"robotics.rotor.reverse","frame":{"type":"command-request","requestId":"","command":"robotics.rotor.reverse","label":"robotics.rotor.reverse","topic":"","seenBootId":"","seenEpoch":0,"args":{"partId":"\u003cpartId>"},"sentAt":0}},{"id":"channel:robotics.rotor.setBrake","group":"robotics: commands","label":"robotics.rotor.setBrake","frame":{"type":"command-request","requestId":"","command":"robotics.rotor.setBrake","label":"robotics.rotor.setBrake","topic":"","seenBootId":"","seenEpoch":0,"args":{"partId":"\u003cpartId>","percent":"\u003cpercent: number %>"},"sentAt":0}},{"id":"channel:robotics.rotor.setLock","group":"robotics: commands","label":"robotics.rotor.setLock","frame":{"type":"command-request","requestId":"","command":"robotics.rotor.setLock","label":"robotics.rotor.setLock","topic":"","seenBootId":"","seenEpoch":0,"args":{"partId":"\u003cpartId>","enabled":"\u003cenabled: true or false>"},"sentAt":0}},{"id":"channel:robotics.rotor.setMotor","group":"robotics: commands","label":"robotics.rotor.setMotor","frame":{"type":"command-request","requestId":"","command":"robotics.rotor.setMotor","label":"robotics.rotor.setMotor","topic":"","seenBootId":"","seenEpoch":0,"args":{"partId":"\u003cpartId>","enabled":"\u003cenabled: true or false>"},"sentAt":0}},{"id":"channel:robotics.rotor.setRpmLimit","group":"robotics: commands","label":"robotics.rotor.setRpmLimit","frame":{"type":"command-request","requestId":"","command":"robotics.rotor.setRpmLimit","label":"robotics.rotor.setRpmLimit","topic":"","seenBootId":"","seenEpoch":0,"args":{"partId":"\u003cpartId>","rpm":"\u003crpm: number rpm>"},"sentAt":0}},{"id":"channel:robotics.rotor.setTorqueLimit","group":"robotics: commands","label":"robotics.rotor.setTorqueLimit","frame":{"type":"command-request","requestId":"","command":"robotics.rotor.setTorqueLimit","label":"robotics.rotor.setTorqueLimit","topic":"","seenBootId":"","seenEpoch":0,"args":{"partId":"\u003cpartId>","percent":"\u003cpercent: number %>"},"sentAt":0}},{"id":"channel:robotics.servo.setAngle","group":"robotics: commands","label":"robotics.servo.setAngle","frame":{"type":"command-request","requestId":"","command":"robotics.servo.setAngle","label":"robotics.servo.setAngle","topic":"","seenBootId":"","seenEpoch":0,"args":{"partId":"\u003cpartId>","degrees":"\u003cdegrees: number °>"},"sentAt":0}},{"id":"channel:robotics.servo.setExtension","group":"robotics: commands","label":"robotics.servo.setExtension","frame":{"type":"command-request","requestId":"","command":"robotics.servo.setExtension","label":"robotics.servo.setExtension","topic":"","seenBootId":"","seenEpoch":0,"args":{"partId":"\u003cpartId>","metres":"\u003cmetres: number m>"},"sentAt":0}},{"id":"channel:robotics.servo.setLock","group":"robotics: commands","label":"robotics.servo.setLock","frame":{"type":"command-request","requestId":"","command":"robotics.servo.setLock","label":"robotics.servo.setLock","topic":"","seenBootId":"","seenEpoch":0,"args":{"partId":"\u003cpartId>","enabled":"\u003cenabled: true or false>"},"sentAt":0}},{"id":"channel:robotics.servo.setMotor","group":"robotics: commands","label":"robotics.servo.setMotor","frame":{"type":"command-request","requestId":"","command":"robotics.servo.setMotor","label":"robotics.servo.setMotor","topic":"","seenBootId":"","seenEpoch":0,"args":{"partId":"\u003cpartId>","enabled":"\u003cenabled: true or false>"},"sentAt":0}},{"id":"channel:science.archive","group":"science: telemetry","label":"science.archive","frame":{"type":"subscribe","topic":"science.archive"}},{"id":"channel:science.experimentBreakdown","group":"science: telemetry","label":"science.experimentBreakdown","frame":{"type":"subscribe","topic":"science.experimentBreakdown"}},{"id":"channel:science.experiments","group":"science: telemetry","label":"science.experiments","frame":{"type":"subscribe","topic":"science.experiments"}},{"id":"channel:science.instruments","group":"science: telemetry","label":"science.instruments","frame":{"type":"subscribe","topic":"science.instruments"}},{"id":"channel:science.lab","group":"science: telemetry","label":"science.lab","frame":{"type":"subscribe","topic":"science.lab"}},{"id":"channel:science.sensors","group":"science: telemetry","label":"science.sensors","frame":{"type":"subscribe","topic":"science.sensors"}},{"id":"channel:science.transmissions","group":"science: telemetry","label":"science.transmissions","frame":{"type":"subscribe","topic":"science.transmissions"}},{"id":"channel:science.experiment.deploy","group":"science: commands","label":"science.experiment.deploy","frame":{"type":"command-request","requestId":"","command":"science.experiment.deploy","label":"science.experiment.deploy","topic":"","seenBootId":"","seenEpoch":0,"args":{"partId":"\u003cpartId>"},"sentAt":0}},{"id":"channel:science.experiment.start","group":"science: commands","label":"science.experiment.start","frame":{"type":"command-request","requestId":"","command":"science.experiment.start","label":"science.experiment.start","topic":"","seenBootId":"","seenEpoch":0,"args":{"partId":"\u003cpartId>"},"sentAt":0}},{"id":"channel:science.experiment.stop","group":"science: commands","label":"science.experiment.stop","frame":{"type":"command-request","requestId":"","command":"science.experiment.stop","label":"science.experiment.stop","topic":"","seenBootId":"","seenEpoch":0,"args":{"partId":"\u003cpartId>"},"sentAt":0}},{"id":"channel:science.experiment.transmit","group":"science: commands","label":"science.experiment.transmit","frame":{"type":"command-request","requestId":"","command":"science.experiment.transmit","label":"science.experiment.transmit","topic":"","seenBootId":"","seenEpoch":0,"args":{"partId":"\u003cpartId>"},"sentAt":0}},{"id":"channel:science.lab.start","group":"science: commands","label":"science.lab.start","frame":{"type":"command-request","requestId":"","command":"science.lab.start","label":"science.lab.start","topic":"","seenBootId":"","seenEpoch":0,"args":{"partId":"\u003cpartId>"},"sentAt":0}},{"id":"channel:science.lab.stop","group":"science: commands","label":"science.lab.stop","frame":{"type":"command-request","requestId":"","command":"science.lab.stop","label":"science.lab.stop","topic":"","seenBootId":"","seenEpoch":0,"args":{"partId":"\u003cpartId>"},"sentAt":0}},{"id":"channel:settings.gonogo","group":"settings: telemetry","label":"settings.gonogo","frame":{"type":"subscribe","topic":"settings.gonogo"}},{"id":"channel:settings.mod.write","group":"settings: commands","label":"settings.mod.write","frame":{"type":"command-request","requestId":"","command":"settings.mod.write","label":"settings.mod.write","topic":"","seenBootId":"","seenEpoch":0,"args":{"uplink":"\u003cuplink>","id":"\u003cid>","value":"\u003cvalue>"},"sentAt":0}},{"id":"channel:settings.save","group":"settings: commands","label":"settings.save","frame":{"type":"command-request","requestId":"","command":"settings.save","label":"settings.save","topic":"","seenBootId":"","seenEpoch":0,"args":{"changes":[]},"sentAt":0}},{"id":"channel:spaceCenter.astronautComplex","group":"spaceCenter: telemetry","label":"spaceCenter.astronautComplex","frame":{"type":"subscribe","topic":"spaceCenter.astronautComplex"}},{"id":"channel:spaceCenter.crewRoster","group":"spaceCenter: telemetry","label":"spaceCenter.crewRoster","frame":{"type":"subscribe","topic":"spaceCenter.crewRoster"}},{"id":"channel:spaceCenter.launchSites","group":"spaceCenter: telemetry","label":"spaceCenter.launchSites","frame":{"type":"subscribe","topic":"spaceCenter.launchSites"}},{"id":"channel:spaceCenter.partsAvailable","group":"spaceCenter: telemetry","label":"spaceCenter.partsAvailable","frame":{"type":"subscribe","topic":"spaceCenter.partsAvailable"}},{"id":"channel:spaceCenter.pois","group":"spaceCenter: telemetry","label":"spaceCenter.pois","frame":{"type":"subscribe","topic":"spaceCenter.pois"}},{"id":"channel:spaceCenter.savedShips","group":"spaceCenter: telemetry","label":"spaceCenter.savedShips","frame":{"type":"subscribe","topic":"spaceCenter.savedShips"}},{"id":"channel:spaceCenter.scene","group":"spaceCenter: telemetry","label":"spaceCenter.scene","frame":{"type":"subscribe","topic":"spaceCenter.scene"}},{"id":"channel:surface.sites","group":"surface: telemetry","label":"surface.sites","frame":{"type":"subscribe","topic":"surface.sites"}},{"id":"channel:system.frame","group":"system: telemetry","label":"system.frame","frame":{"type":"subscribe","topic":"system.frame"}},{"id":"channel:system.modes","group":"system: telemetry","label":"system.modes","frame":{"type":"subscribe","topic":"system.modes"}},{"id":"channel:system.frame.set","group":"system: commands","label":"system.frame.set","frame":{"type":"command-request","requestId":"","command":"system.frame.set","label":"system.frame.set","topic":"","seenBootId":"","seenEpoch":0,"args":{"kind":"\u003ckind: 0 Unspecified, 1 BodyCentredInertial, 2 BodyCentredBodyDirection, 3 BarycentricRotating, 4 RotatingPulsating, 5 BodySurface>"},"sentAt":0}},{"id":"channel:system.gate.check","group":"system: commands","label":"system.gate.check","frame":{"type":"command-request","requestId":"","command":"system.gate.check","label":"system.gate.check","topic":"","seenBootId":"","seenEpoch":0,"args":{"command":"\u003ccommand>","args":{}},"sentAt":0}},{"id":"channel:system.log.recent","group":"system: commands","label":"system.log.recent","frame":{"type":"command-request","requestId":"","command":"system.log.recent","label":"system.log.recent","topic":"","seenBootId":"","seenEpoch":0,"args":{"maxLines":"\u003cmaxLines: number count>"},"sentAt":0}},{"id":"channel:system.terrain.heights","group":"system: commands","label":"system.terrain.heights","frame":{"type":"command-request","requestId":"","command":"system.terrain.heights","label":"system.terrain.heights","topic":"","seenBootId":"","seenEpoch":0,"args":{"body":"\u003cbody>","points":[]},"sentAt":0}},{"id":"channel:system.trajectory.fromState","group":"system: commands","label":"system.trajectory.fromState","frame":{"type":"command-request","requestId":"","command":"system.trajectory.fromState","label":"system.trajectory.fromState","topic":"","seenBootId":"","seenEpoch":0,"args":{"seeds":[],"maxPoints":"\u003cmaxPoints: number count>","certification":"\u003ccertification: 0 Unspecified, 1 Unbounded, 2 CertifiedOnly>"},"sentAt":0}},{"id":"channel:system.uplink.cancel","group":"system: commands","label":"system.uplink.cancel","frame":{"type":"command-request","requestId":"","command":"system.uplink.cancel","label":"system.uplink.cancel","topic":"","seenBootId":"","seenEpoch":0,"args":{"epoch":"\u003cepoch: number count>","craft":"\u003ccraft>","laneSeq":"\u003claneSeq: number count>","andBehind":"\u003candBehind: true or false>"},"sentAt":0}},{"id":"channel:system.uplink.resend","group":"system: commands","label":"system.uplink.resend","frame":{"type":"command-request","requestId":"","command":"system.uplink.resend","label":"system.uplink.resend","topic":"","seenBootId":"","seenEpoch":0,"args":{"epoch":"\u003cepoch: number count>","craft":"\u003ccraft>","laneSeq":"\u003claneSeq: number count>"},"sentAt":0}},{"id":"channel:target.available","group":"target: telemetry","label":"target.available","frame":{"type":"subscribe","topic":"target.available"}},{"id":"channel:time.calendar","group":"time: telemetry","label":"time.calendar","frame":{"type":"subscribe","topic":"time.calendar"}},{"id":"channel:time.warp","group":"time: telemetry","label":"time.warp","frame":{"type":"subscribe","topic":"time.warp"}},{"id":"channel:time.setPaused","group":"time: commands","label":"time.setPaused","frame":{"type":"command-request","requestId":"","command":"time.setPaused","label":"time.setPaused","topic":"","seenBootId":"","seenEpoch":0,"args":{"paused":"\u003cpaused: true or false>"},"sentAt":0}},{"id":"channel:time.setWarpIndex","group":"time: commands","label":"time.setWarpIndex","frame":{"type":"command-request","requestId":"","command":"time.setWarpIndex","label":"time.setWarpIndex","topic":"","seenBootId":"","seenEpoch":0,"args":{"index":"\u003cindex: number>"},"sentAt":0}},{"id":"channel:trackingStation.bodies","group":"trackingStation: telemetry","label":"trackingStation.bodies","frame":{"type":"subscribe","topic":"trackingStation.bodies"}},{"id":"channel:trackingStation.catalog","group":"trackingStation: telemetry","label":"trackingStation.catalog","frame":{"type":"subscribe","topic":"trackingStation.catalog"}},{"id":"channel:trackingStation.bodies.statesAt","group":"trackingStation: commands","label":"trackingStation.bodies.statesAt","frame":{"type":"command-request","requestId":"","command":"trackingStation.bodies.statesAt","label":"trackingStation.bodies.statesAt","topic":"","seenBootId":"","seenEpoch":0,"args":{"bodyIndex":"\u003cbodyIndex: number>","centreBodyIndex":"\u003ccentreBodyIndex: number>","uts":[],"certification":"\u003ccertification: 0 Unspecified, 1 Unbounded, 2 CertifiedOnly>","alsoAccurate":"\u003calsoAccurate: true or false>"},"sentAt":0}},{"id":"channel:trackingStation.catalog.dismiss","group":"trackingStation: commands","label":"trackingStation.catalog.dismiss","frame":{"type":"command-request","requestId":"","command":"trackingStation.catalog.dismiss","label":"trackingStation.catalog.dismiss","topic":"","seenBootId":"","seenEpoch":0,"args":{"vesselId":"\u003cvesselId>"},"sentAt":0}},{"id":"channel:vessel.attitude","group":"vessel: telemetry","label":"vessel.attitude","frame":{"type":"subscribe","topic":"vessel.attitude"}},{"id":"channel:vessel.comms","group":"vessel: telemetry","label":"vessel.comms","frame":{"type":"subscribe","topic":"vessel.comms"}},{"id":"channel:vessel.control","group":"vessel: telemetry","label":"vessel.control","frame":{"type":"subscribe","topic":"vessel.control"}},{"id":"channel:vessel.crew","group":"vessel: telemetry","label":"vessel.crew","frame":{"type":"subscribe","topic":"vessel.crew"}},{"id":"channel:vessel.dock","group":"vessel: telemetry","label":"vessel.dock","frame":{"type":"subscribe","topic":"vessel.dock"}},{"id":"channel:vessel.flight","group":"vessel: telemetry","label":"vessel.flight","frame":{"type":"subscribe","topic":"vessel.flight"}},{"id":"channel:vessel.flightModel","group":"vessel: telemetry","label":"vessel.flightModel","frame":{"type":"subscribe","topic":"vessel.flightModel"}},{"id":"channel:vessel.gameWindows","group":"vessel: telemetry","label":"vessel.gameWindows","frame":{"type":"subscribe","topic":"vessel.gameWindows"}},{"id":"channel:vessel.identity","group":"vessel: telemetry","label":"vessel.identity","frame":{"type":"subscribe","topic":"vessel.identity"}},{"id":"channel:vessel.inventory","group":"vessel: telemetry","label":"vessel.inventory","frame":{"type":"subscribe","topic":"vessel.inventory"}},{"id":"channel:vessel.landing","group":"vessel: telemetry","label":"vessel.landing","frame":{"type":"subscribe","topic":"vessel.landing"}},{"id":"channel:vessel.light","group":"vessel: telemetry","label":"vessel.light","frame":{"type":"subscribe","topic":"vessel.light"}},{"id":"channel:vessel.maneuver","group":"vessel: telemetry","label":"vessel.maneuver","frame":{"type":"subscribe","topic":"vessel.maneuver"}},{"id":"channel:vessel.orbit","group":"vessel: telemetry","label":"vessel.orbit","frame":{"type":"subscribe","topic":"vessel.orbit"}},{"id":"channel:vessel.orbit.truth","group":"vessel: telemetry","label":"vessel.orbit.truth","frame":{"type":"subscribe","topic":"vessel.orbit.truth"}},{"id":"channel:vessel.parts","group":"vessel: telemetry","label":"vessel.parts","frame":{"type":"subscribe","topic":"vessel.parts"}},{"id":"channel:vessel.physics.mode","group":"vessel: telemetry","label":"vessel.physics.mode","frame":{"type":"subscribe","topic":"vessel.physics.mode"}},{"id":"channel:vessel.propulsion","group":"vessel: telemetry","label":"vessel.propulsion","frame":{"type":"subscribe","topic":"vessel.propulsion"}},{"id":"channel:vessel.resources","group":"vessel: telemetry","label":"vessel.resources","frame":{"type":"subscribe","topic":"vessel.resources"}},{"id":"channel:vessel.resourceTransfers","group":"vessel: telemetry","label":"vessel.resourceTransfers","frame":{"type":"subscribe","topic":"vessel.resourceTransfers"}},{"id":"channel:vessel.structure","group":"vessel: telemetry","label":"vessel.structure","frame":{"type":"subscribe","topic":"vessel.structure"}},{"id":"channel:vessel.surface","group":"vessel: telemetry","label":"vessel.surface","frame":{"type":"subscribe","topic":"vessel.surface"}},{"id":"channel:vessel.target","group":"vessel: telemetry","label":"vessel.target","frame":{"type":"subscribe","topic":"vessel.target"}},{"id":"channel:vessel.thermal","group":"vessel: telemetry","label":"vessel.thermal","frame":{"type":"subscribe","topic":"vessel.thermal"}},{"id":"channel:vessel.transferReach","group":"vessel: telemetry","label":"vessel.transferReach","frame":{"type":"subscribe","topic":"vessel.transferReach"}},{"id":"channel:vessel.control.holdFlyByWire","group":"vessel: commands","label":"vessel.control.holdFlyByWire","frame":{"type":"command-request","requestId":"","command":"vessel.control.holdFlyByWire","label":"vessel.control.holdFlyByWire","topic":"","seenBootId":"","seenEpoch":0,"args":{},"sentAt":0}},{"id":"channel:vessel.control.setAbort","group":"vessel: commands","label":"vessel.control.setAbort","frame":{"type":"command-request","requestId":"","command":"vessel.control.setAbort","label":"vessel.control.setAbort","topic":"","seenBootId":"","seenEpoch":0,"args":{"enabled":"\u003cenabled: true or false>"},"sentAt":0}},{"id":"channel:vessel.control.setActionGroup","group":"vessel: commands","label":"vessel.control.setActionGroup","frame":{"type":"command-request","requestId":"","command":"vessel.control.setActionGroup","label":"vessel.control.setActionGroup","topic":"","seenBootId":"","seenEpoch":0,"args":{"group":"\u003cgroup: number>","state":"\u003cstate: true or false>"},"sentAt":0}},{"id":"channel:vessel.control.setAxes","group":"vessel: commands","label":"vessel.control.setAxes","frame":{"type":"command-request","requestId":"","command":"vessel.control.setAxes","label":"vessel.control.setAxes","topic":"","seenBootId":"","seenEpoch":0,"args":{},"sentAt":0}},{"id":"channel:vessel.control.setBrakes","group":"vessel: commands","label":"vessel.control.setBrakes","frame":{"type":"command-request","requestId":"","command":"vessel.control.setBrakes","label":"vessel.control.setBrakes","topic":"","seenBootId":"","seenEpoch":0,"args":{"enabled":"\u003cenabled: true or false>"},"sentAt":0}},{"id":"channel:vessel.control.setFlyByWire","group":"vessel: commands","label":"vessel.control.setFlyByWire","frame":{"type":"command-request","requestId":"","command":"vessel.control.setFlyByWire","label":"vessel.control.setFlyByWire","topic":"","seenBootId":"","seenEpoch":0,"args":{"enabled":"\u003cenabled: true or false>"},"sentAt":0}},{"id":"channel:vessel.control.setGear","group":"vessel: commands","label":"vessel.control.setGear","frame":{"type":"command-request","requestId":"","command":"vessel.control.setGear","label":"vessel.control.setGear","topic":"","seenBootId":"","seenEpoch":0,"args":{"enabled":"\u003cenabled: true or false>"},"sentAt":0}},{"id":"channel:vessel.control.setLights","group":"vessel: commands","label":"vessel.control.setLights","frame":{"type":"command-request","requestId":"","command":"vessel.control.setLights","label":"vessel.control.setLights","topic":"","seenBootId":"","seenEpoch":0,"args":{"enabled":"\u003cenabled: true or false>"},"sentAt":0}},{"id":"channel:vessel.control.setPrecisionControl","group":"vessel: commands","label":"vessel.control.setPrecisionControl","frame":{"type":"command-request","requestId":"","command":"vessel.control.setPrecisionControl","label":"vessel.control.setPrecisionControl","topic":"","seenBootId":"","seenEpoch":0,"args":{"enabled":"\u003cenabled: true or false>"},"sentAt":0}},{"id":"channel:vessel.control.setRcs","group":"vessel: commands","label":"vessel.control.setRcs","frame":{"type":"command-request","requestId":"","command":"vessel.control.setRcs","label":"vessel.control.setRcs","topic":"","seenBootId":"","seenEpoch":0,"args":{"enabled":"\u003cenabled: true or false>"},"sentAt":0}},{"id":"channel:vessel.control.setSas","group":"vessel: commands","label":"vessel.control.setSas","frame":{"type":"command-request","requestId":"","command":"vessel.control.setSas","label":"vessel.control.setSas","topic":"","seenBootId":"","seenEpoch":0,"args":{"enabled":"\u003cenabled: true or false>"},"sentAt":0}},{"id":"channel:vessel.control.setSasMode","group":"vessel: commands","label":"vessel.control.setSasMode","frame":{"type":"command-request","requestId":"","command":"vessel.control.setSasMode","label":"vessel.control.setSasMode","topic":"","seenBootId":"","seenEpoch":0,"args":{"mode":"\u003cmode: 0 StabilityAssist, 1 Prograde, 2 Retrograde, 3 Normal, 4 Antinormal, 5 RadialIn, 6 RadialOut, 7 Target, 8 AntiTarget, 9 Maneuver, 10 Unknown>"},"sentAt":0}},{"id":"channel:vessel.control.setThrottle","group":"vessel: commands","label":"vessel.control.setThrottle","frame":{"type":"command-request","requestId":"","command":"vessel.control.setThrottle","label":"vessel.control.setThrottle","topic":"","seenBootId":"","seenEpoch":0,"args":{"value":"\u003cvalue: number ratio>"},"sentAt":0}},{"id":"channel:vessel.control.stage","group":"vessel: commands","label":"vessel.control.stage","frame":{"type":"command-request","requestId":"","command":"vessel.control.stage","label":"vessel.control.stage","topic":"","seenBootId":"","seenEpoch":0,"args":{},"sentAt":0}},{"id":"channel:vessel.converter.start","group":"vessel: commands","label":"vessel.converter.start","frame":{"type":"command-request","requestId":"","command":"vessel.converter.start","label":"vessel.converter.start","topic":"","seenBootId":"","seenEpoch":0,"args":{"partId":"\u003cpartId>"},"sentAt":0}},{"id":"channel:vessel.converter.stop","group":"vessel: commands","label":"vessel.converter.stop","frame":{"type":"command-request","requestId":"","command":"vessel.converter.stop","label":"vessel.converter.stop","topic":"","seenBootId":"","seenEpoch":0,"args":{"partId":"\u003cpartId>"},"sentAt":0}},{"id":"channel:vessel.crew.transfer","group":"vessel: commands","label":"vessel.crew.transfer","frame":{"type":"command-request","requestId":"","command":"vessel.crew.transfer","label":"vessel.crew.transfer","topic":"","seenBootId":"","seenEpoch":0,"args":{"kerbalName":"\u003ckerbalName>","fromPartId":"\u003cfromPartId>","toPartId":"\u003ctoPartId>"},"sentAt":0}},{"id":"channel:vessel.gameWindow.press","group":"vessel: commands","label":"vessel.gameWindow.press","frame":{"type":"command-request","requestId":"","command":"vessel.gameWindow.press","label":"vessel.gameWindow.press","topic":"","seenBootId":"","seenEpoch":0,"args":{"windowId":"\u003cwindowId>","controlId":"\u003ccontrolId>"},"sentAt":0}},{"id":"channel:vessel.invokePartAction","group":"vessel: commands","label":"vessel.invokePartAction","frame":{"type":"command-request","requestId":"","command":"vessel.invokePartAction","label":"vessel.invokePartAction","topic":"","seenBootId":"","seenEpoch":0,"args":{"partId":"\u003cpartId>","eventName":"\u003ceventName>"},"sentAt":0}},{"id":"channel:vessel.maneuver.add","group":"vessel: commands","label":"vessel.maneuver.add","frame":{"type":"command-request","requestId":"","command":"vessel.maneuver.add","label":"vessel.maneuver.add","topic":"","seenBootId":"","seenEpoch":0,"args":{"ut":"\u003cut: number ut>","prograde":"\u003cprograde: number m/s>","normal":"\u003cnormal: number m/s>","radialOut":"\u003cradialOut: number m/s>"},"sentAt":0}},{"id":"channel:vessel.maneuver.remove","group":"vessel: commands","label":"vessel.maneuver.remove","frame":{"type":"command-request","requestId":"","command":"vessel.maneuver.remove","label":"vessel.maneuver.remove","topic":"","seenBootId":"","seenEpoch":0,"args":{"nodeId":"\u003cnodeId>"},"sentAt":0}},{"id":"channel:vessel.maneuver.update","group":"vessel: commands","label":"vessel.maneuver.update","frame":{"type":"command-request","requestId":"","command":"vessel.maneuver.update","label":"vessel.maneuver.update","topic":"","seenBootId":"","seenEpoch":0,"args":{"nodeId":"\u003cnodeId>","ut":"\u003cut: number ut>","prograde":"\u003cprograde: number m/s>","normal":"\u003cnormal: number m/s>","radialOut":"\u003cradialOut: number m/s>"},"sentAt":0}},{"id":"channel:vessel.resource.transfer.start","group":"vessel: commands","label":"vessel.resource.transfer.start","frame":{"type":"command-request","requestId":"","command":"vessel.resource.transfer.start","label":"vessel.resource.transfer.start","topic":"","seenBootId":"","seenEpoch":0,"args":{"resource":"\u003cresource>","fromPartIds":[],"toPartIds":[],"untilFull":"\u003cuntilFull: true or false>"},"sentAt":0}},{"id":"channel:vessel.resource.transfer.stop","group":"vessel: commands","label":"vessel.resource.transfer.stop","frame":{"type":"command-request","requestId":"","command":"vessel.resource.transfer.stop","label":"vessel.resource.transfer.stop","topic":"","seenBootId":"","seenEpoch":0,"args":{"all":"\u003call: true or false>"},"sentAt":0}},{"id":"channel:vessel.setPartField","group":"vessel: commands","label":"vessel.setPartField","frame":{"type":"command-request","requestId":"","command":"vessel.setPartField","label":"vessel.setPartField","topic":"","seenBootId":"","seenEpoch":0,"args":{"partId":"\u003cpartId>","module":"\u003cmodule>","field":"\u003cfield>","value":"\u003cvalue: number>"},"sentAt":0}},{"id":"channel:vessel.target.clear","group":"vessel: commands","label":"vessel.target.clear","frame":{"type":"command-request","requestId":"","command":"vessel.target.clear","label":"vessel.target.clear","topic":"","seenBootId":"","seenEpoch":0,"args":{},"sentAt":0}},{"id":"channel:vessel.target.set","group":"vessel: commands","label":"vessel.target.set","frame":{"type":"command-request","requestId":"","command":"vessel.target.set","label":"vessel.target.set","topic":"","seenBootId":"","seenEpoch":0,"args":{"kind":"\u003ckind: 0 Vessel, 1 Body, 2 Other, 3 Position, 4 Part>"},"sentAt":0}},{"id":"channel:vessel.trajectory.fromLastKnown","group":"vessel: commands","label":"vessel.trajectory.fromLastKnown","frame":{"type":"command-request","requestId":"","command":"vessel.trajectory.fromLastKnown","label":"vessel.trajectory.fromLastKnown","topic":"","seenBootId":"","seenEpoch":0,"args":{"toUt":"\u003ctoUt: number ut>","maxPoints":"\u003cmaxPoints: number count>","certification":"\u003ccertification: 0 Unspecified, 1 Unbounded, 2 CertifiedOnly>"},"sentAt":0}}]</script>
+<script type="application/json" id="operations">[{"id":"frame:command-request","group":"Connection frames","label":"command-request","frame":{"type":"command-request","requestId":"","command":"time.setPaused","label":"time.setPaused","topic":"","seenBootId":"","seenEpoch":0,"args":{"paused":"\u003cpaused: true or false>"},"sentAt":0}},{"id":"frame:subscribe","group":"Connection frames","label":"subscribe","frame":{"type":"subscribe","topic":"vessel.flight"}},{"id":"frame:unsubscribe","group":"Connection frames","label":"unsubscribe","frame":{"type":"unsubscribe","topic":""}},{"id":"frame:set-vantage","group":"Connection frames","label":"set-vantage","frame":{"type":"set-vantage","centreId":""}},{"id":"frame:claim","group":"Connection frames","label":"claim","frame":{"type":"claim","requestIds":[]}},{"id":"frame:ping","group":"Connection frames","label":"ping","frame":{"type":"ping","nonce":""}},{"id":"frame:command-group","group":"Connection frames","label":"command-group","frame":{"type":"command-group","groupId":"","members":[]}},{"id":"frame:cap-rate","group":"Connection frames","label":"cap-rate","frame":{"type":"cap-rate","tier":"base"}},{"id":"frame:set-rate","group":"Connection frames","label":"set-rate","frame":{"type":"set-rate","topic":"","tier":"base"}},{"id":"channel:alarm.activeList","group":"alarm: telemetry","label":"alarm.activeList","frame":{"type":"subscribe","topic":"alarm.activeList"}},{"id":"channel:alarm.game.list","group":"alarm: telemetry","label":"alarm.game.list","frame":{"type":"subscribe","topic":"alarm.game.list"}},{"id":"channel:alarm.scet.fired","group":"alarm: telemetry","label":"alarm.scet.fired","frame":{"type":"subscribe","topic":"alarm.scet.fired"}},{"id":"channel:alarm.scet.topics","group":"alarm: telemetry","label":"alarm.scet.topics","frame":{"type":"subscribe","topic":"alarm.scet.topics"}},{"id":"channel:alarm.game.delete","group":"alarm: commands","label":"alarm.game.delete","frame":{"type":"command-request","requestId":"","command":"alarm.game.delete","label":"alarm.game.delete","topic":"","seenBootId":"","seenEpoch":0,"args":{"id":"\u003cid: number>"},"sentAt":0}},{"id":"channel:alarm.scet.arm","group":"alarm: commands","label":"alarm.scet.arm","frame":{"type":"command-request","requestId":"","command":"alarm.scet.arm","label":"alarm.scet.arm","topic":"","seenBootId":"","seenEpoch":0,"args":{"id":"\u003cid>","name":"\u003cname>","vantage":"\u003cvantage>","subject":"\u003csubject>","save":"\u003csave>","condition":{"kind":"\u003ckind: 0 Time, 1 Threshold, 2 ContractParameter, 3 TopicInstant>","ut":"\u003cut: number ut>","leadSeconds":"\u003cleadSeconds: number s>","topic":"\u003ctopic>","fieldPath":"\u003cfieldPath>","op":"\u003cop: 0 GreaterThan, 1 GreaterThanOrEqual, 2 LessThan, 3 LessThanOrEqual, 4 Equal, 5 NotEqual>","threshold":"\u003cthreshold: number>","sustainSeconds":"\u003csustainSeconds: number s>","contractId":"\u003ccontractId>","parameterTitle":"\u003cparameterTitle>","targetState":"\u003ctargetState: 0 Incomplete, 1 Complete, 2 Failed>"},"onFire":[],"actsOn":"\u003cactsOn>","stopsWarp":"\u003cstopsWarp: true or false>","inGameAlarmClock":"\u003cinGameAlarmClock: true or false>","afterSeconds":"\u003cafterSeconds: number s>"},"sentAt":0}},{"id":"channel:alarm.scet.disarm","group":"alarm: commands","label":"alarm.scet.disarm","frame":{"type":"command-request","requestId":"","command":"alarm.scet.disarm","label":"alarm.scet.disarm","topic":"","seenBootId":"","seenEpoch":0,"args":{"id":"\u003cid>"},"sentAt":0}},{"id":"channel:alarm.scet.plan.upload","group":"alarm: commands","label":"alarm.scet.plan.upload","frame":{"type":"command-request","requestId":"","command":"alarm.scet.plan.upload","label":"alarm.scet.plan.upload","topic":"","seenBootId":"","seenEpoch":0,"args":{"save":"\u003csave>","vessel":"\u003cvessel>","plan":"\u003cplan>","revision":"\u003crevision: number count>","steps":[]},"sentAt":0}},{"id":"channel:career.contractEvent","group":"career: telemetry","label":"career.contractEvent","frame":{"type":"subscribe","topic":"career.contractEvent"}},{"id":"channel:career.facilities","group":"career: telemetry","label":"career.facilities","frame":{"type":"subscribe","topic":"career.facilities"}},{"id":"channel:career.mode","group":"career: telemetry","label":"career.mode","frame":{"type":"subscribe","topic":"career.mode"}},{"id":"channel:career.status","group":"career: telemetry","label":"career.status","frame":{"type":"subscribe","topic":"career.status"}},{"id":"channel:career.contract.accept","group":"career: commands","label":"career.contract.accept","frame":{"type":"command-request","requestId":"","command":"career.contract.accept","label":"career.contract.accept","topic":"","seenBootId":"","seenEpoch":0,"args":{"contractId":"\u003ccontractId>"},"sentAt":0}},{"id":"channel:career.contract.cancel","group":"career: commands","label":"career.contract.cancel","frame":{"type":"command-request","requestId":"","command":"career.contract.cancel","label":"career.contract.cancel","topic":"","seenBootId":"","seenEpoch":0,"args":{"contractId":"\u003ccontractId>"},"sentAt":0}},{"id":"channel:career.contract.decline","group":"career: commands","label":"career.contract.decline","frame":{"type":"command-request","requestId":"","command":"career.contract.decline","label":"career.contract.decline","topic":"","seenBootId":"","seenEpoch":0,"args":{"contractId":"\u003ccontractId>"},"sentAt":0}},{"id":"channel:career.crew.fire","group":"career: commands","label":"career.crew.fire","frame":{"type":"command-request","requestId":"","command":"career.crew.fire","label":"career.crew.fire","topic":"","seenBootId":"","seenEpoch":0,"args":{"kerbalName":"\u003ckerbalName>"},"sentAt":0}},{"id":"channel:career.crew.hire","group":"career: commands","label":"career.crew.hire","frame":{"type":"command-request","requestId":"","command":"career.crew.hire","label":"career.crew.hire","topic":"","seenBootId":"","seenEpoch":0,"args":{"applicantName":"\u003capplicantName>"},"sentAt":0}},{"id":"channel:career.facility.upgrade","group":"career: commands","label":"career.facility.upgrade","frame":{"type":"command-request","requestId":"","command":"career.facility.upgrade","label":"career.facility.upgrade","topic":"","seenBootId":"","seenEpoch":0,"args":{"facilityId":"\u003cfacilityId>"},"sentAt":0}},{"id":"channel:career.strategy.activate","group":"career: commands","label":"career.strategy.activate","frame":{"type":"command-request","requestId":"","command":"career.strategy.activate","label":"career.strategy.activate","topic":"","seenBootId":"","seenEpoch":0,"args":{"strategyId":"\u003cstrategyId>","factor":"\u003cfactor: number ratio>"},"sentAt":0}},{"id":"channel:career.strategy.deactivate","group":"career: commands","label":"career.strategy.deactivate","frame":{"type":"command-request","requestId":"","command":"career.strategy.deactivate","label":"career.strategy.deactivate","topic":"","seenBootId":"","seenEpoch":0,"args":{"strategyId":"\u003cstrategyId>"},"sentAt":0}},{"id":"channel:career.tech.unlock","group":"career: commands","label":"career.tech.unlock","frame":{"type":"command-request","requestId":"","command":"career.tech.unlock","label":"career.tech.unlock","topic":"","seenBootId":"","seenEpoch":0,"args":{"techId":"\u003ctechId>"},"sentAt":0}},{"id":"channel:commandCentre.activeVesselDelay","group":"commandCentre: telemetry","label":"commandCentre.activeVesselDelay","frame":{"type":"subscribe","topic":"commandCentre.activeVesselDelay"}},{"id":"channel:commandCentre.roster","group":"commandCentre: telemetry","label":"commandCentre.roster","frame":{"type":"subscribe","topic":"commandCentre.roster"}},{"id":"channel:commandCentre.separation","group":"commandCentre: telemetry","label":"commandCentre.separation","frame":{"type":"subscribe","topic":"commandCentre.separation"}},{"id":"channel:commandCentre.unreachable","group":"commandCentre: telemetry","label":"commandCentre.unreachable","frame":{"type":"subscribe","topic":"commandCentre.unreachable"}},{"id":"channel:commcast.ledger","group":"commcast: telemetry","label":"commcast.ledger","frame":{"type":"subscribe","topic":"commcast.ledger"}},{"id":"channel:commcast.transmissions","group":"commcast: telemetry","label":"commcast.transmissions","frame":{"type":"subscribe","topic":"commcast.transmissions"}},{"id":"channel:commcast.group.add","group":"commcast: commands","label":"commcast.group.add","frame":{"type":"command-request","requestId":"","command":"commcast.group.add","label":"commcast.group.add","topic":"","seenBootId":"","seenEpoch":0,"args":{"groupId":"\u003cgroupId>","added":[],"author":{"name":"\u003cname>","stationKey":"\u003cstationKey>","seat":"\u003cseat>"}},"sentAt":0}},{"id":"channel:commcast.group.open","group":"commcast: commands","label":"commcast.group.open","frame":{"type":"command-request","requestId":"","command":"commcast.group.open","label":"commcast.group.open","topic":"","seenBootId":"","seenEpoch":0,"args":{"groupId":"\u003cgroupId>","members":[],"author":{"name":"\u003cname>","stationKey":"\u003cstationKey>","seat":"\u003cseat>"}},"sentAt":0}},{"id":"channel:commcast.message.ack","group":"commcast: commands","label":"commcast.message.ack","frame":{"type":"command-request","requestId":"","command":"commcast.message.ack","label":"commcast.message.ack","topic":"","seenBootId":"","seenEpoch":0,"args":{"messageId":"\u003cmessageId>","author":{"name":"\u003cname>","stationKey":"\u003cstationKey>","seat":"\u003cseat>"}},"sentAt":0}},{"id":"channel:commcast.message.send","group":"commcast: commands","label":"commcast.message.send","frame":{"type":"command-request","requestId":"","command":"commcast.message.send","label":"commcast.message.send","topic":"","seenBootId":"","seenEpoch":0,"args":{"id":"\u003cid>","groupId":"\u003cgroupId>","body":"\u003cbody>","to":[],"author":{"name":"\u003cname>","stationKey":"\u003cstationKey>","seat":"\u003cseat>"}},"sentAt":0}},{"id":"channel:commcast.radio.transmit","group":"commcast: commands","label":"commcast.radio.transmit","frame":{"type":"command-request","requestId":"","command":"commcast.radio.transmit","label":"commcast.radio.transmit","topic":"","seenBootId":"","seenEpoch":0,"args":{"transmissionId":"\u003ctransmissionId>","groupId":"\u003cgroupId>","seq":"\u003cseq: number count>","chunks":[],"end":"\u003cend: true or false>","author":{"name":"\u003cname>","stationKey":"\u003cstationKey>","seat":"\u003cseat>"}},"sentAt":0}},{"id":"channel:comms.commandCentre","group":"comms: telemetry","label":"comms.commandCentre","frame":{"type":"subscribe","topic":"comms.commandCentre"}},{"id":"channel:comms.connectivity","group":"comms: telemetry","label":"comms.connectivity","frame":{"type":"subscribe","topic":"comms.connectivity"}},{"id":"channel:comms.contacts","group":"comms: telemetry","label":"comms.contacts","frame":{"type":"subscribe","topic":"comms.contacts"}},{"id":"channel:comms.control","group":"comms: telemetry","label":"comms.control","frame":{"type":"subscribe","topic":"comms.control"}},{"id":"channel:comms.degrade","group":"comms: telemetry","label":"comms.degrade","frame":{"type":"subscribe","topic":"comms.degrade"}},{"id":"channel:comms.delay","group":"comms: telemetry","label":"comms.delay","frame":{"type":"subscribe","topic":"comms.delay"}},{"id":"channel:comms.editorLinks","group":"comms: telemetry","label":"comms.editorLinks","frame":{"type":"subscribe","topic":"comms.editorLinks"}},{"id":"channel:comms.groundStations","group":"comms: telemetry","label":"comms.groundStations","frame":{"type":"subscribe","topic":"comms.groundStations"}},{"id":"channel:comms.journey","group":"comms: telemetry","label":"comms.journey","frame":{"type":"subscribe","topic":"comms.journey"}},{"id":"channel:comms.link","group":"comms: telemetry","label":"comms.link","frame":{"type":"subscribe","topic":"comms.link"}},{"id":"channel:comms.network","group":"comms: telemetry","label":"comms.network","frame":{"type":"subscribe","topic":"comms.network"}},{"id":"channel:comms.nextLoss","group":"comms: telemetry","label":"comms.nextLoss","frame":{"type":"subscribe","topic":"comms.nextLoss"}},{"id":"channel:comms.occlusion","group":"comms: telemetry","label":"comms.occlusion","frame":{"type":"subscribe","topic":"comms.occlusion"}},{"id":"channel:comms.path","group":"comms: telemetry","label":"comms.path","frame":{"type":"subscribe","topic":"comms.path"}},{"id":"channel:comms.route","group":"comms: telemetry","label":"comms.route","frame":{"type":"subscribe","topic":"comms.route"}},{"id":"channel:comms.signal","group":"comms: telemetry","label":"comms.signal","frame":{"type":"subscribe","topic":"comms.signal"}},{"id":"channel:comms.stockModel","group":"comms: telemetry","label":"comms.stockModel","frame":{"type":"subscribe","topic":"comms.stockModel"}},{"id":"channel:crash.hasRecent","group":"crash: telemetry","label":"crash.hasRecent","frame":{"type":"subscribe","topic":"crash.hasRecent"}},{"id":"channel:crash.lastCrash","group":"crash: telemetry","label":"crash.lastCrash","frame":{"type":"subscribe","topic":"crash.lastCrash"}},{"id":"channel:dv.stages","group":"dv: telemetry","label":"dv.stages","frame":{"type":"subscribe","topic":"dv.stages"}},{"id":"channel:dv.summary","group":"dv: telemetry","label":"dv.summary","frame":{"type":"subscribe","topic":"dv.summary"}},{"id":"channel:editor.craft","group":"editor: telemetry","label":"editor.craft","frame":{"type":"subscribe","topic":"editor.craft"}},{"id":"channel:editor.launch","group":"editor: telemetry","label":"editor.launch","frame":{"type":"subscribe","topic":"editor.launch"}},{"id":"channel:editor.parts","group":"editor: telemetry","label":"editor.parts","frame":{"type":"subscribe","topic":"editor.parts"}},{"id":"channel:editor.physics","group":"editor: telemetry","label":"editor.physics","frame":{"type":"subscribe","topic":"editor.physics"}},{"id":"channel:eva.crew","group":"eva: telemetry","label":"eva.crew","frame":{"type":"subscribe","topic":"eva.crew"}},{"id":"channel:eva.kerbal.setLamp","group":"eva: commands","label":"eva.kerbal.setLamp","frame":{"type":"command-request","requestId":"","command":"eva.kerbal.setLamp","label":"eva.kerbal.setLamp","topic":"","seenBootId":"","seenEpoch":0,"args":{"kerbalVesselId":"\u003ckerbalVesselId>","enabled":"\u003cenabled: true or false>"},"sentAt":0}},{"id":"channel:flight.current","group":"flight: telemetry","label":"flight.current","frame":{"type":"subscribe","topic":"flight.current"}},{"id":"channel:flight.ended","group":"flight: telemetry","label":"flight.ended","frame":{"type":"subscribe","topic":"flight.ended"}},{"id":"channel:flight.started","group":"flight: telemetry","label":"flight.started","frame":{"type":"subscribe","topic":"flight.started"}},{"id":"channel:flight.vesselChanged","group":"flight: telemetry","label":"flight.vesselChanged","frame":{"type":"subscribe","topic":"flight.vesselChanged"}},{"id":"channel:game.dlc","group":"game: telemetry","label":"game.dlc","frame":{"type":"subscribe","topic":"game.dlc"}},{"id":"channel:host.record","group":"host: telemetry","label":"host.record","frame":{"type":"subscribe","topic":"host.record"}},{"id":"channel:host.claim","group":"host: commands","label":"host.claim","frame":{"type":"command-request","requestId":"","command":"host.claim","label":"host.claim","topic":"","seenBootId":"","seenEpoch":0,"args":{"token":"\u003ctoken>"},"sentAt":0}},{"id":"channel:host.code.regenerate","group":"host: commands","label":"host.code.regenerate","frame":{"type":"command-request","requestId":"","command":"host.code.regenerate","label":"host.code.regenerate","topic":"","seenBootId":"","seenEpoch":0,"args":{"token":"\u003ctoken>"},"sentAt":0}},{"id":"channel:host.heartbeat","group":"host: commands","label":"host.heartbeat","frame":{"type":"command-request","requestId":"","command":"host.heartbeat","label":"host.heartbeat","topic":"","seenBootId":"","seenEpoch":0,"args":{"token":"\u003ctoken>"},"sentAt":0}},{"id":"channel:host.release","group":"host: commands","label":"host.release","frame":{"type":"command-request","requestId":"","command":"host.release","label":"host.release","topic":"","seenBootId":"","seenEpoch":0,"args":{"token":"\u003ctoken>"},"sentAt":0}},{"id":"channel:host.station.approve","group":"host: commands","label":"host.station.approve","frame":{"type":"command-request","requestId":"","command":"host.station.approve","label":"host.station.approve","topic":"","seenBootId":"","seenEpoch":0,"args":{"token":"\u003ctoken>","credential":"\u003ccredential>","name":"\u003cname>"},"sentAt":0}},{"id":"channel:host.station.check","group":"host: commands","label":"host.station.check","frame":{"type":"command-request","requestId":"","command":"host.station.check","label":"host.station.check","topic":"","seenBootId":"","seenEpoch":0,"args":{"token":"\u003ctoken>","credential":"\u003ccredential>"},"sentAt":0}},{"id":"channel:host.station.revoke","group":"host: commands","label":"host.station.revoke","frame":{"type":"command-request","requestId":"","command":"host.station.revoke","label":"host.station.revoke","topic":"","seenBootId":"","seenEpoch":0,"args":{"token":"\u003ctoken>","stationId":"\u003cstationId>"},"sentAt":0}},{"id":"channel:isru.converters","group":"isru: telemetry","label":"isru.converters","frame":{"type":"subscribe","topic":"isru.converters"}},{"id":"channel:isru.drills","group":"isru: telemetry","label":"isru.drills","frame":{"type":"subscribe","topic":"isru.drills"}},{"id":"channel:ksp.activeVessel","group":"ksp: telemetry","label":"ksp.activeVessel","frame":{"type":"subscribe","topic":"ksp.activeVessel"}},{"id":"channel:ksp.gameLoaded","group":"ksp: telemetry","label":"ksp.gameLoaded","frame":{"type":"subscribe","topic":"ksp.gameLoaded"}},{"id":"channel:ksp.revertAvailability","group":"ksp: telemetry","label":"ksp.revertAvailability","frame":{"type":"subscribe","topic":"ksp.revertAvailability"}},{"id":"channel:ksp.saves","group":"ksp: telemetry","label":"ksp.saves","frame":{"type":"subscribe","topic":"ksp.saves"}},{"id":"channel:ksp.switchableVessels","group":"ksp: telemetry","label":"ksp.switchableVessels","frame":{"type":"subscribe","topic":"ksp.switchableVessels"}},{"id":"channel:ksp.closeFlightResults","group":"ksp: commands","label":"ksp.closeFlightResults","frame":{"type":"command-request","requestId":"","command":"ksp.closeFlightResults","label":"ksp.closeFlightResults","topic":"","seenBootId":"","seenEpoch":0,"args":{},"sentAt":0}},{"id":"channel:ksp.launch","group":"ksp: commands","label":"ksp.launch","frame":{"type":"command-request","requestId":"","command":"ksp.launch","label":"ksp.launch","topic":"","seenBootId":"","seenEpoch":0,"args":{"shipName":"\u003cshipName>","facility":"\u003cfacility>","site":"\u003csite>","crew":[]},"sentAt":0}},{"id":"channel:ksp.launchEditorCraft","group":"ksp: commands","label":"ksp.launchEditorCraft","frame":{"type":"command-request","requestId":"","command":"ksp.launchEditorCraft","label":"ksp.launchEditorCraft","topic":"","seenBootId":"","seenEpoch":0,"args":{"site":"\u003csite>"},"sentAt":0}},{"id":"channel:ksp.quickload","group":"ksp: commands","label":"ksp.quickload","frame":{"type":"command-request","requestId":"","command":"ksp.quickload","label":"ksp.quickload","topic":"","seenBootId":"","seenEpoch":0,"args":{"saveId":"\u003csaveId>","requestedBy":"\u003crequestedBy>"},"sentAt":0}},{"id":"channel:ksp.quicksave","group":"ksp: commands","label":"ksp.quicksave","frame":{"type":"command-request","requestId":"","command":"ksp.quicksave","label":"ksp.quicksave","topic":"","seenBootId":"","seenEpoch":0,"args":{},"sentAt":0}},{"id":"channel:ksp.recover","group":"ksp: commands","label":"ksp.recover","frame":{"type":"command-request","requestId":"","command":"ksp.recover","label":"ksp.recover","topic":"","seenBootId":"","seenEpoch":0,"args":{},"sentAt":0}},{"id":"channel:ksp.recoverVessel","group":"ksp: commands","label":"ksp.recoverVessel","frame":{"type":"command-request","requestId":"","command":"ksp.recoverVessel","label":"ksp.recoverVessel","topic":"","seenBootId":"","seenEpoch":0,"args":{"vesselId":"\u003cvesselId>"},"sentAt":0}},{"id":"channel:ksp.revertToEditor","group":"ksp: commands","label":"ksp.revertToEditor","frame":{"type":"command-request","requestId":"","command":"ksp.revertToEditor","label":"ksp.revertToEditor","topic":"","seenBootId":"","seenEpoch":0,"args":{"editor":"\u003ceditor>"},"sentAt":0}},{"id":"channel:ksp.revertToLaunch","group":"ksp: commands","label":"ksp.revertToLaunch","frame":{"type":"command-request","requestId":"","command":"ksp.revertToLaunch","label":"ksp.revertToLaunch","topic":"","seenBootId":"","seenEpoch":0,"args":{},"sentAt":0}},{"id":"channel:ksp.switchVessel","group":"ksp: commands","label":"ksp.switchVessel","frame":{"type":"command-request","requestId":"","command":"ksp.switchVessel","label":"ksp.switchVessel","topic":"","seenBootId":"","seenEpoch":0,"args":{"vesselId":"\u003cvesselId>"},"sentAt":0}},{"id":"channel:ksp.toSpaceCenter","group":"ksp: commands","label":"ksp.toSpaceCenter","frame":{"type":"command-request","requestId":"","command":"ksp.toSpaceCenter","label":"ksp.toSpaceCenter","topic":"","seenBootId":"","seenEpoch":0,"args":{},"sentAt":0}},{"id":"channel:ksp.toTrackingStation","group":"ksp: commands","label":"ksp.toTrackingStation","frame":{"type":"command-request","requestId":"","command":"ksp.toTrackingStation","label":"ksp.toTrackingStation","topic":"","seenBootId":"","seenEpoch":0,"args":{},"sentAt":0}},{"id":"channel:missions.active","group":"missions: telemetry","label":"missions.active","frame":{"type":"subscribe","topic":"missions.active"}},{"id":"channel:mode.state","group":"mode: telemetry","label":"mode.state","frame":{"type":"subscribe","topic":"mode.state"}},{"id":"channel:mode.declare","group":"mode: commands","label":"mode.declare","frame":{"type":"command-request","requestId":"","command":"mode.declare","label":"mode.declare","topic":"","seenBootId":"","seenEpoch":0,"args":{"id":"\u003cid>","name":"\u003cname>","order":"\u003corder: number count>","activation":"\u003cactivation>","scenes":[],"answers":"\u003canswers>","modelled":"\u003cmodelled: true or false>","timeline":"\u003ctimeline>"},"sentAt":0}},{"id":"channel:mode.enter","group":"mode: commands","label":"mode.enter","frame":{"type":"command-request","requestId":"","command":"mode.enter","label":"mode.enter","topic":"","seenBootId":"","seenEpoch":0,"args":{"mode":"\u003cmode>"},"sentAt":0}},{"id":"channel:mode.exit","group":"mode: commands","label":"mode.exit","frame":{"type":"command-request","requestId":"","command":"mode.exit","label":"mode.exit","topic":"","seenBootId":"","seenEpoch":0,"args":{"mode":"\u003cmode>"},"sentAt":0}},{"id":"channel:mode.setInput","group":"mode: commands","label":"mode.setInput","frame":{"type":"command-request","requestId":"","command":"mode.setInput","label":"mode.setInput","topic":"","seenBootId":"","seenEpoch":0,"args":{"mode":"\u003cmode>","key":"\u003ckey>","value":"\u003cvalue>"},"sentAt":0}},{"id":"channel:mode.timeline.pause","group":"mode: commands","label":"mode.timeline.pause","frame":{"type":"command-request","requestId":"","command":"mode.timeline.pause","label":"mode.timeline.pause","topic":"","seenBootId":"","seenEpoch":0,"args":{"mode":"\u003cmode>","rate":"\u003crate: number ratio>"},"sentAt":0}},{"id":"channel:mode.timeline.play","group":"mode: commands","label":"mode.timeline.play","frame":{"type":"command-request","requestId":"","command":"mode.timeline.play","label":"mode.timeline.play","topic":"","seenBootId":"","seenEpoch":0,"args":{"mode":"\u003cmode>","rate":"\u003crate: number ratio>"},"sentAt":0}},{"id":"channel:mode.timeline.seek","group":"mode: commands","label":"mode.timeline.seek","frame":{"type":"command-request","requestId":"","command":"mode.timeline.seek","label":"mode.timeline.seek","topic":"","seenBootId":"","seenEpoch":0,"args":{"mode":"\u003cmode>","ut":"\u003cut: number ut>"},"sentAt":0}},{"id":"channel:mode.timeline.setRange","group":"mode: commands","label":"mode.timeline.setRange","frame":{"type":"command-request","requestId":"","command":"mode.timeline.setRange","label":"mode.timeline.setRange","topic":"","seenBootId":"","seenEpoch":0,"args":{"mode":"\u003cmode>","startUt":"\u003cstartUt: number ut>","endUt":"\u003cendUt: number ut>","marks":[],"rates":[],"noTimeline":"\u003cnoTimeline>"},"sentAt":0}},{"id":"channel:parts.power","group":"parts: telemetry","label":"parts.power","frame":{"type":"subscribe","topic":"parts.power"}},{"id":"channel:recovery.hasRecent","group":"recovery: telemetry","label":"recovery.hasRecent","frame":{"type":"subscribe","topic":"recovery.hasRecent"}},{"id":"channel:recovery.lastSummary","group":"recovery: telemetry","label":"recovery.lastSummary","frame":{"type":"subscribe","topic":"recovery.lastSummary"}},{"id":"channel:robotics.available","group":"robotics: telemetry","label":"robotics.available","frame":{"type":"subscribe","topic":"robotics.available"}},{"id":"channel:robotics.servos","group":"robotics: telemetry","label":"robotics.servos","frame":{"type":"subscribe","topic":"robotics.servos"}},{"id":"channel:robotics.rotor.reverse","group":"robotics: commands","label":"robotics.rotor.reverse","frame":{"type":"command-request","requestId":"","command":"robotics.rotor.reverse","label":"robotics.rotor.reverse","topic":"","seenBootId":"","seenEpoch":0,"args":{"partId":"\u003cpartId>"},"sentAt":0}},{"id":"channel:robotics.rotor.setBrake","group":"robotics: commands","label":"robotics.rotor.setBrake","frame":{"type":"command-request","requestId":"","command":"robotics.rotor.setBrake","label":"robotics.rotor.setBrake","topic":"","seenBootId":"","seenEpoch":0,"args":{"partId":"\u003cpartId>","percent":"\u003cpercent: number %>"},"sentAt":0}},{"id":"channel:robotics.rotor.setDirection","group":"robotics: commands","label":"robotics.rotor.setDirection","frame":{"type":"command-request","requestId":"","command":"robotics.rotor.setDirection","label":"robotics.rotor.setDirection","topic":"","seenBootId":"","seenEpoch":0,"args":{"partId":"\u003cpartId>","counterClockwise":"\u003ccounterClockwise: true or false>"},"sentAt":0}},{"id":"channel:robotics.rotor.setLock","group":"robotics: commands","label":"robotics.rotor.setLock","frame":{"type":"command-request","requestId":"","command":"robotics.rotor.setLock","label":"robotics.rotor.setLock","topic":"","seenBootId":"","seenEpoch":0,"args":{"partId":"\u003cpartId>","enabled":"\u003cenabled: true or false>"},"sentAt":0}},{"id":"channel:robotics.rotor.setMotor","group":"robotics: commands","label":"robotics.rotor.setMotor","frame":{"type":"command-request","requestId":"","command":"robotics.rotor.setMotor","label":"robotics.rotor.setMotor","topic":"","seenBootId":"","seenEpoch":0,"args":{"partId":"\u003cpartId>","enabled":"\u003cenabled: true or false>"},"sentAt":0}},{"id":"channel:robotics.rotor.setRpmLimit","group":"robotics: commands","label":"robotics.rotor.setRpmLimit","frame":{"type":"command-request","requestId":"","command":"robotics.rotor.setRpmLimit","label":"robotics.rotor.setRpmLimit","topic":"","seenBootId":"","seenEpoch":0,"args":{"partId":"\u003cpartId>","rpm":"\u003crpm: number rpm>"},"sentAt":0}},{"id":"channel:robotics.rotor.setTorqueLimit","group":"robotics: commands","label":"robotics.rotor.setTorqueLimit","frame":{"type":"command-request","requestId":"","command":"robotics.rotor.setTorqueLimit","label":"robotics.rotor.setTorqueLimit","topic":"","seenBootId":"","seenEpoch":0,"args":{"partId":"\u003cpartId>","percent":"\u003cpercent: number %>"},"sentAt":0}},{"id":"channel:robotics.servo.setAngle","group":"robotics: commands","label":"robotics.servo.setAngle","frame":{"type":"command-request","requestId":"","command":"robotics.servo.setAngle","label":"robotics.servo.setAngle","topic":"","seenBootId":"","seenEpoch":0,"args":{"partId":"\u003cpartId>","degrees":"\u003cdegrees: number °>"},"sentAt":0}},{"id":"channel:robotics.servo.setExtension","group":"robotics: commands","label":"robotics.servo.setExtension","frame":{"type":"command-request","requestId":"","command":"robotics.servo.setExtension","label":"robotics.servo.setExtension","topic":"","seenBootId":"","seenEpoch":0,"args":{"partId":"\u003cpartId>","metres":"\u003cmetres: number m>"},"sentAt":0}},{"id":"channel:robotics.servo.setLock","group":"robotics: commands","label":"robotics.servo.setLock","frame":{"type":"command-request","requestId":"","command":"robotics.servo.setLock","label":"robotics.servo.setLock","topic":"","seenBootId":"","seenEpoch":0,"args":{"partId":"\u003cpartId>","enabled":"\u003cenabled: true or false>"},"sentAt":0}},{"id":"channel:robotics.servo.setMotor","group":"robotics: commands","label":"robotics.servo.setMotor","frame":{"type":"command-request","requestId":"","command":"robotics.servo.setMotor","label":"robotics.servo.setMotor","topic":"","seenBootId":"","seenEpoch":0,"args":{"partId":"\u003cpartId>","enabled":"\u003cenabled: true or false>"},"sentAt":0}},{"id":"channel:science.archive","group":"science: telemetry","label":"science.archive","frame":{"type":"subscribe","topic":"science.archive"}},{"id":"channel:science.experimentBreakdown","group":"science: telemetry","label":"science.experimentBreakdown","frame":{"type":"subscribe","topic":"science.experimentBreakdown"}},{"id":"channel:science.experiments","group":"science: telemetry","label":"science.experiments","frame":{"type":"subscribe","topic":"science.experiments"}},{"id":"channel:science.instruments","group":"science: telemetry","label":"science.instruments","frame":{"type":"subscribe","topic":"science.instruments"}},{"id":"channel:science.lab","group":"science: telemetry","label":"science.lab","frame":{"type":"subscribe","topic":"science.lab"}},{"id":"channel:science.sensors","group":"science: telemetry","label":"science.sensors","frame":{"type":"subscribe","topic":"science.sensors"}},{"id":"channel:science.transmissions","group":"science: telemetry","label":"science.transmissions","frame":{"type":"subscribe","topic":"science.transmissions"}},{"id":"channel:science.experiment.deploy","group":"science: commands","label":"science.experiment.deploy","frame":{"type":"command-request","requestId":"","command":"science.experiment.deploy","label":"science.experiment.deploy","topic":"","seenBootId":"","seenEpoch":0,"args":{"partId":"\u003cpartId>"},"sentAt":0}},{"id":"channel:science.experiment.start","group":"science: commands","label":"science.experiment.start","frame":{"type":"command-request","requestId":"","command":"science.experiment.start","label":"science.experiment.start","topic":"","seenBootId":"","seenEpoch":0,"args":{"partId":"\u003cpartId>"},"sentAt":0}},{"id":"channel:science.experiment.stop","group":"science: commands","label":"science.experiment.stop","frame":{"type":"command-request","requestId":"","command":"science.experiment.stop","label":"science.experiment.stop","topic":"","seenBootId":"","seenEpoch":0,"args":{"partId":"\u003cpartId>"},"sentAt":0}},{"id":"channel:science.experiment.transmit","group":"science: commands","label":"science.experiment.transmit","frame":{"type":"command-request","requestId":"","command":"science.experiment.transmit","label":"science.experiment.transmit","topic":"","seenBootId":"","seenEpoch":0,"args":{"partId":"\u003cpartId>"},"sentAt":0}},{"id":"channel:science.lab.start","group":"science: commands","label":"science.lab.start","frame":{"type":"command-request","requestId":"","command":"science.lab.start","label":"science.lab.start","topic":"","seenBootId":"","seenEpoch":0,"args":{"partId":"\u003cpartId>"},"sentAt":0}},{"id":"channel:science.lab.stop","group":"science: commands","label":"science.lab.stop","frame":{"type":"command-request","requestId":"","command":"science.lab.stop","label":"science.lab.stop","topic":"","seenBootId":"","seenEpoch":0,"args":{"partId":"\u003cpartId>"},"sentAt":0}},{"id":"channel:settings.gonogo","group":"settings: telemetry","label":"settings.gonogo","frame":{"type":"subscribe","topic":"settings.gonogo"}},{"id":"channel:settings.mod.write","group":"settings: commands","label":"settings.mod.write","frame":{"type":"command-request","requestId":"","command":"settings.mod.write","label":"settings.mod.write","topic":"","seenBootId":"","seenEpoch":0,"args":{"uplink":"\u003cuplink>","id":"\u003cid>","value":"\u003cvalue>"},"sentAt":0}},{"id":"channel:settings.save","group":"settings: commands","label":"settings.save","frame":{"type":"command-request","requestId":"","command":"settings.save","label":"settings.save","topic":"","seenBootId":"","seenEpoch":0,"args":{"changes":[]},"sentAt":0}},{"id":"channel:spaceCenter.astronautComplex","group":"spaceCenter: telemetry","label":"spaceCenter.astronautComplex","frame":{"type":"subscribe","topic":"spaceCenter.astronautComplex"}},{"id":"channel:spaceCenter.crewRoster","group":"spaceCenter: telemetry","label":"spaceCenter.crewRoster","frame":{"type":"subscribe","topic":"spaceCenter.crewRoster"}},{"id":"channel:spaceCenter.launchSites","group":"spaceCenter: telemetry","label":"spaceCenter.launchSites","frame":{"type":"subscribe","topic":"spaceCenter.launchSites"}},{"id":"channel:spaceCenter.partsAvailable","group":"spaceCenter: telemetry","label":"spaceCenter.partsAvailable","frame":{"type":"subscribe","topic":"spaceCenter.partsAvailable"}},{"id":"channel:spaceCenter.pois","group":"spaceCenter: telemetry","label":"spaceCenter.pois","frame":{"type":"subscribe","topic":"spaceCenter.pois"}},{"id":"channel:spaceCenter.savedShips","group":"spaceCenter: telemetry","label":"spaceCenter.savedShips","frame":{"type":"subscribe","topic":"spaceCenter.savedShips"}},{"id":"channel:spaceCenter.scene","group":"spaceCenter: telemetry","label":"spaceCenter.scene","frame":{"type":"subscribe","topic":"spaceCenter.scene"}},{"id":"channel:surface.sites","group":"surface: telemetry","label":"surface.sites","frame":{"type":"subscribe","topic":"surface.sites"}},{"id":"channel:system.frame","group":"system: telemetry","label":"system.frame","frame":{"type":"subscribe","topic":"system.frame"}},{"id":"channel:system.modes","group":"system: telemetry","label":"system.modes","frame":{"type":"subscribe","topic":"system.modes"}},{"id":"channel:system.frame.set","group":"system: commands","label":"system.frame.set","frame":{"type":"command-request","requestId":"","command":"system.frame.set","label":"system.frame.set","topic":"","seenBootId":"","seenEpoch":0,"args":{"kind":"\u003ckind: 0 Unspecified, 1 BodyCentredInertial, 2 BodyCentredBodyDirection, 3 BarycentricRotating, 4 RotatingPulsating, 5 BodySurface>"},"sentAt":0}},{"id":"channel:system.gate.check","group":"system: commands","label":"system.gate.check","frame":{"type":"command-request","requestId":"","command":"system.gate.check","label":"system.gate.check","topic":"","seenBootId":"","seenEpoch":0,"args":{"command":"\u003ccommand>","args":{}},"sentAt":0}},{"id":"channel:system.log.recent","group":"system: commands","label":"system.log.recent","frame":{"type":"command-request","requestId":"","command":"system.log.recent","label":"system.log.recent","topic":"","seenBootId":"","seenEpoch":0,"args":{"maxLines":"\u003cmaxLines: number count>"},"sentAt":0}},{"id":"channel:system.terrain.heights","group":"system: commands","label":"system.terrain.heights","frame":{"type":"command-request","requestId":"","command":"system.terrain.heights","label":"system.terrain.heights","topic":"","seenBootId":"","seenEpoch":0,"args":{"body":"\u003cbody>","points":[]},"sentAt":0}},{"id":"channel:system.trajectory.fromState","group":"system: commands","label":"system.trajectory.fromState","frame":{"type":"command-request","requestId":"","command":"system.trajectory.fromState","label":"system.trajectory.fromState","topic":"","seenBootId":"","seenEpoch":0,"args":{"seeds":[],"maxPoints":"\u003cmaxPoints: number count>","certification":"\u003ccertification: 0 Unspecified, 1 Unbounded, 2 CertifiedOnly>"},"sentAt":0}},{"id":"channel:system.uplink.cancel","group":"system: commands","label":"system.uplink.cancel","frame":{"type":"command-request","requestId":"","command":"system.uplink.cancel","label":"system.uplink.cancel","topic":"","seenBootId":"","seenEpoch":0,"args":{"epoch":"\u003cepoch: number count>","craft":"\u003ccraft>","laneSeq":"\u003claneSeq: number count>","andBehind":"\u003candBehind: true or false>"},"sentAt":0}},{"id":"channel:system.uplink.resend","group":"system: commands","label":"system.uplink.resend","frame":{"type":"command-request","requestId":"","command":"system.uplink.resend","label":"system.uplink.resend","topic":"","seenBootId":"","seenEpoch":0,"args":{"epoch":"\u003cepoch: number count>","craft":"\u003ccraft>","laneSeq":"\u003claneSeq: number count>"},"sentAt":0}},{"id":"channel:target.available","group":"target: telemetry","label":"target.available","frame":{"type":"subscribe","topic":"target.available"}},{"id":"channel:time.calendar","group":"time: telemetry","label":"time.calendar","frame":{"type":"subscribe","topic":"time.calendar"}},{"id":"channel:time.warp","group":"time: telemetry","label":"time.warp","frame":{"type":"subscribe","topic":"time.warp"}},{"id":"channel:time.setPaused","group":"time: commands","label":"time.setPaused","frame":{"type":"command-request","requestId":"","command":"time.setPaused","label":"time.setPaused","topic":"","seenBootId":"","seenEpoch":0,"args":{"paused":"\u003cpaused: true or false>"},"sentAt":0}},{"id":"channel:time.setWarpIndex","group":"time: commands","label":"time.setWarpIndex","frame":{"type":"command-request","requestId":"","command":"time.setWarpIndex","label":"time.setWarpIndex","topic":"","seenBootId":"","seenEpoch":0,"args":{"index":"\u003cindex: number>"},"sentAt":0}},{"id":"channel:trackingStation.bodies","group":"trackingStation: telemetry","label":"trackingStation.bodies","frame":{"type":"subscribe","topic":"trackingStation.bodies"}},{"id":"channel:trackingStation.catalog","group":"trackingStation: telemetry","label":"trackingStation.catalog","frame":{"type":"subscribe","topic":"trackingStation.catalog"}},{"id":"channel:trackingStation.bodies.statesAt","group":"trackingStation: commands","label":"trackingStation.bodies.statesAt","frame":{"type":"command-request","requestId":"","command":"trackingStation.bodies.statesAt","label":"trackingStation.bodies.statesAt","topic":"","seenBootId":"","seenEpoch":0,"args":{"bodyIndex":"\u003cbodyIndex: number>","centreBodyIndex":"\u003ccentreBodyIndex: number>","uts":[],"certification":"\u003ccertification: 0 Unspecified, 1 Unbounded, 2 CertifiedOnly>","alsoAccurate":"\u003calsoAccurate: true or false>"},"sentAt":0}},{"id":"channel:trackingStation.catalog.dismiss","group":"trackingStation: commands","label":"trackingStation.catalog.dismiss","frame":{"type":"command-request","requestId":"","command":"trackingStation.catalog.dismiss","label":"trackingStation.catalog.dismiss","topic":"","seenBootId":"","seenEpoch":0,"args":{"vesselId":"\u003cvesselId>"},"sentAt":0}},{"id":"channel:vessel.attitude","group":"vessel: telemetry","label":"vessel.attitude","frame":{"type":"subscribe","topic":"vessel.attitude"}},{"id":"channel:vessel.comms","group":"vessel: telemetry","label":"vessel.comms","frame":{"type":"subscribe","topic":"vessel.comms"}},{"id":"channel:vessel.control","group":"vessel: telemetry","label":"vessel.control","frame":{"type":"subscribe","topic":"vessel.control"}},{"id":"channel:vessel.crew","group":"vessel: telemetry","label":"vessel.crew","frame":{"type":"subscribe","topic":"vessel.crew"}},{"id":"channel:vessel.dock","group":"vessel: telemetry","label":"vessel.dock","frame":{"type":"subscribe","topic":"vessel.dock"}},{"id":"channel:vessel.flight","group":"vessel: telemetry","label":"vessel.flight","frame":{"type":"subscribe","topic":"vessel.flight"}},{"id":"channel:vessel.flightModel","group":"vessel: telemetry","label":"vessel.flightModel","frame":{"type":"subscribe","topic":"vessel.flightModel"}},{"id":"channel:vessel.gameWindows","group":"vessel: telemetry","label":"vessel.gameWindows","frame":{"type":"subscribe","topic":"vessel.gameWindows"}},{"id":"channel:vessel.identity","group":"vessel: telemetry","label":"vessel.identity","frame":{"type":"subscribe","topic":"vessel.identity"}},{"id":"channel:vessel.inventory","group":"vessel: telemetry","label":"vessel.inventory","frame":{"type":"subscribe","topic":"vessel.inventory"}},{"id":"channel:vessel.landing","group":"vessel: telemetry","label":"vessel.landing","frame":{"type":"subscribe","topic":"vessel.landing"}},{"id":"channel:vessel.light","group":"vessel: telemetry","label":"vessel.light","frame":{"type":"subscribe","topic":"vessel.light"}},{"id":"channel:vessel.maneuver","group":"vessel: telemetry","label":"vessel.maneuver","frame":{"type":"subscribe","topic":"vessel.maneuver"}},{"id":"channel:vessel.orbit","group":"vessel: telemetry","label":"vessel.orbit","frame":{"type":"subscribe","topic":"vessel.orbit"}},{"id":"channel:vessel.orbit.truth","group":"vessel: telemetry","label":"vessel.orbit.truth","frame":{"type":"subscribe","topic":"vessel.orbit.truth"}},{"id":"channel:vessel.parts","group":"vessel: telemetry","label":"vessel.parts","frame":{"type":"subscribe","topic":"vessel.parts"}},{"id":"channel:vessel.physics.mode","group":"vessel: telemetry","label":"vessel.physics.mode","frame":{"type":"subscribe","topic":"vessel.physics.mode"}},{"id":"channel:vessel.propulsion","group":"vessel: telemetry","label":"vessel.propulsion","frame":{"type":"subscribe","topic":"vessel.propulsion"}},{"id":"channel:vessel.resources","group":"vessel: telemetry","label":"vessel.resources","frame":{"type":"subscribe","topic":"vessel.resources"}},{"id":"channel:vessel.resourceTransfers","group":"vessel: telemetry","label":"vessel.resourceTransfers","frame":{"type":"subscribe","topic":"vessel.resourceTransfers"}},{"id":"channel:vessel.structure","group":"vessel: telemetry","label":"vessel.structure","frame":{"type":"subscribe","topic":"vessel.structure"}},{"id":"channel:vessel.surface","group":"vessel: telemetry","label":"vessel.surface","frame":{"type":"subscribe","topic":"vessel.surface"}},{"id":"channel:vessel.target","group":"vessel: telemetry","label":"vessel.target","frame":{"type":"subscribe","topic":"vessel.target"}},{"id":"channel:vessel.thermal","group":"vessel: telemetry","label":"vessel.thermal","frame":{"type":"subscribe","topic":"vessel.thermal"}},{"id":"channel:vessel.transferReach","group":"vessel: telemetry","label":"vessel.transferReach","frame":{"type":"subscribe","topic":"vessel.transferReach"}},{"id":"channel:vessel.control.holdFlyByWire","group":"vessel: commands","label":"vessel.control.holdFlyByWire","frame":{"type":"command-request","requestId":"","command":"vessel.control.holdFlyByWire","label":"vessel.control.holdFlyByWire","topic":"","seenBootId":"","seenEpoch":0,"args":{},"sentAt":0}},{"id":"channel:vessel.control.setAbort","group":"vessel: commands","label":"vessel.control.setAbort","frame":{"type":"command-request","requestId":"","command":"vessel.control.setAbort","label":"vessel.control.setAbort","topic":"","seenBootId":"","seenEpoch":0,"args":{"enabled":"\u003cenabled: true or false>"},"sentAt":0}},{"id":"channel:vessel.control.setActionGroup","group":"vessel: commands","label":"vessel.control.setActionGroup","frame":{"type":"command-request","requestId":"","command":"vessel.control.setActionGroup","label":"vessel.control.setActionGroup","topic":"","seenBootId":"","seenEpoch":0,"args":{"group":"\u003cgroup: number>","state":"\u003cstate: true or false>"},"sentAt":0}},{"id":"channel:vessel.control.setAxes","group":"vessel: commands","label":"vessel.control.setAxes","frame":{"type":"command-request","requestId":"","command":"vessel.control.setAxes","label":"vessel.control.setAxes","topic":"","seenBootId":"","seenEpoch":0,"args":{},"sentAt":0}},{"id":"channel:vessel.control.setBrakes","group":"vessel: commands","label":"vessel.control.setBrakes","frame":{"type":"command-request","requestId":"","command":"vessel.control.setBrakes","label":"vessel.control.setBrakes","topic":"","seenBootId":"","seenEpoch":0,"args":{"enabled":"\u003cenabled: true or false>"},"sentAt":0}},{"id":"channel:vessel.control.setFlyByWire","group":"vessel: commands","label":"vessel.control.setFlyByWire","frame":{"type":"command-request","requestId":"","command":"vessel.control.setFlyByWire","label":"vessel.control.setFlyByWire","topic":"","seenBootId":"","seenEpoch":0,"args":{"enabled":"\u003cenabled: true or false>"},"sentAt":0}},{"id":"channel:vessel.control.setGear","group":"vessel: commands","label":"vessel.control.setGear","frame":{"type":"command-request","requestId":"","command":"vessel.control.setGear","label":"vessel.control.setGear","topic":"","seenBootId":"","seenEpoch":0,"args":{"enabled":"\u003cenabled: true or false>"},"sentAt":0}},{"id":"channel:vessel.control.setLights","group":"vessel: commands","label":"vessel.control.setLights","frame":{"type":"command-request","requestId":"","command":"vessel.control.setLights","label":"vessel.control.setLights","topic":"","seenBootId":"","seenEpoch":0,"args":{"enabled":"\u003cenabled: true or false>"},"sentAt":0}},{"id":"channel:vessel.control.setPrecisionControl","group":"vessel: commands","label":"vessel.control.setPrecisionControl","frame":{"type":"command-request","requestId":"","command":"vessel.control.setPrecisionControl","label":"vessel.control.setPrecisionControl","topic":"","seenBootId":"","seenEpoch":0,"args":{"enabled":"\u003cenabled: true or false>"},"sentAt":0}},{"id":"channel:vessel.control.setRcs","group":"vessel: commands","label":"vessel.control.setRcs","frame":{"type":"command-request","requestId":"","command":"vessel.control.setRcs","label":"vessel.control.setRcs","topic":"","seenBootId":"","seenEpoch":0,"args":{"enabled":"\u003cenabled: true or false>"},"sentAt":0}},{"id":"channel:vessel.control.setSas","group":"vessel: commands","label":"vessel.control.setSas","frame":{"type":"command-request","requestId":"","command":"vessel.control.setSas","label":"vessel.control.setSas","topic":"","seenBootId":"","seenEpoch":0,"args":{"enabled":"\u003cenabled: true or false>"},"sentAt":0}},{"id":"channel:vessel.control.setSasMode","group":"vessel: commands","label":"vessel.control.setSasMode","frame":{"type":"command-request","requestId":"","command":"vessel.control.setSasMode","label":"vessel.control.setSasMode","topic":"","seenBootId":"","seenEpoch":0,"args":{"mode":"\u003cmode: 0 StabilityAssist, 1 Prograde, 2 Retrograde, 3 Normal, 4 Antinormal, 5 RadialIn, 6 RadialOut, 7 Target, 8 AntiTarget, 9 Maneuver, 10 Unknown>"},"sentAt":0}},{"id":"channel:vessel.control.setThrottle","group":"vessel: commands","label":"vessel.control.setThrottle","frame":{"type":"command-request","requestId":"","command":"vessel.control.setThrottle","label":"vessel.control.setThrottle","topic":"","seenBootId":"","seenEpoch":0,"args":{"value":"\u003cvalue: number ratio>"},"sentAt":0}},{"id":"channel:vessel.control.stage","group":"vessel: commands","label":"vessel.control.stage","frame":{"type":"command-request","requestId":"","command":"vessel.control.stage","label":"vessel.control.stage","topic":"","seenBootId":"","seenEpoch":0,"args":{},"sentAt":0}},{"id":"channel:vessel.converter.start","group":"vessel: commands","label":"vessel.converter.start","frame":{"type":"command-request","requestId":"","command":"vessel.converter.start","label":"vessel.converter.start","topic":"","seenBootId":"","seenEpoch":0,"args":{"partId":"\u003cpartId>"},"sentAt":0}},{"id":"channel:vessel.converter.stop","group":"vessel: commands","label":"vessel.converter.stop","frame":{"type":"command-request","requestId":"","command":"vessel.converter.stop","label":"vessel.converter.stop","topic":"","seenBootId":"","seenEpoch":0,"args":{"partId":"\u003cpartId>"},"sentAt":0}},{"id":"channel:vessel.crew.transfer","group":"vessel: commands","label":"vessel.crew.transfer","frame":{"type":"command-request","requestId":"","command":"vessel.crew.transfer","label":"vessel.crew.transfer","topic":"","seenBootId":"","seenEpoch":0,"args":{"kerbalName":"\u003ckerbalName>","fromPartId":"\u003cfromPartId>","toPartId":"\u003ctoPartId>"},"sentAt":0}},{"id":"channel:vessel.gameWindow.press","group":"vessel: commands","label":"vessel.gameWindow.press","frame":{"type":"command-request","requestId":"","command":"vessel.gameWindow.press","label":"vessel.gameWindow.press","topic":"","seenBootId":"","seenEpoch":0,"args":{"windowId":"\u003cwindowId>","controlId":"\u003ccontrolId>"},"sentAt":0}},{"id":"channel:vessel.invokePartAction","group":"vessel: commands","label":"vessel.invokePartAction","frame":{"type":"command-request","requestId":"","command":"vessel.invokePartAction","label":"vessel.invokePartAction","topic":"","seenBootId":"","seenEpoch":0,"args":{"partId":"\u003cpartId>","eventName":"\u003ceventName>"},"sentAt":0}},{"id":"channel:vessel.maneuver.add","group":"vessel: commands","label":"vessel.maneuver.add","frame":{"type":"command-request","requestId":"","command":"vessel.maneuver.add","label":"vessel.maneuver.add","topic":"","seenBootId":"","seenEpoch":0,"args":{"ut":"\u003cut: number ut>","prograde":"\u003cprograde: number m/s>","normal":"\u003cnormal: number m/s>","radialOut":"\u003cradialOut: number m/s>"},"sentAt":0}},{"id":"channel:vessel.maneuver.remove","group":"vessel: commands","label":"vessel.maneuver.remove","frame":{"type":"command-request","requestId":"","command":"vessel.maneuver.remove","label":"vessel.maneuver.remove","topic":"","seenBootId":"","seenEpoch":0,"args":{"nodeId":"\u003cnodeId>"},"sentAt":0}},{"id":"channel:vessel.maneuver.update","group":"vessel: commands","label":"vessel.maneuver.update","frame":{"type":"command-request","requestId":"","command":"vessel.maneuver.update","label":"vessel.maneuver.update","topic":"","seenBootId":"","seenEpoch":0,"args":{"nodeId":"\u003cnodeId>","ut":"\u003cut: number ut>","prograde":"\u003cprograde: number m/s>","normal":"\u003cnormal: number m/s>","radialOut":"\u003cradialOut: number m/s>"},"sentAt":0}},{"id":"channel:vessel.resource.transfer.start","group":"vessel: commands","label":"vessel.resource.transfer.start","frame":{"type":"command-request","requestId":"","command":"vessel.resource.transfer.start","label":"vessel.resource.transfer.start","topic":"","seenBootId":"","seenEpoch":0,"args":{"resource":"\u003cresource>","fromPartIds":[],"toPartIds":[],"untilFull":"\u003cuntilFull: true or false>"},"sentAt":0}},{"id":"channel:vessel.resource.transfer.stop","group":"vessel: commands","label":"vessel.resource.transfer.stop","frame":{"type":"command-request","requestId":"","command":"vessel.resource.transfer.stop","label":"vessel.resource.transfer.stop","topic":"","seenBootId":"","seenEpoch":0,"args":{"all":"\u003call: true or false>"},"sentAt":0}},{"id":"channel:vessel.setPartField","group":"vessel: commands","label":"vessel.setPartField","frame":{"type":"command-request","requestId":"","command":"vessel.setPartField","label":"vessel.setPartField","topic":"","seenBootId":"","seenEpoch":0,"args":{"partId":"\u003cpartId>","module":"\u003cmodule>","field":"\u003cfield>","value":"\u003cvalue: number>"},"sentAt":0}},{"id":"channel:vessel.target.clear","group":"vessel: commands","label":"vessel.target.clear","frame":{"type":"command-request","requestId":"","command":"vessel.target.clear","label":"vessel.target.clear","topic":"","seenBootId":"","seenEpoch":0,"args":{},"sentAt":0}},{"id":"channel:vessel.target.set","group":"vessel: commands","label":"vessel.target.set","frame":{"type":"command-request","requestId":"","command":"vessel.target.set","label":"vessel.target.set","topic":"","seenBootId":"","seenEpoch":0,"args":{"kind":"\u003ckind: 0 Vessel, 1 Body, 2 Other, 3 Position, 4 Part>"},"sentAt":0}},{"id":"channel:vessel.trajectory.fromLastKnown","group":"vessel: commands","label":"vessel.trajectory.fromLastKnown","frame":{"type":"command-request","requestId":"","command":"vessel.trajectory.fromLastKnown","label":"vessel.trajectory.fromLastKnown","topic":"","seenBootId":"","seenEpoch":0,"args":{"toUt":"\u003ctoUt: number ut>","maxPoints":"\u003cmaxPoints: number count>","certification":"\u003ccertification: 0 Unspecified, 1 Unbounded, 2 CertifiedOnly>"},"sentAt":0}}]</script>
 <script>
 /*
  * The page's behaviour: one view at a time, the contents drawer, the theme
