@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Gonogo API</title>
-<meta name="description" content="The WebSocket API of the Gonogo mod, contract version 52.27.0: every channel and command, with a console that sends frames to a running game." />
+<meta name="description" content="The WebSocket API of the Gonogo mod, contract version 52.28.0: every channel and command, with a console that sends frames to a running game." />
 <style>
 *,
 *::before,
@@ -1015,7 +1015,7 @@ pre code {
 <button type="button" id="nav-toggle" class="nav-toggle" aria-controls="sidebar" aria-expanded="false">Contents</button>
 <a class="brand" href="https://ksp-gonogo.github.io/">gonogo</a>
 <span class="crumb">API</span>
-<span class="version">contract 52.27.0</span>
+<span class="version">contract 52.28.0</span>
 <span class="spacer"></span>
 <button type="button" id="theme-toggle">Light</button>
 <button type="button" id="console-toggle" class="console-toggle" aria-controls="console" aria-expanded="false">Console</button>
@@ -1702,7 +1702,7 @@ means, all over one socket.</p>
   &quot;bootId&quot;: &quot;5b0d6c2e&quot;,
   &quot;modVersion&quot;: &quot;1.0.0&quot;,
   &quot;contractMajor&quot;: 52,
-  &quot;contractMinor&quot;: 27
+  &quot;contractMinor&quot;: 28
 }</code></pre><pre class="json"><code>{
   &quot;type&quot;: &quot;game-state&quot;,
   &quot;state&quot;: &quot;ready&quot;,
@@ -18857,7 +18857,7 @@ revert, a destroy or a recovery. A vessel out of contact is still the active
 vessel and keeps its last value.</p>
 </div>
 <details class="fields-block" id="schema-VesselPropulsion">
-<summary><span class="type-label">Payload</span> <span class="type"><a class="type-ref" href="#schema-VesselPropulsion">VesselPropulsion</a></span> <span class="count">9 fields</span></summary>
+<summary><span class="type-label">Payload</span> <span class="type"><a class="type-ref" href="#schema-VesselPropulsion">VesselPropulsion</a></span> <span class="count">10 fields</span></summary>
 <div class="fields-wrap"><table class="fields">
 <thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Unit</th><th scope="col">Description</th></tr></thead>
 <tbody><tr>
@@ -18888,7 +18888,19 @@ vessel and keeps its last value.</p>
 <td><p>The thrust the vessel can produce right now, in kN: the maximum thrust
 (<code>ModuleEngines.GetMaxThrust</code>) of every engine that is ignited and not
 flamed out. A shut-down or flamed-out engine contributes nothing, so this is
-not the vessel&#39;s rated maximum.</p>
+not the vessel&#39;s rated maximum. Zero is also sent where the figure is not
+known, so read it only while <a class="code-ref" href="#schema-VesselPropulsion"><code>VesselPropulsion.availableThrustKnown</code></a> is
+true.</p>
+</td>
+</tr><tr>
+<td class="field">availableThrustKnown</td>
+<td class="type">boolean</td>
+<td class="unit"></td>
+<td><p>Whether <a class="code-ref" href="#schema-VesselPropulsion"><code>VesselPropulsion.availableThrust</code></a> is a figure for this vessel.
+False on a vessel the game has not loaded whose lit engines&#39; thrust is not
+known, where <a class="code-ref" href="#schema-VesselPropulsion"><code>VesselPropulsion.availableThrust</code></a> is sent as zero and says
+nothing of the engines. True on every other vessel, where a zero means no
+lit engine can give thrust.</p>
 </td>
 </tr><tr>
 <td class="field">massFlow <span class="optional">optional</span></td>
@@ -18897,13 +18909,12 @@ not the vessel&#39;s rated maximum.</p>
 <td><p>The propellant every running engine is drawing now, in kg/s: the sum of each
 ignited, unflamed engine&#39;s <code>ModuleEngines.requestedMassFlow</code>, scaled by the
 share of that request its tanks met (<code>propellantReqMet</code>). Zero when nothing
-is firing.</p>
+is firing, and on a vessel on rails, whose engines the game does not run.</p>
 <p>With <a class="code-ref" href="#schema-VesselPropulsion"><code>VesselPropulsion.currentThrust</code></a> and <a class="code-ref" href="#schema-VesselPropulsion"><code>VesselPropulsion.totalMass</code></a> this
 is the whole of a burn&#39;s mass budget: the vessel&#39;s mass at a later instant
 is the mass now less this rate over the interval, so a burn can be carried
 forward with its rising acceleration rather than a constant one.</p>
-<p>Null when the engines cannot be read: an on-rails or packed craft has no
-running modules to sum, and a zero there would claim the engines are cold.</p>
+<p>Null on a vessel that is loaded but packed, whose engines cannot be read.</p>
 </td>
 </tr><tr>
 <td class="field">thrustStartedUt <span class="optional">optional</span></td>
@@ -18966,6 +18977,7 @@ known for none of them, which does not say they reach full thrust at once.</p>
     &quot;dryMass&quot;: &quot;&lt;dryMass: number t&gt;&quot;,
     &quot;currentThrust&quot;: &quot;&lt;currentThrust: number kN&gt;&quot;,
     &quot;availableThrust&quot;: &quot;&lt;availableThrust: number kN&gt;&quot;,
+    &quot;availableThrustKnown&quot;: &quot;&lt;availableThrustKnown: true or false&gt;&quot;,
     &quot;massFlow&quot;: &quot;&lt;massFlow: number kg/s or null&gt;&quot;,
     &quot;thrustStartedUt&quot;: &quot;&lt;thrustStartedUt: number ut or null&gt;&quot;,
     &quot;lastThrustEndUt&quot;: &quot;&lt;lastThrustEndUt: number ut or null&gt;&quot;,
@@ -30017,7 +30029,9 @@ read.</p>
 <td class="unit">units/s</td>
 <td><p>Signed units per second: positive is producing, negative is consuming. Zero
 for each propellant of an engine making no thrust, and for that engine&#39;s
-alternator. <code>null</code> when no module with a readable rate contributes.</p>
+alternator. On <a class="code-ref" href="#channel-vessel.parts"><code>vessel.parts</code></a>, an unloaded craft has the rate last read
+while it was loaded. <code>null</code> when no module with a readable rate contributes,
+or none has been read.</p>
 </td>
 </tr><tr>
 <td class="field">nominalFlow <span class="optional">optional</span></td>
@@ -33045,10 +33059,11 @@ key. <code>null</code> when the part&#39;s kind could not be read.</p>
 <td><p>The meshes of this part that do not stand as its <code>PartShape</code> has them, each
 with where it stands now and whether it is drawn: a deployed leg, an open
 bay door, a turned nozzle, a shroud switched off. A mesh not listed is drawn
-as the shape has it. <code>null</code> when every mesh does. A part read from a saved
-craft or an unloaded craft stands as built, so its only rows are the
-structures it shows or hides by what is attached to it, such as a fairing&#39;s
-interstage truss.</p>
+as the shape has it. <code>null</code> when every mesh does. On <a class="code-ref" href="#channel-vessel.parts"><code>vessel.parts</code></a>, a part
+of an unloaded craft stands as it was last read while the craft was loaded.
+Any other part read from a saved or unloaded craft stands as built, so its
+only rows are the structures it shows or hides by what is attached to it,
+such as a fairing&#39;s interstage truss.</p>
 </td>
 </tr><tr>
 <td class="field">fairing <span class="optional">optional</span></td>
