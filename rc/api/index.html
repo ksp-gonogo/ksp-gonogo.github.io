@@ -7939,14 +7939,19 @@ game&#39;s own drag does not act on the craft and no model stands in for it.</p>
 <h4><code>eva.crew</code></h4>
 <button class="try" type="button" data-op="channel:eva.crew" aria-label="Open eva.crew in the console">Open in console</button>
 </header>
-<p class="facts"><a class="chip" href="#overview-channel-properties" title="Only the newest value is kept, so a client that falls behind skips the ones it missed"><span class="chip-label">Delivery</span> Latest value only</a><a class="chip" href="#overview-channel-properties" title="The value is what this connection's command centre knew one signal delay ago"><span class="chip-label">Delay</span> After signal delay</a><a class="chip" href="#overview-channel-properties" title="Held at the home command centre, not aboard a craft"><span class="chip-label">Held</span> at home</a><a class="chip" href="#overview-channel-properties" title="Each value holds until the next sample, so draw a step"><span class="chip-label">Samples</span> Holds until changed</a><a class="chip" href="#overview-channel-properties" title="Sent again with nothing changed after this much game time"><span class="chip-label">Repeats</span> every 30 s of game time</a><a class="chip" href="#overview-channel-properties" title="An empty value is sent from the first tick and means none"><span class="chip-label">Empty</span> is an answer</a></p>
+<p class="facts"><a class="chip" href="#overview-channel-properties" title="Only the newest value is kept, so a client that falls behind skips the ones it missed"><span class="chip-label">Delivery</span> Latest value only</a><a class="chip" href="#overview-channel-properties" title="The value is what this connection's command centre knew one signal delay ago"><span class="chip-label">Delay</span> After signal delay</a><a class="chip" href="#overview-channel-properties" title="Each value holds until the next sample, so draw a step"><span class="chip-label">Samples</span> Holds until changed</a><a class="chip" href="#overview-channel-properties" title="Sent again with nothing changed after this much game time"><span class="chip-label">Repeats</span> every 30 s of game time</a></p>
 <div class="description"><p>The roster of kerbals currently outside a craft, loaded or not, so a client
 can find each one&#39;s own <code>eva.kerbal.&lt;vessel id&gt;.state</code> Topic. The suit state
 is on those Topics, not here.</p>
-<p>The roster is a fact the home command holds, so it is not held by the link
-of the craft a kerbal left or of any kerbal.</p>
-<p>An empty list is a real reading: nobody is outside. The Topic has no reading
-only until its first sample arrives.</p>
+<p>Each command centre is sent the kerbals it has heard are outside. A kerbal
+appears when the news of the spacewalk arrives from the craft the kerbal
+left, one signal delay after it began, and goes when the news that it is
+over arrives. With crew outside several craft, each is as old as the delay
+to their own craft. A kerbal whose craft is not known is heard over the
+kerbal&#39;s own link.</p>
+<p>An empty list is a real reading: no craft this centre has heard from has
+anyone outside. The Topic has no reading until the centre has heard from a
+craft.</p>
 </div>
 <details class="fields-block" id="schema-EvaCrew">
 <summary><span class="type-label">Payload</span> <span class="type"><a class="type-ref" href="#schema-EvaCrew">EvaCrew</a></span> <span class="count">2 fields</span></summary>
@@ -27414,8 +27419,9 @@ is not known (the step-out was not recorded, or the craft has since gone).</p>
 <td class="type">boolean</td>
 <td class="unit"></td>
 <td><p>Whether the game has this kerbal loaded, which is true within physics range
-of the vessel in focus. A kerbal that is not loaded is orbiting or standing
-elsewhere and has no suit state of its own to read.</p>
+of the vessel in focus. It follows the vessel in focus at once, for a kerbal
+the command centre already knows is outside. A kerbal that is not loaded is
+orbiting or standing elsewhere and has no suit state of its own to read.</p>
 </td>
 </tr></tbody></table></div>
 </details>
