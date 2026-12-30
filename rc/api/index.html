@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Gonogo API</title>
-<meta name="description" content="The WebSocket API of the Gonogo mod, contract version 52.28.0: every channel and command, with a console that sends frames to a running game." />
+<meta name="description" content="The WebSocket API of the Gonogo mod, contract version 52.30.0: every channel and command, with a console that sends frames to a running game." />
 <style>
 *,
 *::before,
@@ -1015,7 +1015,7 @@ pre code {
 <button type="button" id="nav-toggle" class="nav-toggle" aria-controls="sidebar" aria-expanded="false">Contents</button>
 <a class="brand" href="https://ksp-gonogo.github.io/">gonogo</a>
 <span class="crumb">API</span>
-<span class="version">contract 52.28.0</span>
+<span class="version">contract 52.30.0</span>
 <span class="spacer"></span>
 <button type="button" id="theme-toggle">Light</button>
 <button type="button" id="console-toggle" class="console-toggle" aria-controls="console" aria-expanded="false">Console</button>
@@ -1465,7 +1465,7 @@ pre code {
 <p class="nav-heading">Reference</p>
 <ul>
 <li class="nav-group" data-view="schemas"><details>
-<summary>Shared types <span class="count">211</span></summary>
+<summary>Shared types <span class="count">212</span></summary>
 <ul>
 <li data-name="ActionBinding"><a href="#schema-ActionBinding" title="ActionBinding">ActionBinding</a></li>
 <li data-name="ActionGroupState"><a href="#schema-ActionGroupState" title="ActionGroupState">ActionGroupState</a></li>
@@ -1553,6 +1553,7 @@ pre code {
 <li data-name="EditorRcs"><a href="#schema-EditorRcs" title="EditorRcs">EditorRcs</a></li>
 <li data-name="EditorReactionWheel"><a href="#schema-EditorReactionWheel" title="EditorReactionWheel">EditorReactionWheel</a></li>
 <li data-name="EditorResourceDensity"><a href="#schema-EditorResourceDensity" title="EditorResourceDensity">EditorResourceDensity</a></li>
+<li data-name="EditorShroud"><a href="#schema-EditorShroud" title="EditorShroud">EditorShroud</a></li>
 <li data-name="EditorSolarPanel"><a href="#schema-EditorSolarPanel" title="EditorSolarPanel">EditorSolarPanel</a></li>
 <li data-name="EditorStackAttachment"><a href="#schema-EditorStackAttachment" title="EditorStackAttachment">EditorStackAttachment</a></li>
 <li data-name="EditorWheel"><a href="#schema-EditorWheel" title="EditorWheel">EditorWheel</a></li>
@@ -1702,7 +1703,7 @@ means, all over one socket.</p>
   &quot;bootId&quot;: &quot;5b0d6c2e&quot;,
   &quot;modVersion&quot;: &quot;1.0.0&quot;,
   &quot;contractMajor&quot;: 52,
-  &quot;contractMinor&quot;: 28
+  &quot;contractMinor&quot;: 30
 }</code></pre><pre class="json"><code>{
   &quot;type&quot;: &quot;game-state&quot;,
   &quot;state&quot;: &quot;ready&quot;,
@@ -7759,6 +7760,7 @@ game&#39;s own drag does not act on the craft and no model stands in for it.</p>
           &quot;z&quot;: &quot;&lt;z: number m&gt;&quot;
         },
         &quot;dragCube&quot;: &quot;&lt;dragCube&gt;&quot;,
+        &quot;shroud&quot;: &quot;&lt;shroud&gt;&quot;,
         &quot;colliders&quot;: [
           {
             &quot;key&quot;: &quot;&lt;key&gt;&quot;,
@@ -17279,6 +17281,7 @@ game&#39;s own drag does not act on the vessel and no model stands in for it.</p
           &quot;z&quot;: &quot;&lt;z: number m&gt;&quot;
         },
         &quot;dragCube&quot;: &quot;&lt;dragCube&gt;&quot;,
+        &quot;shroud&quot;: &quot;&lt;shroud&gt;&quot;,
         &quot;colliders&quot;: [
           {
             &quot;key&quot;: &quot;&lt;key&gt;&quot;,
@@ -17713,8 +17716,10 @@ vacuum ballistic figures (which need no terrain) are not here; a client
 solves those itself.</p>
 <p>The whole payload is absent unless the vessel is descending toward a solid
 surface: the body must have a solid surface and terrain, and the vessel must
-be descending towards it within the prediction horizon. So it never carries
-a leftover reading from orbit, or a 0 from a body with no terrain.</p>
+be descending towards it within the prediction horizon. It is absent too
+once the vessel has landed or splashed down, and while it waits to launch.
+So it never carries a leftover reading from orbit, or a 0 from a body with
+no terrain.</p>
 <p>Every field is nullable, and null means that input is unavailable this tick
 (no terrain fit, not in an atmosphere, and so on), never an unverified 0.</p>
 </div>
@@ -18911,15 +18916,16 @@ lit engine can give thrust.</p>
 <td class="field">massFlow <span class="optional">optional</span></td>
 <td class="type">number | null</td>
 <td class="unit">kg/s</td>
-<td><p>The propellant every running engine is drawing now, in kg/s: the sum of each
-ignited, unflamed engine&#39;s <code>ModuleEngines.requestedMassFlow</code>, scaled by the
-share of that request its tanks met (<code>propellantReqMet</code>). Zero when nothing
-is firing, and on a vessel on rails, whose engines the game does not run.</p>
+<td><p>The propellant every running engine is drawing now, in kg/s, as far as its
+tanks meet the draw. Zero when nothing is firing, and on a vessel on rails,
+whose engines the game does not run.</p>
 <p>With <a class="code-ref" href="#schema-VesselPropulsion"><code>VesselPropulsion.currentThrust</code></a> and <a class="code-ref" href="#schema-VesselPropulsion"><code>VesselPropulsion.totalMass</code></a> this
 is the whole of a burn&#39;s mass budget: the vessel&#39;s mass at a later instant
 is the mass now less this rate over the interval, so a burn can be carried
 forward with its rising acceleration rather than a constant one.</p>
-<p>Null on a vessel that is loaded but packed, whose engines cannot be read.</p>
+<p>Null on a vessel that is loaded but packed, whose engines cannot be read,
+and while an engine another mod supplies gives thrust and states neither its
+draw nor an Isp to work it out from.</p>
 </td>
 </tr><tr>
 <td class="field">thrustStartedUt <span class="optional">optional</span></td>
@@ -26534,7 +26540,7 @@ marked as in the part&#39;s frame are in the part&#39;s own axes; the part&#39;s
 in the craft is its <code>position</code> on <a class="code-ref" href="#channel-editor.parts"><code>editor.parts</code></a> and its
 <a class="code-ref" href="#schema-EditorPartPhysics"><code>EditorPartPhysics.rotation</code></a>.</p>
 </div>
-<details class="fields-block"><summary><span class="type-label">Fields</span> <span class="count">29 fields</span></summary>
+<details class="fields-block"><summary><span class="type-label">Fields</span> <span class="count">30 fields</span></summary>
 <div class="fields-wrap"><table class="fields">
 <thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Unit</th><th scope="col">Description</th></tr></thead>
 <tbody><tr>
@@ -26641,7 +26647,8 @@ part&#39;s frame).</p>
 mass (m², along the part&#39;s own axes): the tensor&#39;s <code>xx</code>, <code>yy</code>, <code>zz</code>, <code>xy</code>,
 <code>xz</code> and <code>yz</code>. Always six. The game turns a part lighter than one tonne as
 if it weighed one tonne, so multiply by the part&#39;s mass in tonnes or by 1,
-whichever is larger. <code>null</code> for a part the game gives no body of its own.</p>
+whichever is larger. <code>null</code> for a part with no body or no solid shape to
+work it out from.</p>
 </td>
 </tr><tr>
 <td class="field">centreOfPressureOffset</td>
@@ -26697,6 +26704,15 @@ part&#39;s frame).</p>
 <td class="unit"></td>
 <td><p>The part&#39;s drag cube as the game weights it for the part as it stands.
 <code>null</code> unless <a class="code-ref" href="#schema-EditorPartPhysics"><code>EditorPartPhysics.dragModel</code></a> is <code>&quot;cube&quot;</code>.</p>
+</td>
+</tr><tr>
+<td class="field">shroud <span class="optional">optional</span></td>
+<td class="type"><a class="type-ref" href="#schema-EditorShroud">EditorShroud</a> | null</td>
+<td class="unit"></td>
+<td><p>The shroud round the part&#39;s engine while it is on, with the drag the part
+has once it is gone. <a class="code-ref" href="#schema-EditorPartPhysics"><code>EditorPartPhysics.dragCube</code></a> counts the shroud until
+then. <code>null</code> for a part with no shroud, one whose shroud is off, and one
+whose bare drag the game does not say.</p>
 </td>
 </tr><tr>
 <td class="field">colliders <span class="optional">optional</span></td>
@@ -27104,6 +27120,38 @@ in kilonewton metres and the provider converts.</p>
 <td><p>The heat one tonne of the resource takes to warm by one kelvin
 (<code>PartResourceDefinition.specificHeatCapacity</code>, kJ per tonne-kelvin). <code>null</code>
 when the capture carried none.</p>
+</td>
+</tr></tbody></table></div>
+</details>
+</article>
+<article class="card" id="schema-EditorShroud">
+<header><h3><code>EditorShroud</code></h3></header>
+<p class="type-line"><span class="type">object</span></p>
+<div class="description"><p>The shroud round an engine, in <a class="code-ref" href="#schema-EditorPartPhysics"><code>EditorPartPhysics.shroud</code></a>.</p>
+</div>
+<details class="fields-block"><summary><span class="type-label">Fields</span> <span class="count">3 fields</span></summary>
+<div class="fields-wrap"><table class="fields">
+<thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Unit</th><th scope="col">Description</th></tr></thead>
+<tbody><tr>
+<td class="field">bareDragCube</td>
+<td class="type"><a class="type-ref" href="#schema-EditorDragCube">EditorDragCube</a></td>
+<td class="unit"></td>
+<td><p>The part&#39;s drag cube once the shroud is gone.</p>
+</td>
+</tr><tr>
+<td class="field">belowPartId <span class="optional">optional</span></td>
+<td class="type">string | null</td>
+<td class="unit"></td>
+<td><p>The id of the part the shroud stands on. The shroud comes off when the two
+separate. <code>null</code> when nothing is mounted there, or parting from it leaves
+the shroud on.</p>
+</td>
+</tr><tr>
+<td class="field">jettisonedByStage</td>
+<td class="type">boolean</td>
+<td class="unit"></td>
+<td><p>Whether the shroud comes off when the part&#39;s own stage fires. <code>false</code> when
+only the part&#39;s own action takes it off.</p>
 </td>
 </tr></tbody></table></div>
 </details>
