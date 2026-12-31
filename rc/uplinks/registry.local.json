@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T10:00:18.158Z",
+  "generatedAt": "2026-12-31T17:01:59.143Z",
   "uplinks": [
     {
       "id": "breakingGround",
@@ -15,7 +15,7 @@
           "contractMajor": 52,
           "contractMinor": 31,
           "bundleUrl": "/rc/uplinks/breakingGround.client.js",
-          "integrity": "sha256-0114ff6c17e7cb60819ab9b349f37673d9ee99985760e3dc6214f2bab60fa488",
+          "integrity": "sha256-c2da7840ff50ea6d536994928fcfebc4402baf07c27b4a1a8e0cd62150073445",
           "expectedClientHash": null
         }
       ]

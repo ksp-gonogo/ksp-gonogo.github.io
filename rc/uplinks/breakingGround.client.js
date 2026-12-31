@@ -501,6 +501,7 @@ import {
   Panel as Panel2,
   Section as Section2,
   SelectableRow,
+  Stack as Stack2,
   Stepper,
   Text as Text2,
   Unit as Unit2,
@@ -586,6 +587,7 @@ function RoboticsConsoleView({
   flagsMarked,
   targetCommand,
   rows,
+  cols,
   onSelect,
   stepCommand,
   motorCommand,
@@ -595,92 +597,116 @@ function RoboticsConsoleView({
   const readings = positionReadings(selected);
   const showToggles = rows >= 6;
   const showServoList = servos.length > 1 && rows >= 6;
+  const sideBySide = cols >= 8 && showToggles && rows < 8;
+  const readout = /* @__PURE__ */ jsxs2(Cluster2, { justify: "start", align: "baseline", wrap: true, children: [
+    selected.current === null ? /* @__PURE__ */ jsx3(Text2, { size: "lg", weight: "semibold", level: "muted", role: "status", children: "Position unknown" }) : /* @__PURE__ */ jsx3(Text2, { size: "lg", weight: "semibold", children: /* @__PURE__ */ jsx3(Unit2, { value: readings.current, decimals }) }),
+    /* @__PURE__ */ jsx3(Text2, { level: "muted", "aria-hidden": "true", children: "\u2192" }),
+    selected.target === null ? /* @__PURE__ */ jsx3(Text2, { level: "muted", size: "lg", role: "status", children: "Target unknown" }) : /* @__PURE__ */ jsx3(Text2, { level: "muted", size: "lg", children: /* @__PURE__ */ jsx3(Unit2, { value: readings.target, decimals }) }),
+    showToggles && selected.atTarget !== null && /* @__PURE__ */ jsx3(Badge2, { tone: selected.atTarget ? "go" : void 0, role: "status", children: selected.atTarget ? "AT TARGET" : "MOVING" })
+  ] });
+  const controls = /* @__PURE__ */ jsxs2(ControlLineGroup, { children: [
+    /* @__PURE__ */ jsx3(ControlLine, { label: "Target", children: /* @__PURE__ */ jsx3(
+      Stepper,
+      {
+        label: "target",
+        unknown: "unknown",
+        value: targetCommand.commanded,
+        expected: targetCommand.expected,
+        lastSeen: targetCommand.lastSeen,
+        lastSeenCaption: targetCommand.lastSeenCaption,
+        step: TARGET_STEP[selected.type],
+        format: (v) => writeQuantity(value2(unitFor(selected.type), v), { decimals }),
+        command: stepCommand,
+        unavailable: targetCommand.commanded === null ? "The target is not reported" : null
+      }
+    ) }),
+    showToggles && /* @__PURE__ */ jsx3(ControlLine, { label: "Motor", children: /* @__PURE__ */ jsx3(
+      CommandedPaddle,
+      {
+        command: motorCommand,
+        state: selected.motorEngaged,
+        name: "Motor",
+        unavailable: selected.motorEngaged === null ? "The motor state is not reported" : null,
+        advise: selected.motorized === false ? "this part has no motor" : null,
+        marking: flagsMarked,
+        "aria-label": "Toggle Motor"
+      }
+    ) }),
+    showToggles && /* @__PURE__ */ jsx3(ControlLine, { label: "Lock", children: /* @__PURE__ */ jsx3(
+      CommandedPaddle,
+      {
+        command: lockCommand,
+        state: selected.locked,
+        name: "Lock",
+        tone: "warn",
+        unavailable: selected.locked === null ? "The lock state is not reported" : null,
+        marking: flagsMarked,
+        "aria-label": "Toggle Lock"
+      }
+    ) })
+  ] });
+  const joints = servos.map((s) => /* @__PURE__ */ jsxs2(
+    SelectableRow,
+    {
+      selected: s.partId === selected.partId,
+      onClick: () => onSelect(s.partId),
+      children: [
+        /* @__PURE__ */ jsx3("span", { children: s.name }),
+        /* @__PURE__ */ jsxs2("span", { children: [
+          s.type,
+          " \xB7",
+          " ",
+          /* @__PURE__ */ jsx3(ServoPosition, { servo: s, of: "current", readings: positionReadings(s) }),
+          "/",
+          /* @__PURE__ */ jsx3(ServoPosition, { servo: s, of: "target", readings: positionReadings(s) }),
+          /* @__PURE__ */ jsx3(ListSuffix, { servo: s })
+        ] })
+      ]
+    },
+    s.partId
+  ));
   return /* @__PURE__ */ jsx3(
     Panel2,
     {
       panelTitle: "ROBOTICS",
-      sections: [
-        /* @__PURE__ */ jsx3(Section2, { full: true, children: /* @__PURE__ */ jsxs2(Cluster2, { justify: "start", align: "baseline", wrap: true, children: [
-          selected.current === null ? /* @__PURE__ */ jsx3(Text2, { size: "lg", weight: "semibold", level: "muted", role: "status", children: "Position unknown" }) : /* @__PURE__ */ jsx3(Text2, { size: "lg", weight: "semibold", children: /* @__PURE__ */ jsx3(Unit2, { value: readings.current, decimals }) }),
-          /* @__PURE__ */ jsx3(Text2, { level: "muted", "aria-hidden": "true", children: "\u2192" }),
-          selected.target === null ? /* @__PURE__ */ jsx3(Text2, { level: "muted", size: "lg", role: "status", children: "Target unknown" }) : /* @__PURE__ */ jsx3(Text2, { level: "muted", size: "lg", children: /* @__PURE__ */ jsx3(Unit2, { value: readings.target, decimals }) }),
-          showToggles && selected.atTarget !== null && /* @__PURE__ */ jsx3(Badge2, { tone: selected.atTarget ? "go" : void 0, role: "status", children: selected.atTarget ? "AT TARGET" : "MOVING" })
-        ] }) }, "readout"),
-        /* @__PURE__ */ jsx3(Section2, { gap: "related-dense", children: /* @__PURE__ */ jsxs2(ControlLineGroup, { children: [
-          /* @__PURE__ */ jsx3(ControlLine, { label: "Target", children: /* @__PURE__ */ jsx3(
-            Stepper,
-            {
-              label: "target",
-              unknown: "unknown",
-              value: targetCommand.commanded,
-              expected: targetCommand.expected,
-              lastSeen: targetCommand.lastSeen,
-              lastSeenCaption: targetCommand.lastSeenCaption,
-              step: TARGET_STEP[selected.type],
-              format: (v) => writeQuantity(value2(unitFor(selected.type), v), { decimals }),
-              command: stepCommand,
-              unavailable: targetCommand.commanded === null ? "The target is not reported" : null
-            }
-          ) }),
-          showToggles && /* @__PURE__ */ jsx3(ControlLine, { label: "Motor", children: /* @__PURE__ */ jsx3(
-            CommandedPaddle,
-            {
-              command: motorCommand,
-              state: selected.motorEngaged,
-              name: "Motor",
-              unavailable: selected.motorEngaged === null ? "The motor state is not reported" : null,
-              advise: selected.motorized === false ? "this part has no motor" : null,
-              marking: flagsMarked,
-              "aria-label": "Toggle Motor"
-            }
-          ) }),
-          showToggles && /* @__PURE__ */ jsx3(ControlLine, { label: "Lock", children: /* @__PURE__ */ jsx3(
-            CommandedPaddle,
-            {
-              command: lockCommand,
-              state: selected.locked,
-              name: "Lock",
-              tone: "warn",
-              unavailable: selected.locked === null ? "The lock state is not reported" : null,
-              marking: flagsMarked,
-              "aria-label": "Toggle Lock"
-            }
-          ) })
-        ] }) }, "target"),
-        showServoList && /* @__PURE__ */ jsx3(Section2, { gap: "related-dense", "aria-label": "Robotic joints", children: servos.map((s) => /* @__PURE__ */ jsxs2(
-          SelectableRow,
+      sections: sideBySide ? [
+        /* One row by hand: the section grid stacks two sections at this width. */
+        /* @__PURE__ */ jsx3(Section2, { full: true, children: /* @__PURE__ */ jsxs2(
+          Cluster2,
           {
-            selected: s.partId === selected.partId,
-            onClick: () => onSelect(s.partId),
+            justify: "start",
+            align: "start",
+            gap: "related-comfortable",
             children: [
-              /* @__PURE__ */ jsx3("span", { children: s.name }),
-              /* @__PURE__ */ jsxs2("span", { children: [
-                s.type,
-                " \xB7",
-                " ",
-                /* @__PURE__ */ jsx3(
-                  ServoPosition,
-                  {
-                    servo: s,
-                    of: "current",
-                    readings: positionReadings(s)
-                  }
-                ),
-                "/",
-                /* @__PURE__ */ jsx3(
-                  ServoPosition,
-                  {
-                    servo: s,
-                    of: "target",
-                    readings: positionReadings(s)
-                  }
-                ),
-                /* @__PURE__ */ jsx3(ListSuffix, { servo: s })
-              ] })
+              /* @__PURE__ */ jsx3("div", { style: { flex: "0 0 12rem" }, children: controls }),
+              /* @__PURE__ */ jsxs2(
+                Stack2,
+                {
+                  style: { flex: "1 1 0", minWidth: 0 },
+                  gap: "related-dense",
+                  role: "group",
+                  "aria-label": "Robotic joints",
+                  children: [
+                    readout,
+                    showServoList && joints
+                  ]
+                }
+              )
             ]
+          }
+        ) }, "wide")
+      ] : [
+        /* @__PURE__ */ jsx3(Section2, { full: true, children: readout }, "readout"),
+        /* @__PURE__ */ jsx3(Section2, { gap: "related-dense", children: controls }, "target"),
+        showServoList && /* @__PURE__ */ jsx3(
+          Section2,
+          {
+            gap: "related-dense",
+            "aria-label": "Robotic joints",
+            children: joints
           },
-          s.partId
-        )) }, "joints")
+          "joints"
+        )
       ]
     }
   );
@@ -689,6 +715,7 @@ function RoboticsConsoleView({
 // ../../mod/GonogoBreakingGroundUplink/client/src/RoboticsConsole/index.tsx
 import { jsx as jsx4 } from "react/jsx-runtime";
 function RoboticsConsoleComponent({
+  w,
   h
 }) {
   const roboticsReading = useTelemetry2("robotics.servos");
@@ -858,6 +885,7 @@ function RoboticsConsoleComponent({
         lastSeen: roboticsReading.state === "observed" ? null : selected.target,
         lastSeenCaption: heldMarking(roboticsReading)?.caption
       },
+      cols: w ?? 5,
       rows: h ?? 8,
       onSelect: setSelectedId,
       stepCommand,
