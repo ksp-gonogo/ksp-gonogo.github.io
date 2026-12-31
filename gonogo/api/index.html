@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Gonogo API</title>
-<meta name="description" content="The WebSocket API of the Gonogo mod, contract version 52.29.0: every channel and command, with a console that sends frames to a running game." />
+<meta name="description" content="The WebSocket API of the Gonogo mod, contract version 52.30.0: every channel and command, with a console that sends frames to a running game." />
 <style>
 *,
 *::before,
@@ -1015,7 +1015,7 @@ pre code {
 <button type="button" id="nav-toggle" class="nav-toggle" aria-controls="sidebar" aria-expanded="false">Contents</button>
 <a class="brand" href="https://ksp-gonogo.github.io/">gonogo</a>
 <span class="crumb">API</span>
-<span class="version">contract 52.29.0</span>
+<span class="version">contract 52.30.0</span>
 <span class="spacer"></span>
 <button type="button" id="theme-toggle">Light</button>
 <button type="button" id="console-toggle" class="console-toggle" aria-controls="console" aria-expanded="false">Console</button>
@@ -1465,7 +1465,7 @@ pre code {
 <p class="nav-heading">Reference</p>
 <ul>
 <li class="nav-group" data-view="schemas"><details>
-<summary>Shared types <span class="count">212</span></summary>
+<summary>Shared types <span class="count">213</span></summary>
 <ul>
 <li data-name="ActionBinding"><a href="#schema-ActionBinding" title="ActionBinding">ActionBinding</a></li>
 <li data-name="ActionGroupState"><a href="#schema-ActionGroupState" title="ActionGroupState">ActionGroupState</a></li>
@@ -1541,6 +1541,7 @@ pre code {
 <li data-name="EditorCurveKey"><a href="#schema-EditorCurveKey" title="EditorCurveKey">EditorCurveKey</a></li>
 <li data-name="EditorDragCube"><a href="#schema-EditorDragCube" title="EditorDragCube">EditorDragCube</a></li>
 <li data-name="EditorEngine"><a href="#schema-EditorEngine" title="EditorEngine">EditorEngine</a></li>
+<li data-name="EditorEngineModes"><a href="#schema-EditorEngineModes" title="EditorEngineModes">EditorEngineModes</a></li>
 <li data-name="EditorFairingPanels"><a href="#schema-EditorFairingPanels" title="EditorFairingPanels">EditorFairingPanels</a></li>
 <li data-name="EditorGroupAction"><a href="#schema-EditorGroupAction" title="EditorGroupAction">EditorGroupAction</a></li>
 <li data-name="EditorLiftingSurface"><a href="#schema-EditorLiftingSurface" title="EditorLiftingSurface">EditorLiftingSurface</a></li>
@@ -1703,7 +1704,7 @@ means, all over one socket.</p>
   &quot;bootId&quot;: &quot;5b0d6c2e&quot;,
   &quot;modVersion&quot;: &quot;1.0.0&quot;,
   &quot;contractMajor&quot;: 52,
-  &quot;contractMinor&quot;: 29
+  &quot;contractMinor&quot;: 30
 }</code></pre><pre class="json"><code>{
   &quot;type&quot;: &quot;game-state&quot;,
   &quot;state&quot;: &quot;ready&quot;,
@@ -7859,10 +7860,12 @@ game&#39;s own drag does not act on the craft and no model stands in for it.</p>
             &quot;velCurve&quot;: [
               null
             ],
+            &quot;flameoutFlow&quot;: &quot;&lt;flameoutFlow: number ratio or null&gt;&quot;,
             &quot;accelerationSpeed&quot;: &quot;&lt;accelerationSpeed: number or null&gt;&quot;,
             &quot;decelerationSpeed&quot;: &quot;&lt;decelerationSpeed: number or null&gt;&quot;
           }
         ],
+        &quot;engineModes&quot;: &quot;&lt;engineModes&gt;&quot;,
         &quot;liftingSurface&quot;: &quot;&lt;liftingSurface&gt;&quot;,
         &quot;reactionWheel&quot;: &quot;&lt;reactionWheel&gt;&quot;,
         &quot;rcs&quot;: [
@@ -17380,10 +17383,12 @@ game&#39;s own drag does not act on the vessel and no model stands in for it.</p
             &quot;velCurve&quot;: [
               null
             ],
+            &quot;flameoutFlow&quot;: &quot;&lt;flameoutFlow: number ratio or null&gt;&quot;,
             &quot;accelerationSpeed&quot;: &quot;&lt;accelerationSpeed: number or null&gt;&quot;,
             &quot;decelerationSpeed&quot;: &quot;&lt;decelerationSpeed: number or null&gt;&quot;
           }
         ],
+        &quot;engineModes&quot;: &quot;&lt;engineModes&gt;&quot;,
         &quot;liftingSurface&quot;: &quot;&lt;liftingSurface&gt;&quot;,
         &quot;reactionWheel&quot;: &quot;&lt;reactionWheel&gt;&quot;,
         &quot;rcs&quot;: [
@@ -17716,13 +17721,15 @@ vacuum ballistic figures (which need no terrain) are not here; a client
 solves those itself.</p>
 <p>The whole payload is absent unless the vessel is descending toward a solid
 surface: the body must have a solid surface and terrain, and the vessel must
-be descending towards it within the prediction horizon. So it never carries
-a leftover reading from orbit, or a 0 from a body with no terrain.</p>
+be descending towards it within the prediction horizon. It is absent too
+once the vessel has landed or splashed down, and while it waits to launch.
+So it never carries a leftover reading from orbit, or a 0 from a body with
+no terrain.</p>
 <p>Every field is nullable, and null means that input is unavailable this tick
 (no terrain fit, not in an atmosphere, and so on), never an unverified 0.</p>
 </div>
 <details class="fields-block" id="schema-VesselLanding">
-<summary><span class="type-label">Payload</span> <span class="type"><a class="type-ref" href="#schema-VesselLanding">VesselLanding</a></span> <span class="count">35 fields</span></summary>
+<summary><span class="type-label">Payload</span> <span class="type"><a class="type-ref" href="#schema-VesselLanding">VesselLanding</a></span> <span class="count">36 fields</span></summary>
 <div class="fields-wrap"><table class="fields">
 <thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Unit</th><th scope="col">Description</th></tr></thead>
 <tbody><tr>
@@ -18016,6 +18023,18 @@ turns, extends its landing legs or drops a stage. Null when the craft&#39;s
 geometry could not be read.</p>
 </td>
 </tr><tr>
+<td class="field">touchdownLimitUnderParachutes <span class="optional">optional</span></td>
+<td class="type">number | null</td>
+<td class="unit">m/s</td>
+<td><p>The speed over the ground, in m/s, that the craft survives touching down at
+hanging under its parachutes, whichever way it points now:
+<a class="code-ref" href="#schema-VesselLanding"><code>VesselLanding.touchdownLimit</code></a> worked out for the attitude its canopies will
+hold it in. Judge a touchdown under parachutes by it, since a craft swings
+while its canopies open. Null with no parachute armed or out, with no
+atmosphere, for a craft arriving on its wheels and when the craft&#39;s geometry
+could not be read.</p>
+</td>
+</tr><tr>
 <td class="field">touchdownSinkSpeed <span class="optional">optional</span></td>
 <td class="type">number | null</td>
 <td class="unit">m/s</td>
@@ -18120,6 +18139,7 @@ stop the vessel before the ground.</p>
     &quot;fullDeployTouchdownSpeed&quot;: &quot;&lt;fullDeployTouchdownSpeed: number m/s or null&gt;&quot;,
     &quot;fullDeployTimeToImpact&quot;: &quot;&lt;fullDeployTimeToImpact: number s or null&gt;&quot;,
     &quot;touchdownLimit&quot;: &quot;&lt;touchdownLimit: number m/s or null&gt;&quot;,
+    &quot;touchdownLimitUnderParachutes&quot;: &quot;&lt;touchdownLimitUnderParachutes: number m/s or null&gt;&quot;,
     &quot;touchdownSinkSpeed&quot;: &quot;&lt;touchdownSinkSpeed: number m/s or null&gt;&quot;,
     &quot;touchdownSinkLimit&quot;: &quot;&lt;touchdownSinkLimit: number m/s or null&gt;&quot;,
     &quot;upwardThrustToWeight&quot;: &quot;&lt;upwardThrustToWeight: number or null&gt;&quot;,
@@ -18914,15 +18934,16 @@ lit engine can give thrust.</p>
 <td class="field">massFlow <span class="optional">optional</span></td>
 <td class="type">number | null</td>
 <td class="unit">kg/s</td>
-<td><p>The propellant every running engine is drawing now, in kg/s: the sum of each
-ignited, unflamed engine&#39;s <code>ModuleEngines.requestedMassFlow</code>, scaled by the
-share of that request its tanks met (<code>propellantReqMet</code>). Zero when nothing
-is firing, and on a vessel on rails, whose engines the game does not run.</p>
+<td><p>The propellant every running engine is drawing now, in kg/s, as far as its
+tanks meet the draw. Zero when nothing is firing, and on a vessel on rails,
+whose engines the game does not run.</p>
 <p>With <a class="code-ref" href="#schema-VesselPropulsion"><code>VesselPropulsion.currentThrust</code></a> and <a class="code-ref" href="#schema-VesselPropulsion"><code>VesselPropulsion.totalMass</code></a> this
 is the whole of a burn&#39;s mass budget: the vessel&#39;s mass at a later instant
 is the mass now less this rate over the interval, so a burn can be carried
 forward with its rising acceleration rather than a constant one.</p>
-<p>Null on a vessel that is loaded but packed, whose engines cannot be read.</p>
+<p>Null on a vessel that is loaded but packed, whose engines cannot be read,
+and while an engine another mod supplies gives thrust and states neither its
+draw nor an Isp to work it out from.</p>
 </td>
 </tr><tr>
 <td class="field">thrustStartedUt <span class="optional">optional</span></td>
@@ -25887,7 +25908,7 @@ when the game gave no box.</p>
 <p class="type-line"><span class="type">object</span></p>
 <div class="description"><p>One engine module of a part.</p>
 </div>
-<details class="fields-block"><summary><span class="type-label">Fields</span> <span class="count">24 fields</span></summary>
+<details class="fields-block"><summary><span class="type-label">Fields</span> <span class="count">25 fields</span></summary>
 <div class="fields-wrap"><table class="fields">
 <thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Unit</th><th scope="col">Description</th></tr></thead>
 <tbody><tr>
@@ -26165,6 +26186,14 @@ the game&#39;s curve: the keys&#39; <code>Time</code> is the Mach number. Empty 
 whose flow does not follow speed.</p>
 </td>
 </tr><tr>
+<td class="field">flameoutFlow <span class="optional">optional</span></td>
+<td class="type">number | null</td>
+<td class="unit">ratio</td>
+<td><p>The share of its full fuel flow below which the engine goes out, when the
+air&#39;s density and the craft&#39;s speed cut the flow that far, as the game&#39;s
+<code>flameoutBar</code>. <code>null</code> where the game could not say.</p>
+</td>
+</tr><tr>
 <td class="field">accelerationSpeed <span class="optional">optional</span></td>
 <td class="type">number | null</td>
 <td class="unit">1</td>
@@ -26179,6 +26208,38 @@ for an engine that answers the throttle at once.</p>
 <td><p>How fast the engine&#39;s thrust follows a falling throttle, the counterpart of
 <a class="code-ref" href="#schema-EditorEngine"><code>EditorEngine.accelerationSpeed</code></a>. <code>null</code> for an engine that answers the
 throttle at once.</p>
+</td>
+</tr></tbody></table></div>
+</details>
+</article>
+<article class="card" id="schema-EditorEngineModes">
+<header><h3><code>EditorEngineModes</code></h3></header>
+<p class="type-line"><span class="type">object</span></p>
+<div class="description"><p>The two modes of an engine that changes between them, each one of the part&#39;s
+<a class="code-ref" href="#schema-EditorPartPhysics"><code>EditorPartPhysics.engines</code></a>. Only one runs at a time.</p>
+</div>
+<details class="fields-block"><summary><span class="type-label">Fields</span> <span class="count">3 fields</span></summary>
+<div class="fields-wrap"><table class="fields">
+<thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Unit</th><th scope="col">Description</th></tr></thead>
+<tbody><tr>
+<td class="field">selected</td>
+<td class="type">number</td>
+<td class="unit">1</td>
+<td><p>Which of the part&#39;s engines is the mode it is in, counting from 0.</p>
+</td>
+</tr><tr>
+<td class="field">other</td>
+<td class="type">number</td>
+<td class="unit">1</td>
+<td><p>Which of the part&#39;s engines is the mode it is not in, counting from 0.</p>
+</td>
+</tr><tr>
+<td class="field">switchesItself</td>
+<td class="type">boolean</td>
+<td class="unit"></td>
+<td><p>Whether the engine changes mode by itself: when the mode it is in goes out,
+for want of air or propellant, and the other can start. <code>false</code> when only
+the player changes it.</p>
 </td>
 </tr></tbody></table></div>
 </details>
@@ -26537,7 +26598,7 @@ marked as in the part&#39;s frame are in the part&#39;s own axes; the part&#39;s
 in the craft is its <code>position</code> on <a class="code-ref" href="#channel-editor.parts"><code>editor.parts</code></a> and its
 <a class="code-ref" href="#schema-EditorPartPhysics"><code>EditorPartPhysics.rotation</code></a>.</p>
 </div>
-<details class="fields-block"><summary><span class="type-label">Fields</span> <span class="count">30 fields</span></summary>
+<details class="fields-block"><summary><span class="type-label">Fields</span> <span class="count">31 fields</span></summary>
 <div class="fields-wrap"><table class="fields">
 <thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Unit</th><th scope="col">Description</th></tr></thead>
 <tbody><tr>
@@ -26754,6 +26815,14 @@ that shape and the part has no cube.</p>
 <td class="type"><a class="type-ref" href="#schema-EditorEngine">EditorEngine</a>[]</td>
 <td class="unit"></td>
 <td><p>The part&#39;s engines, one per engine module. Empty for a part with none.</p>
+</td>
+</tr><tr>
+<td class="field">engineModes <span class="optional">optional</span></td>
+<td class="type"><a class="type-ref" href="#schema-EditorEngineModes">EditorEngineModes</a> | null</td>
+<td class="unit"></td>
+<td><p>The two modes of a part whose engine changes between them, as one that
+breathes air low down and burns its own oxidizer above. <code>null</code> for a part
+with one mode, or where the game could not say.</p>
 </td>
 </tr><tr>
 <td class="field">liftingSurface <span class="optional">optional</span></td>
