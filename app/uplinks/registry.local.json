@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T00:47:55.054Z",
+  "generatedAt": "2026-12-31T02:50:44.411Z",
   "uplinks": [
     {
       "id": "breakingGround",
@@ -9,8 +9,8 @@
       "bundled": true,
       "versions": [
         {
-          "version": "1.2.0",
-          "minAppVersion": "1.2.0",
+          "version": "1.2.1",
+          "minAppVersion": "1.2.1",
           "apiVersion": "8.1.0",
           "contractMajor": 52,
           "contractMinor": 30,
@@ -28,8 +28,8 @@
       "bundled": true,
       "versions": [
         {
-          "version": "1.2.0",
-          "minAppVersion": "1.2.0",
+          "version": "1.2.1",
+          "minAppVersion": "1.2.1",
           "apiVersion": "8.1.0",
           "contractMajor": 52,
           "contractMinor": 30,
