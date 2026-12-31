@@ -48,14 +48,9 @@ import {
 } from "@ksp-gonogo/sitrep-sdk";
 
 // ../../mod/GonogoBreakingGroundUplink/client/src/wire.ts
-import { magnitudeOf } from "@ksp-gonogo/ui-kit";
+import { asQuantityish, magnitudeOf } from "@ksp-gonogo/ui-kit";
 function numOrNull(v) {
-  if (typeof v === "number") return magnitudeOf(v);
-  if (typeof v === "object" && v !== null && "magnitude" in v) {
-    const { magnitude } = v;
-    return typeof magnitude === "number" ? magnitudeOf({ magnitude }) : null;
-  }
-  return null;
+  return magnitudeOf(asQuantityish(v));
 }
 function boolOrNull(v) {
   return typeof v === "boolean" ? v : null;
