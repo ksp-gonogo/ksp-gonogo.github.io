@@ -13786,7 +13786,7 @@ is its vantage, sees a change after the signal delay from home to that
 centre, and at once when both are on the ground network.</p>
 </div>
 <details class="fields-block" id="schema-LaunchSiteEntry">
-<summary><span class="type-label">Payload</span> <span class="type"><a class="type-ref" href="#schema-LaunchSiteEntry">LaunchSiteEntry</a>[]</span> <span class="count">10 fields</span></summary>
+<summary><span class="type-label">Payload</span> <span class="type"><a class="type-ref" href="#schema-LaunchSiteEntry">LaunchSiteEntry</a>[]</span> <span class="count">12 fields</span></summary>
 <div class="fields-wrap"><table class="fields">
 <thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Unit</th><th scope="col">Description</th></tr></thead>
 <tbody><tr>
@@ -13869,6 +13869,27 @@ KSP&#39;s <code>Vessel.id</code> guid as a string, as <a class="code-ref" href="
 the id <a class="code-ref" href="#channel-ksp.recoverVessel"><code>ksp.recoverVessel</code></a> takes. Null when the site is clear or occupancy
 is unknown.</p>
 </td>
+</tr><tr>
+<td class="field">standingVehicles <span class="optional">optional</span></td>
+<td class="type">string[] | null</td>
+<td class="unit"></td>
+<td><p>Names of vehicles standing ready on this site that are not yet vessels of
+the game, such as one a career mod has rolled out to the pad and not
+launched. They do not hold the site: <a class="code-ref" href="#schema-LaunchSiteEntry"><code>LaunchSiteEntry.padOccupied</code></a> stays
+false and a launch from here is not refused on their account. An empty
+string stands for a vehicle whose name cannot be read; an empty array means
+none here; null when nothing installed reports them.</p>
+</td>
+</tr><tr>
+<td class="field">launchableVehicles <span class="optional">optional</span></td>
+<td class="type">string[] | null</td>
+<td class="unit"></td>
+<td><p>The names of the only vehicles that can be launched from this site, where
+something installed limits launching to vehicles it has built: <a class="code-ref" href="#channel-ksp.launch"><code>ksp.launch</code></a>
+from here takes one of these names. An empty array means nothing can be
+launched from here now; null when nothing limits the site, and any saved
+craft of its editor may be launched.</p>
+</td>
 </tr></tbody></table></div>
 </details>
 <details class="example"><summary>Shape of its stream-data frame, with placeholder values</summary><pre class="json"><code>{
@@ -13885,7 +13906,13 @@ is unknown.</p>
       &quot;isStock&quot;: &quot;&lt;isStock: true or false or null&gt;&quot;,
       &quot;padOccupied&quot;: &quot;&lt;padOccupied: true or false or null&gt;&quot;,
       &quot;padVesselTitle&quot;: &quot;&lt;padVesselTitle, or null&gt;&quot;,
-      &quot;padVesselId&quot;: &quot;&lt;padVesselId, or null&gt;&quot;
+      &quot;padVesselId&quot;: &quot;&lt;padVesselId, or null&gt;&quot;,
+      &quot;standingVehicles&quot;: [
+        &quot;&lt;standingVehicles item&gt;&quot;
+      ],
+      &quot;launchableVehicles&quot;: [
+        &quot;&lt;launchableVehicles item&gt;&quot;
+      ]
     }
   ],
   &quot;meta&quot;: {
@@ -16184,10 +16211,13 @@ itself the accurate answer.</p>
 <button class="try" type="button" data-op="channel:trackingStation.catalog.dismiss" aria-label="Open trackingStation.catalog.dismiss in the console">Open in console</button>
 </header>
 <p class="facts"><a class="chip" href="#overview-channel-properties" title="The command acts at once"><span class="chip-label">Takes effect</span> when sent</a></p>
-<div class="description"><p>Take a destroyed craft off the catalog of the command centre the command is
-sent from. Every other centre keeps listing it until it is dismissed there.
-A craft that centre knows of no end for stays listed, so a dismissal sent
-before the news has arrived changes nothing.</p>
+<div class="description"><p>Take a craft that was destroyed or declared lost off the catalog of the
+command centre the command is sent from. Every other centre keeps listing it
+until it is dismissed there. A craft that centre knows of no end or loss for
+stays listed, so a dismissal sent before the news has arrived changes
+nothing.</p>
+<p>A lost craft is listed again once the centre hears it is back in contact,
+and the craft being flown stays listed until another is flown.</p>
 <p>Never delayed: the catalog is the ground&#39;s own record.</p>
 </div>
 <details class="fields-block" id="schema-TrackingStationDismissArgs">
@@ -17235,8 +17265,10 @@ centre of mass.</p>
 <td class="field">altitudeTerrain</td>
 <td class="type">number</td>
 <td class="unit">m</td>
-<td><p>Height above terrain (AGL, KSP&#39;s <code>Vessel.radarAltitude</code>), metres. Not
-derivable from orbital elements, so it is streamed as measured.</p>
+<td><p>Height above the surface the vessel would land on, metres: the ground, or
+the sea&#39;s surface where it is over water. Negative when the vessel is under
+water, where it is the same as <a class="code-ref" href="#schema-VesselFlight"><code>VesselFlight.altitudeAsl</code></a>. Not derivable
+from orbital elements, so it is streamed as measured.</p>
 </td>
 </tr><tr>
 <td class="field">verticalSpeed</td>
@@ -17893,7 +17925,7 @@ no terrain.</p>
 (no terrain fit, not in an atmosphere, and so on), never an unverified 0.</p>
 </div>
 <details class="fields-block" id="schema-VesselLanding">
-<summary><span class="type-label">Payload</span> <span class="type"><a class="type-ref" href="#schema-VesselLanding">VesselLanding</a></span> <span class="count">36 fields</span></summary>
+<summary><span class="type-label">Payload</span> <span class="type"><a class="type-ref" href="#schema-VesselLanding">VesselLanding</a></span> <span class="count">41 fields</span></summary>
 <div class="fields-wrap"><table class="fields">
 <thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Unit</th><th scope="col">Description</th></tr></thead>
 <tbody><tr>
@@ -18056,6 +18088,49 @@ when there is no grid.</p>
 <td class="unit">m</td>
 <td><p>The full width in metres that <a class="code-ref" href="#schema-VesselLanding"><code>VesselLanding.siteHeights</code></a> spans. Null when
 there is no grid.</p>
+</td>
+</tr><tr>
+<td class="field">viewHeights <span class="optional">optional</span></td>
+<td class="type">number[] | null</td>
+<td class="unit"></td>
+<td><p>A second square of terrain elevations in metres, over the ground inside the
+circle the vessel looks through: <a class="code-ref" href="#schema-VesselLanding"><code>VesselLanding.viewHeightsSize</code></a> by
+<a class="code-ref" href="#schema-VesselLanding"><code>VesselLanding.viewHeightsSize</code></a> values, in the same row order as
+<a class="code-ref" href="#schema-VesselLanding"><code>VesselLanding.siteHeights</code></a> and to a tenth of a metre, read from the body&#39;s
+terrain model (ocean floor reads negative). It is centred on
+<a class="code-ref" href="#schema-VesselLanding"><code>VesselLanding.viewHeightsLatitude</code></a> and
+<a class="code-ref" href="#schema-VesselLanding"><code>VesselLanding.viewHeightsLongitude</code></a>, and it may be a second old. Null when
+<a class="code-ref" href="#schema-VesselLanding"><code>VesselLanding.siteHeights</code></a> holds all of that ground finely enough. Either
+square may have its values closer together, so where the two overlap the one
+with the smaller spacing shows the ground better.</p>
+</td>
+</tr><tr>
+<td class="field">viewHeightsSize <span class="optional">optional</span></td>
+<td class="type">number | null</td>
+<td class="unit">count</td>
+<td><p>The number of values along each side of <a class="code-ref" href="#schema-VesselLanding"><code>VesselLanding.viewHeights</code></a>. Null
+when there is no such square.</p>
+</td>
+</tr><tr>
+<td class="field">viewHeightsExtentMeters <span class="optional">optional</span></td>
+<td class="type">number | null</td>
+<td class="unit">m</td>
+<td><p>The full width in metres that <a class="code-ref" href="#schema-VesselLanding"><code>VesselLanding.viewHeights</code></a> spans. Null when
+there is no such square.</p>
+</td>
+</tr><tr>
+<td class="field">viewHeightsLatitude <span class="optional">optional</span></td>
+<td class="type">number | null</td>
+<td class="unit">°</td>
+<td><p>The latitude of the middle of <a class="code-ref" href="#schema-VesselLanding"><code>VesselLanding.viewHeights</code></a>, north positive.
+Null when there is no such square.</p>
+</td>
+</tr><tr>
+<td class="field">viewHeightsLongitude <span class="optional">optional</span></td>
+<td class="type">number | null</td>
+<td class="unit">°</td>
+<td><p>The longitude of the middle of <a class="code-ref" href="#schema-VesselLanding"><code>VesselLanding.viewHeights</code></a>, east positive.
+Null when there is no such square.</p>
 </td>
 </tr><tr>
 <td class="field">terminalVelocity <span class="optional">optional</span></td>
@@ -18291,6 +18366,13 @@ stop the vessel before the ground.</p>
     ],
     &quot;siteHeightsSize&quot;: &quot;&lt;siteHeightsSize: number count or null&gt;&quot;,
     &quot;siteHeightsExtentMeters&quot;: &quot;&lt;siteHeightsExtentMeters: number m or null&gt;&quot;,
+    &quot;viewHeights&quot;: [
+      &quot;&lt;viewHeights item: number m&gt;&quot;
+    ],
+    &quot;viewHeightsSize&quot;: &quot;&lt;viewHeightsSize: number count or null&gt;&quot;,
+    &quot;viewHeightsExtentMeters&quot;: &quot;&lt;viewHeightsExtentMeters: number m or null&gt;&quot;,
+    &quot;viewHeightsLatitude&quot;: &quot;&lt;viewHeightsLatitude: number ° or null&gt;&quot;,
+    &quot;viewHeightsLongitude&quot;: &quot;&lt;viewHeightsLongitude: number ° or null&gt;&quot;,
     &quot;terminalVelocity&quot;: &quot;&lt;terminalVelocity: number m/s or null&gt;&quot;,
     &quot;projectedTouchdownSpeed&quot;: &quot;&lt;projectedTouchdownSpeed: number m/s or null&gt;&quot;,
     &quot;atmosphericTimeToImpact&quot;: &quot;&lt;atmosphericTimeToImpact: number s or null&gt;&quot;,
@@ -32855,7 +32937,7 @@ On a body without one a place below the datum reads negative.</p>
 above the body&#39;s sea level, and under an ocean are the sea bed&#39;s. While
 <code>ready</code> is false every other field is absent.</p>
 </div>
-<details class="fields-block"><summary><span class="type-label">Fields</span> <span class="count">14 fields</span></summary>
+<details class="fields-block"><summary><span class="type-label">Fields</span> <span class="count">19 fields</span></summary>
 <div class="fields-wrap"><table class="fields">
 <thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Unit</th><th scope="col">Description</th></tr></thead>
 <tbody><tr>
@@ -32931,6 +33013,50 @@ row from the west.</p>
 <td class="type">number | null</td>
 <td class="unit">m</td>
 <td><p>The width of the square.</p>
+</td>
+</tr><tr>
+<td class="field">viewHeights <span class="optional">optional</span></td>
+<td class="type">number[] | null</td>
+<td class="unit"></td>
+<td><p>A second square of terrain elevations in metres, over the ground inside the
+circle the vessel looks through: <a class="code-ref" href="#schema-TerrainSite"><code>TerrainSite.viewHeightsSize</code></a> by
+<a class="code-ref" href="#schema-TerrainSite"><code>TerrainSite.viewHeightsSize</code></a> values, in the same row order as
+<a class="code-ref" href="#schema-TerrainSite"><code>TerrainSite.siteHeights</code></a> and to a tenth of a metre, read from the body&#39;s
+terrain model (ocean floor reads negative). It is centred on
+<a class="code-ref" href="#schema-TerrainSite"><code>TerrainSite.viewHeightsLatitude</code></a> and <a class="code-ref" href="#schema-TerrainSite"><code>TerrainSite.viewHeightsLongitude</code></a>,
+and the circle is the one seen from the vessel&#39;s position in the request,
+aimed at this place. Null when <a class="code-ref" href="#schema-TerrainSite"><code>TerrainSite.siteHeights</code></a> holds all of that
+ground finely enough. Either square may have its values closer together, so
+where the two overlap the one with the smaller spacing shows the ground
+better.</p>
+</td>
+</tr><tr>
+<td class="field">viewHeightsSize <span class="optional">optional</span></td>
+<td class="type">number | null</td>
+<td class="unit">count</td>
+<td><p>The number of values along each side of <a class="code-ref" href="#schema-TerrainSite"><code>TerrainSite.viewHeights</code></a>. Null when
+there is no such square.</p>
+</td>
+</tr><tr>
+<td class="field">viewHeightsExtentMeters <span class="optional">optional</span></td>
+<td class="type">number | null</td>
+<td class="unit">m</td>
+<td><p>The full width in metres that <a class="code-ref" href="#schema-TerrainSite"><code>TerrainSite.viewHeights</code></a> spans. Null when
+there is no such square.</p>
+</td>
+</tr><tr>
+<td class="field">viewHeightsLatitude <span class="optional">optional</span></td>
+<td class="type">number | null</td>
+<td class="unit">°</td>
+<td><p>The latitude of the middle of <a class="code-ref" href="#schema-TerrainSite"><code>TerrainSite.viewHeights</code></a>, north positive.
+Null when there is no such square.</p>
+</td>
+</tr><tr>
+<td class="field">viewHeightsLongitude <span class="optional">optional</span></td>
+<td class="type">number | null</td>
+<td class="unit">°</td>
+<td><p>The longitude of the middle of <a class="code-ref" href="#schema-TerrainSite"><code>TerrainSite.viewHeights</code></a>, east positive.
+Null when there is no such square.</p>
 </td>
 </tr><tr>
 <td class="field">groundTrackDistances <span class="optional">optional</span></td>
